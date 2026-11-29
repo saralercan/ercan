@@ -166,25 +166,8 @@ test("proposed migration stores V2 proof and keeps unsigned legacy receipts out 
   assert.match(sql, /add column if not exists output_sha256 text/i);
   assert.match(sql, /add column if not exists evidence_signature text/i);
   assert.match(sql, /e\.signature_version = 2/i);
-  assert.ok(sql.includes("and e.evidence_signature ~ '^[A-Za-z0-9_-]{86}
-  assert.ok(sql.includes("and e.output_sha256 ~ '^[a-f0-9]{64}
-  assert.match(sql, /join\s+public\.vinterro_sales_worker_credentials/i);
-  assert.doesNotMatch(sql, /update\s+public\.ercan_os_runs/i);
-  assert.doesNotMatch(sql, /claim|fail_retry|heartbeat/i);
-});
-"));
-  assert.match(sql, /e\.output_sha256 ~ '\^[a-f0-9]\{64\}\$'/i);
-  assert.match(sql, /join\s+public\.vinterro_sales_worker_credentials/i);
-  assert.doesNotMatch(sql, /update\s+public\.ercan_os_runs/i);
-  assert.doesNotMatch(sql, /claim|fail_retry|heartbeat/i);
-});
-"));
-  assert.match(sql, /join\s+public\.vinterro_sales_worker_credentials/i);
-  assert.doesNotMatch(sql, /update\s+public\.ercan_os_runs/i);
-  assert.doesNotMatch(sql, /claim|fail_retry|heartbeat/i);
-});
-"));
-  assert.match(sql, /e\.output_sha256 ~ '\^[a-f0-9]\{64\}\$'/i);
+  assert.ok(sql.includes("and e.evidence_signature ~ '^[A-Za-z0-9_-]{86}$'"));
+  assert.ok(sql.includes("and e.output_sha256 ~ '^[a-f0-9]{64}$'"));
   assert.match(sql, /join\s+public\.vinterro_sales_worker_credentials/i);
   assert.doesNotMatch(sql, /update\s+public\.ercan_os_runs/i);
   assert.doesNotMatch(sql, /claim|fail_retry|heartbeat/i);
