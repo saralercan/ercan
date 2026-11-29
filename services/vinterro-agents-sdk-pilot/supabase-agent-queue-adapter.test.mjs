@@ -26,6 +26,22 @@ function signedPayload(pair, overrides = {}) {
   return { ...base, evidence, signature };
 }
 
+function receiptRow(payload) {
+  const e = payload.evidence;
+  return {
+    run_id: e.runId,
+    worker_id: e.workerId,
+    provider: e.provider,
+    model: e.model,
+    provider_request_id: e.requestId,
+    input_tokens: e.inputTokens,
+    output_tokens: e.outputTokens,
+    signature_version: 2,
+    output_sha256: e.outputSha256,
+    evidence_signature: payload.signature,
+  };
+}
+
 function fakeClient(responses = {}) {
   const calls = [];
   return {
@@ -172,4 +188,106 @@ test("proposed signed-submit SQL is service-role-only, digest-bound and metadata
   const receiptInsert = sql.match(/insert\s+into\s+vinterro_internal\.agent_execution_receipts\s*\(([\s\S]*?)\)\s*values/i)?.[1] ?? "";
   assert.ok(receiptInsert);
   assert.doesNotMatch(receiptInsert, /text|output_text/i);
+});
+
+
+test("signed receipt reconciliation verifies the exact immutable V2 proof without output text or retry", async () => {
+  const pair = generateKeyPairSync("ed25519");
+  const payload = signedPayload(pair);
+  const { client, calls } = fakeClient({
+    [LIVE_AGENT_QUEUE_CONTRACT.readReceipt.rpc]: {
+      data: receiptRow(payload), error: null,
+    },
+  });
+  const queue = createSupabaseAgentQueuePort({
+    serviceRoleClient: client, workerId, publicKey: pair.publicKey, signedSubmitEnabled: true,
+  });
+  const result = await queue("reconcileReceipt", {
+    runId, workerId,
+    expectedEvidence: payload.evidence,
+    expectedSignature: payload.signature,
+  });
+  assert.equal(result.receiptFound, true);
+  assert.equal(result.verified, true);
+  assert.equal(result.retryAllowed, false);
+  assert.deepEqual(result.evidence, payload.evidence);
+  assert.equal(result.signature, payload.signature);
+  assert.equal(Object.hasOwn(result, "text"), false);
+  assert.equal(Object.hasOwn(result.evidence, "text"), false);
+  assert.deepEqual(calls, [{
+    name: "vinterro_agent_read_immutable_receipt",
+    args: { p_run_id: runId },
+  }]);
+});
+
+test("signed receipt reconciliation remains disabled before V2 migration approval", async () => {
+  const pair = generateKeyPairSync("ed25519");
+  const { client, calls } = fakeClient();
+  const queue = createSupabaseAgentQueuePort({ serviceRoleClient: client, workerId });
+  const payload = signedPayload(pair);
+  await assert.rejects(queue("reconcileReceipt", {
+    runId, workerId, expectedEvidence: payload.evidence, expectedSignature: payload.signature,
+  }), /signed_read_not_enabled/);
+  assert.deepEqual(calls, []);
+});
+
+test("missing receipt is reported as unresolved and never authorizes automatic retry", async () => {
+  const pair = generateKeyPairSync("ed25519");
+  const { client, calls } = fakeClient({
+    [LIVE_AGENT_QUEUE_CONTRACT.readReceipt.rpc]: { data: null, error: null },
+  });
+  const queue = createSupabaseAgentQueuePort({
+    serviceRoleClient: client, workerId, publicKey: pair.publicKey, signedSubmitEnabled: true,
+  });
+  const payload = signedPayload(pair);
+  assert.deepEqual(await queue("reconcileReceipt", {
+    runId, workerId, expectedEvidence: payload.evidence, expectedSignature: payload.signature,
+  }), { receiptFound: false, verified: false, retryAllowed: false });
+  assert.equal(calls.length, 1);
+});
+
+test("legacy, malformed, tampered, or conflicting receipt data fails closed", async () => {
+  const pair = generateKeyPairSync("ed25519");
+  const payload = signedPayload(pair);
+  const legacy = receiptRow(payload);
+  delete legacy.signature_version;
+  const tampered = { ...receiptRow(payload), model: "tampered-model" };
+  const other = signedPayload(pair, { model: "other-model" });
+  for (const [data, pattern] of [
+    [legacy, /invalid_signed_receipt_response/],
+    [tampered, /invalid_signed_receipt_signature/],
+    [receiptRow(other), /receipt_conflict/],
+  ]) {
+    const { client, calls } = fakeClient({
+      [LIVE_AGENT_QUEUE_CONTRACT.readReceipt.rpc]: { data, error: null },
+    });
+    const queue = createSupabaseAgentQueuePort({
+      serviceRoleClient: client, workerId, publicKey: pair.publicKey, signedSubmitEnabled: true,
+    });
+    await assert.rejects(queue("reconcileReceipt", {
+      runId, workerId,
+      expectedEvidence: payload.evidence,
+      expectedSignature: payload.signature,
+    }), pattern);
+    assert.equal(calls.length, 1);
+  }
+});
+
+test("receipt reconciliation sanitizes backend errors", async () => {
+  const pair = generateKeyPairSync("ed25519");
+  const payload = signedPayload(pair);
+  const { client, calls } = fakeClient({
+    [LIVE_AGENT_QUEUE_CONTRACT.readReceipt.rpc]: {
+      data: null, error: { message: "sensitive database detail" },
+    },
+  });
+  const queue = createSupabaseAgentQueuePort({
+    serviceRoleClient: client, workerId, publicKey: pair.publicKey, signedSubmitEnabled: true,
+  });
+  await assert.rejects(queue("reconcileReceipt", {
+    runId, workerId,
+    expectedEvidence: payload.evidence,
+    expectedSignature: payload.signature,
+  }), error => error.message === "receipt_read_failed" && !error.message.includes("sensitive"));
+  assert.equal(calls.length, 1);
 });

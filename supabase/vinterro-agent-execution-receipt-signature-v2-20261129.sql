@@ -81,4 +81,65 @@ revoke execute on function public.vinterro_has_agent_execution_receipt(uuid)
 grant execute on function public.vinterro_has_agent_execution_receipt(uuid)
   to service_role;
 
+-- Read-only reconciliation: return signed metadata only, never provider output text.
+-- The adapter verifies Ed25519 locally with its protected public key.
+create or replace function public.vinterro_agent_read_immutable_receipt(p_run_id uuid)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path to 'pg_catalog', 'pg_temp'
+as $function$
+declare
+  v_evidence jsonb;
+begin
+  if coalesce(auth.jwt() ->> 'role', '') <> 'service_role' then
+    raise exception 'service_role_backend_only' using errcode = '42501';
+  end if;
+  if p_run_id is null then
+    return null;
+  end if;
+
+  select pg_catalog.jsonb_build_object(
+    'run_id', r.id,
+    'worker_id', e.worker_id,
+    'provider', e.provider,
+    'model', e.model,
+    'provider_request_id', e.provider_request_id,
+    'input_tokens', e.input_tokens,
+    'output_tokens', e.output_tokens,
+    'signature_version', e.signature_version,
+    'output_sha256', e.output_sha256,
+    'evidence_signature', e.evidence_signature
+  ) into v_evidence
+  from vinterro_internal.agent_execution_receipts e
+  join public.ercan_os_runs r on r.id = e.run_id
+  where r.id = p_run_id
+    and r.status = 'under_review'
+    and r.requested_by is not null
+    and r.output ->> 'execution' = 'provider_output_awaiting_independent_review'
+    and r.output ->> 'worker_id' = e.worker_id
+    and r.output ->> 'provider' = e.provider
+    and r.output ->> 'model' = e.model
+    and r.output ->> 'provider_request_id' = e.provider_request_id
+    and r.output ->> 'input_tokens' = e.input_tokens::text
+    and r.output ->> 'output_tokens' = e.output_tokens::text
+    and r.output ->> 'signature_version' = '2'
+    and r.output ->> 'output_sha256' = e.output_sha256
+    and e.provider = 'openai-api'
+    and e.input_tokens + e.output_tokens > 0
+    and e.signature_version = 2
+    and e.output_sha256 ~ '^[a-f0-9]{64}$'
+    and e.evidence_signature ~ '^[A-Za-z0-9_-]{86}$'
+  limit 1;
+
+  return v_evidence;
+end;
+$function$;
+
+revoke all on function public.vinterro_agent_read_immutable_receipt(uuid)
+  from public, anon, authenticated;
+grant execute on function public.vinterro_agent_read_immutable_receipt(uuid)
+  to service_role;
+
 commit;

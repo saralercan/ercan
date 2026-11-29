@@ -33,6 +33,13 @@ export const LIVE_AGENT_QUEUE_CONTRACT = Object.freeze({
     result: "boolean",
     security: "service_role_only",
   }),
+  readReceipt: Object.freeze({
+    rpc: "vinterro_agent_read_immutable_receipt",
+    args: Object.freeze(["p_run_id"]),
+    result: "signed_receipt_or_null",
+    security: "service_role_only",
+    migrationRequired: true,
+  }),
   signedSubmit: Object.freeze({
     rpc: "vinterro_agent_submit_signed_provider_result",
     args: Object.freeze([
@@ -171,6 +178,86 @@ export function createSupabaseAgentQueuePort({
     return data;
   }
 
+  async function reconcileReceipt(payload) {
+    if (signedSubmitEnabled !== true)
+      throw new Error("signed_read_not_enabled");
+    assertRunId(payload?.runId);
+    assertWorker(payload, workerId);
+
+    const source = payload?.expectedEvidence;
+    const expected = source && Object.freeze({
+      runId: source.runId,
+      workerId: source.workerId,
+      requestId: source.requestId,
+      outputSha256: source.outputSha256,
+      provider: source.provider,
+      model: source.model,
+      inputTokens: source.inputTokens,
+      outputTokens: source.outputTokens,
+    });
+    const expectedSignature = payload?.expectedSignature;
+    if (!expected || expected.runId !== payload.runId || expected.workerId !== workerId ||
+        !verifySignedEvidenceV2({
+          evidence: expected,
+          signature: expectedSignature,
+          publicKey: trustedKey,
+          expected,
+        })) throw new Error("invalid_expected_signed_evidence");
+
+    const data = await rpc(
+      LIVE_AGENT_QUEUE_CONTRACT.readReceipt.rpc,
+      { p_run_id: payload.runId },
+      "receipt_read_failed",
+    );
+    if (data === null)
+      return { receiptFound: false, verified: false, retryAllowed: false };
+    if (!data || typeof data !== "object" || Array.isArray(data) ||
+        data.signature_version !== 2 ||
+        data.run_id !== payload.runId ||
+        data.worker_id !== workerId ||
+        data.provider !== "openai-api" ||
+        typeof data.model !== "string" || data.model.trim().length < 2 ||
+        typeof data.provider_request_id !== "string" || data.provider_request_id.trim().length < 3 ||
+        !Number.isSafeInteger(data.input_tokens) || data.input_tokens < 0 ||
+        !Number.isSafeInteger(data.output_tokens) || data.output_tokens < 0 ||
+        !Number.isSafeInteger(data.input_tokens + data.output_tokens) ||
+        data.input_tokens + data.output_tokens <= 0 ||
+        typeof data.output_sha256 !== "string" || !/^[a-f0-9]{64}$/.test(data.output_sha256) ||
+        typeof data.evidence_signature !== "string" ||
+        !/^[A-Za-z0-9_-]{86}$/.test(data.evidence_signature))
+      throw new Error("invalid_signed_receipt_response");
+
+    const evidence = Object.freeze({
+      runId: data.run_id,
+      workerId: data.worker_id,
+      requestId: data.provider_request_id,
+      outputSha256: data.output_sha256,
+      provider: data.provider,
+      model: data.model,
+      inputTokens: data.input_tokens,
+      outputTokens: data.output_tokens,
+    });
+    if (!verifySignedEvidenceV2({
+      evidence,
+      signature: data.evidence_signature,
+      publicKey: trustedKey,
+      expected: evidence,
+    })) throw new Error("invalid_signed_receipt_signature");
+
+    const fields = Object.keys(expected);
+    if (fields.some(field => evidence[field] !== expected[field]) ||
+        data.evidence_signature !== expectedSignature)
+      throw new Error("receipt_conflict");
+
+    return {
+      receiptFound: true,
+      verified: true,
+      retryAllowed: false,
+      evidence,
+      signature: data.evidence_signature,
+    };
+  }
+
   async function failClaimedRun({ runId, errorCode }) {
     assertRunId(runId);
     if (!FAIL_CODES.has(errorCode)) throw new Error("invalid_worker_error");
@@ -188,6 +275,7 @@ export function createSupabaseAgentQueuePort({
       case "heartbeat": return heartbeat(payload);
       case "claim": return claim(payload);
       case "submitReceipt": return submitReceipt(payload);
+      case "reconcileReceipt": return reconcileReceipt(payload);
       case "fail": return failClaimedRun(payload);
       default: throw new Error("unsupported_queue_operation");
     }
@@ -195,6 +283,7 @@ export function createSupabaseAgentQueuePort({
 
   Object.defineProperties(queue, {
     failClaimedRun: { value: failClaimedRun, enumerable: true },
+    reconcileReceipt: { value: reconcileReceipt, enumerable: true },
     contract: { value: LIVE_AGENT_QUEUE_CONTRACT, enumerable: true },
   });
   return Object.freeze(queue);

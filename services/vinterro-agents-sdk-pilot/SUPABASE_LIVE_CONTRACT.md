@@ -26,6 +26,8 @@ The live `vinterro_internal.agent_execution_receipts` table has a primary key on
 
 The existing `vinterro_agent_submit_provider_result` RPC inserts an unsigned receipt and stores provider output text on `ercan_os_runs.output`. It is not compatible with the proposed V2 receipt gate, which requires signature version 2. The pilot must not call this legacy submit RPC.
 
+The live `vinterro_agent_read_immutable_receipt` currently returns legacy metadata only; it does not expose signature version, digest, or signature because those columns are not present in the live schema. The first V2 migration proposal also redefines that read RPC to return only the signed proof metadata (never output text). The isolated adapter's `reconcileReceipt` operation requires the caller's expected V2 evidence, verifies the returned Ed25519 signature with the protected public key, and reports `retryAllowed: false` even when no row is found. It never retries a provider call.
+
 The new `vinterro_agent_submit_signed_provider_result` RPC in `supabase/vinterro-agent-execution-signed-submit-v2-20261129.sql` is a proposal that depends on the V2 receipt-column migration. It verifies the output digest, checks the claimed run and fresh worker, inserts only metadata/digest/signature into the immutable receipt table, and stores reviewable text only on the run row. It is service_role-only and includes an idempotent same-evidence replay path.
 
 The queue adapter keeps signed submission disabled by default. Enable it only after both SQL proposals are independently reviewed and applied through an authorized change process.
