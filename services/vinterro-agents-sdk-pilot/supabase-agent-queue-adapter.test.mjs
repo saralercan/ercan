@@ -162,7 +162,7 @@ test("proposed signed-submit SQL is service-role-only, digest-bound and metadata
   )).replace(/--.*$/gm, "");
   assert.match(sql, /create\s+or\s+replace\s+function\s+public\.vinterro_agent_submit_signed_provider_result/i);
   assert.match(sql, /security\s+definer/i);
-  assert.match(sql, /auth\.jwt\(\)\s*->>\s*'role'\s*\)\s*<>\s*'service_role'/i);
+  assert.match(sql, /coalesce\(\s*auth\.jwt\(\)\s*->>\s*'role'\s*,\s*''\s*\)\s*<>\s*'service_role'/i);
   assert.match(sql, /extensions\.digest\(pg_catalog\.convert_to\(p_output_text,\s*'UTF8'\),\s*'sha256'\)/i);
   assert.match(sql, /for\s+update\s+of\s+r\s+skip\s+locked/i);
   assert.match(sql, /signature_version,\s*output_sha256,\s*evidence_signature/i);
