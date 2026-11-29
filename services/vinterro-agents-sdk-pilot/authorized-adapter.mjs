@@ -4,11 +4,16 @@ import { verifySignedEvidence, verifySignedEvidenceV2 } from "./signed-evidence.
 // The caller must provide authenticated backend RPC and a separately approved
 // provider implementation. A receipt means under_review, never completed.
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-export async function executeAuthorized({runId, workerId, rpc, provider, releaseApproved=false}) {
+
+function assertExecutionConfig({ runId, workerId, rpc, provider, releaseApproved }) {
   if (releaseApproved !== true) throw Error("release_gate_closed");
   if (typeof runId !== "string" || typeof workerId !== "string" ||
       !UUID.test(runId) || !/^[a-z0-9_.-]{3,128}$/i.test(workerId) ||
       typeof rpc !== "function" || typeof provider !== "function") throw Error("invalid_config");
+}
+
+export async function executeAuthorized({runId, workerId, rpc, provider, releaseApproved=false}) {
+  assertExecutionConfig({runId, workerId, rpc, provider, releaseApproved});
   await rpc("vinterro_agent_worker_heartbeat", {p_worker_id: workerId});
   const claimed = await rpc("vinterro_agent_claim_authorized_run",{p_run_id:runId,p_worker_id:workerId});
   if (claimed === null) return {status:"not_claimable",execution_verified:false};
@@ -31,24 +36,31 @@ export async function executeAuthorized({runId, workerId, rpc, provider, release
   return {status:"under_review",execution_verified:false,receipt_recorded:true};
 }
 
-// Optional isolated entry point: reserve a bounded allowance atomically before
-// invoking the provider. The reservation backend must reject duplicate run IDs
-// durably; an ambiguous reservation or provider failure is never refunded here.
-// The provider must enforce the supplied limits before making any API request.
+// Reserve the full per-run allowance before heartbeat or claim. This prevents
+// a budget denial from leaving a queue item claimed. Reservations are deliberately
+// not refunded when heartbeat/claim is unavailable or ambiguous; reconcile first.
 export async function executeBudgeted({reserve, maxInputTokens, maxOutputTokens, provider, ...options}) {
   if (typeof reserve !== "function" || typeof provider !== "function" ||
       !Number.isSafeInteger(maxInputTokens) || maxInputTokens <= 0 ||
       !Number.isSafeInteger(maxOutputTokens) || maxOutputTokens <= 0 ||
       !Number.isSafeInteger(maxInputTokens + maxOutputTokens)) throw Error("invalid_budget");
-  return executeAuthorized({...options, provider: async ({runId,workerId}) => {
-    const limits = {runId,workerId,maxInputTokens,maxOutputTokens};
-    const grant = await reserve({...limits});
-    if (grant?.approved !== true || grant.runId !== runId ||
-        grant.workerId !== workerId || grant.maxInputTokens !== maxInputTokens ||
-        grant.maxOutputTokens !== maxOutputTokens) throw Error("budget_denied");
+
+  // Fail closed before touching the budget ledger.
+  assertExecutionConfig({...options, provider, releaseApproved:options.releaseApproved});
+
+  const limits = {runId:options.runId,workerId:options.workerId,maxInputTokens,maxOutputTokens};
+  const grant = await reserve({...limits});
+  if (grant?.approved !== true || grant.runId !== limits.runId ||
+      grant.workerId !== limits.workerId || grant.maxInputTokens !== maxInputTokens ||
+      grant.maxOutputTokens !== maxOutputTokens) throw Error("budget_denied");
+
+  return executeAuthorized({...options, provider: async () => {
     const result = await provider({...limits});
-    if (!Number.isSafeInteger(result?.inputTokens) || result.inputTokens > maxInputTokens ||
-        !Number.isSafeInteger(result?.outputTokens) || result.outputTokens > maxOutputTokens)
+    if (!Number.isSafeInteger(result?.inputTokens) || result.inputTokens < 0 ||
+        result.inputTokens > maxInputTokens ||
+        !Number.isSafeInteger(result?.outputTokens) || result.outputTokens < 0 ||
+        result.outputTokens > maxOutputTokens ||
+        !Number.isSafeInteger(result.inputTokens + result.outputTokens))
       throw Error("budget_exceeded");
     return result;
   }});
@@ -71,7 +83,7 @@ export async function executeSignedBudgeted({publicKey, provider, ...options}) {
 // V2 is an explicit isolated path; legacy callers are not silently migrated.
 export async function executeSignedBudgetedV2({publicKey, provider, ...options}) {
   if (!publicKey || typeof provider !== "function") throw Error("invalid_signature_config");
-  // Reject invalid trust configuration before heartbeat, claim or budget reservation.
+  // Reject invalid trust configuration before budget reservation, heartbeat or claim.
   try {
     publicKey = publicKey?.type === "public" ? publicKey : createPublicKey(publicKey);
     if (publicKey.asymmetricKeyType !== "ed25519") throw Error("wrong_key_type");
