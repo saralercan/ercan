@@ -84,6 +84,12 @@ begin
 
     if found
       and v_run.status = 'under_review'
+      and v_run.output ->> 'worker_id' = p_worker_id
+      and v_run.output ->> 'provider' = p_provider
+      and v_run.output ->> 'model' = p_model
+      and v_run.output ->> 'provider_request_id' = p_provider_request_id
+      and v_run.output ->> 'input_tokens' = p_input_tokens::text
+      and v_run.output ->> 'output_tokens' = p_output_tokens::text
       and v_receipt.worker_id = p_worker_id
       and v_receipt.provider = p_provider
       and v_receipt.model = p_model
@@ -131,6 +137,8 @@ begin
      and r.output ->> 'requested_action' in ('read', 'research')
      and r.output ->> 'execution' = 'claimed_by_verified_worker'
      and r.output ->> 'worker_id' = p_worker_id
+     and r.output ->> 'operator_mfa_aal' = 'aal2'
+     and r.output ->> 'operator_mfa_verified_at' is not null
    for update of r skip locked;
 
   if not found then
