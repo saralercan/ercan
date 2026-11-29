@@ -113,23 +113,22 @@ test("closed release gate and invalid execution config fail before reservation",
 
 test("nonclaimable run keeps its reservation and never invokes the provider", async () => {
   const calls = [];
-  await assert.rejects(async () => {
-    const result = await executeBudgeted(baseOptions({
-      reserve: async grant => {
-        calls.push("reserve");
-        return { ...grant, approved: true };
-      },
-      rpc: async name => {
-        calls.push(name);
-        return null;
-      },
-      provider: async () => {
-        calls.push("provider");
-        return proof;
-      },
-    }));
-    assert.equal(result.status, "not_claimable");
-  }, /never/);
+  const result = await executeBudgeted(baseOptions({
+    reserve: async grant => {
+      calls.push("reserve");
+      return { ...grant, approved: true };
+    },
+    rpc: async name => {
+      calls.push(name);
+      return null;
+    },
+    provider: async () => {
+      calls.push("provider");
+      return proof;
+    },
+  }));
+
+  assert.equal(result.status, "not_claimable");
   assert.deepEqual(calls, [
     "reserve",
     "vinterro_agent_worker_heartbeat",
