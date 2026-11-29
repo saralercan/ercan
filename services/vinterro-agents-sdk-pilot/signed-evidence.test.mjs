@@ -42,7 +42,9 @@ test("signed budgeted adapter submits only authentic output for the claimed run"
     if(valid) {
       assert.equal((await pending).status,"under_review");
       assert.equal(receipts.length,1);
-      assert.equal(receipts[0].p_output_text,proof.text);
+      assert.deepEqual(receipts[0].evidence,evidence);
+      assert.equal(receipts[0].signature,signature);
+      assert.equal(Object.hasOwn(receipts[0],"text"),false);
     } else {
       await assert.rejects(pending,/invalid_signed_evidence/);
       assert.equal(receipts.length,0);

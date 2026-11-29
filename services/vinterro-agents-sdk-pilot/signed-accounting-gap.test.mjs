@@ -29,7 +29,7 @@ test("v1 receipt does not authenticate model or token accounting", async () => {
     assert.equal(result.status, "under_review");
     assert.equal(receipts.length, 1);
     const [field, value] = Object.entries(mutation)[0];
-    assert.equal(receipts[0][{ model: "p_model", inputTokens: "p_input_tokens", outputTokens: "p_output_tokens" }[field]], value);
+    assert.equal(receipts[0][{ model: "model", inputTokens: "inputTokens", outputTokens: "outputTokens" }[field]], value);
   }
 });
 
@@ -105,5 +105,5 @@ test("V2 receipt uses the same provider values that were signed", async () => {
   assert.equal(result.status,"under_review");
   assert.equal(reads,1);
   assert.equal(receipts.length,1);
-  assert.equal(receipts[0].p_model,"test-model");
+  assert.equal(receipts[0].model,"test-model");
 });
