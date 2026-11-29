@@ -28,8 +28,8 @@ function baseOptions(overrides = {}) {
     maxOutputTokens: 3,
     reserve: async grant => ({ ...grant, approved: true }),
     rpc: async name => {
-      if (name === "vinterro_agent_claim_authorized_run") return runId;
-      if (name === "vinterro_agent_submit_provider_result") return validReceipt;
+      if (name === "claim") return runId;
+      if (name === "submitReceipt") return validReceipt;
       return null;
     },
     provider: async () => proof,
@@ -49,8 +49,8 @@ test("budget reservation completes before heartbeat, claim, provider or receipt"
     },
     rpc: async name => {
       order.push(name);
-      if (name === "vinterro_agent_claim_authorized_run") return runId;
-      if (name === "vinterro_agent_submit_provider_result") return validReceipt;
+      if (name === "claim") return runId;
+      if (name === "submitReceipt") return validReceipt;
       return null;
     },
     provider: async limits => {
@@ -66,10 +66,10 @@ test("budget reservation completes before heartbeat, claim, provider or receipt"
   assert.equal(result.status, "under_review");
   assert.deepEqual(order, [
     "reserve",
-    "vinterro_agent_worker_heartbeat",
-    "vinterro_agent_claim_authorized_run",
+    "heartbeat",
+    "claim",
     "provider",
-    "vinterro_agent_submit_provider_result",
+    "submitReceipt",
   ]);
 });
 
@@ -131,7 +131,7 @@ test("nonclaimable run keeps its reservation and never invokes the provider", as
   assert.equal(result.status, "not_claimable");
   assert.deepEqual(calls, [
     "reserve",
-    "vinterro_agent_worker_heartbeat",
-    "vinterro_agent_claim_authorized_run",
+    "heartbeat",
+    "claim",
   ]);
 });

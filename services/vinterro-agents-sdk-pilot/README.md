@@ -11,3 +11,9 @@ This isolated pilot checks a real OpenAI Agents SDK coordinator-to-reviewer hand
 
 ## Integration gate
 Only after the live smoke passes: inspect the existing authorized claim/fail/receipt contracts, implement a tenant-scoped adapter, add approved read-only tools with idempotency and budget guards, validate signed execution receipts, and test against an isolated queue. Preserve existing production workers. Do not run live queued jobs or enable side-effect tools without review. No deployment or paid infrastructure is enabled by this PR.
+
+
+## Queue contract boundary (2026-11-29)
+The execution orchestrator uses an injected queue port with internal operations `heartbeat`, `claim`, and `submitReceipt`; these are **not** Supabase RPC names. The checked-in SQL defines the immutable execution-receipt table and service-role-only `vinterro_has_agent_execution_receipt(p_run_id)` lookup. The repository does not define Agents worker heartbeat, atomic-claim, or fail/retry RPCs. The similarly named `vinterro_prepare_first_touch` is an outreach email lock and must not be reused for agent execution.
+
+Do not connect a production Supabase queue adapter until the exact worker RPC/table contract is supplied and independently reviewed. The receipt port receives only identifiers, token accounting, V2 evidence and signature—not provider output text. No fail/retry behavior is inferred. The old `rpc` option is retained only as a legacy test-dispatcher alias; real integrations must use the explicit `queue` port.

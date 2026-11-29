@@ -10,14 +10,14 @@ test("closed release gate performs no calls",async()=>{
 test("unclaimable job never invokes model",async()=>{
   const calls=[];
   const out=await executeAuthorized({runId,workerId,releaseApproved:true,rpc:async(name)=>{calls.push(name);return null},provider:()=>assert.fail()});
-  assert.deepEqual(calls,["vinterro_agent_worker_heartbeat","vinterro_agent_claim_authorized_run"]);
+  assert.deepEqual(calls,["heartbeat","claim"]);
   assert.equal(out.status,"not_claimable");
 });
 test("valid receipt remains under review",async()=>{
   const calls=[];
   const out=await executeAuthorized({runId,workerId,releaseApproved:true,provider:async()=>proof,rpc:async(name,args)=>{
     calls.push(name); if(name.includes("claim"))return runId;
-    if(name.includes("submit")) {assert.equal(args.p_provider_request_id,proof.requestId);return {ok:true,run_id:runId,status:"under_review",independent_supervision_required:true}}
+    if(name.includes("submit")) {assert.equal(args.requestId,proof.requestId);return {ok:true,run_id:runId,status:"under_review",independent_supervision_required:true}}
   }});
   assert.equal(out.status,"under_review");assert.equal(out.execution_verified,false);assert.equal(calls.length,3);
 });
@@ -38,7 +38,7 @@ test("mismatched claim never invokes provider or submits receipt", async()=>{
   await assert.rejects(executeAuthorized({runId,workerId,releaseApproved:true,
     provider:()=>assert.fail("provider must not run"),
     rpc:async(name)=>{calls.push(name);return "b1234567-1234-4123-8123-123456789abc"}}),/claim_mismatch/);
-  assert.deepEqual(calls,["vinterro_agent_worker_heartbeat","vinterro_agent_claim_authorized_run"]);
+  assert.deepEqual(calls,["heartbeat","claim"]);
 });
 test("provider failure never retries or submits receipt", async()=>{
   const calls=[]; let attempts=0;

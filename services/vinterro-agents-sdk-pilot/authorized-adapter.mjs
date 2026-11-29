@@ -5,17 +5,21 @@ import { verifySignedEvidence, verifySignedEvidenceV2 } from "./signed-evidence.
 // provider implementation. A receipt means under_review, never completed.
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-function assertExecutionConfig({ runId, workerId, rpc, provider, releaseApproved }) {
+function assertExecutionConfig({ runId, workerId, queue, rpc, provider, releaseApproved }) {
   if (releaseApproved !== true) throw Error("release_gate_closed");
+  if (queue !== undefined && rpc !== undefined) throw Error("invalid_config");
+  const queueCall = queue ?? rpc; // rpc is retained only as a legacy injected test dispatcher.
   if (typeof runId !== "string" || typeof workerId !== "string" ||
       !UUID.test(runId) || !/^[a-z0-9_.-]{3,128}$/i.test(workerId) ||
-      typeof rpc !== "function" || typeof provider !== "function") throw Error("invalid_config");
+      typeof queueCall !== "function" || typeof provider !== "function") throw Error("invalid_config");
 }
 
-export async function executeAuthorized({runId, workerId, rpc, provider, releaseApproved=false}) {
-  assertExecutionConfig({runId, workerId, rpc, provider, releaseApproved});
-  await rpc("vinterro_agent_worker_heartbeat", {p_worker_id: workerId});
-  const claimed = await rpc("vinterro_agent_claim_authorized_run",{p_run_id:runId,p_worker_id:workerId});
+export async function executeAuthorized({runId, workerId, queue, rpc, provider, releaseApproved=false}) {
+  const queueCall = queue ?? rpc;
+  assertExecutionConfig({runId, workerId, queue, rpc, provider, releaseApproved});
+  // These are injected port operations, not guessed Supabase RPC names.
+  await queueCall("heartbeat", {workerId});
+  const claimed = await queueCall("claim", {runId, workerId});
   if (claimed === null) return {status:"not_claimable",execution_verified:false};
   if (claimed !== runId) throw Error("claim_mismatch");
   // No retry after an ambiguous provider/receipt response. The operator must
@@ -27,9 +31,17 @@ export async function executeAuthorized({runId, workerId, rpc, provider, release
       !Number.isSafeInteger(p.outputTokens) || p.outputTokens < 0 ||
       !Number.isSafeInteger(p.inputTokens+p.outputTokens) || p.inputTokens+p.outputTokens <= 0 ||
       typeof p.text !== "string" || !p.text.trim() || p.text.length>16000) throw Error("invalid_provider_evidence");
-  const receipt = await rpc("vinterro_agent_submit_provider_result",{
-    p_run_id:runId,p_worker_id:workerId,p_provider:p.provider,p_model:p.model,
-    p_provider_request_id:p.requestId,p_input_tokens:p.inputTokens,p_output_tokens:p.outputTokens,p_output_text:p.text
+  const receipt = await queueCall("submitReceipt", {
+    runId,
+    workerId,
+    provider: p.provider,
+    model: p.model,
+    requestId: p.requestId,
+    inputTokens: p.inputTokens,
+    outputTokens: p.outputTokens,
+    // The receipt port receives signed proof metadata, never provider output text.
+    evidence: p.evidence ?? null,
+    signature: p.signature ?? null,
   });
   if (receipt?.ok !== true || receipt.run_id !== runId || receipt.status !== "under_review" ||
       receipt.independent_supervision_required !== true) throw Error("receipt_unverified");
