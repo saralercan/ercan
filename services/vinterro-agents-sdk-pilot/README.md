@@ -1,19 +1,23 @@
 # Agents SDK pilot (not production)
 
-This isolated pilot checks a real OpenAI Agents SDK coordinator-to-reviewer handoff using synthetic data. It does not read or write the live queue, call external business tools, send email, or mark a production task complete.
+This isolated pilot checks an OpenAI Agents SDK coordinator-to-reviewer handoff using synthetic data. It does not scan the live queue, call external business tools, send email, or mark a production task complete.
 
 ## Verification
 - Node.js 22+.
-- Run `npm install --package-lock-only --ignore-scripts` and review/commit the generated lockfile before CI or deployment.
-- Run `npm ci --ignore-scripts`, then `npm test`. These tests use mock SDK responses and are not evidence of live execution.
-- In an authorized cloud environment, configure OPENAI_API_KEY via the secret store, OPENAI_MODEL to a model available to the account, and VINTERRO_SDK_ALLOW_PAID_SMOKE=true. Run `npm run smoke` manually. This can incur OpenAI API charges. Do not put secrets in git.
-- A successful smoke is only evidence of a synthetic handoff. Provider quota, available model, runtime compatibility, trace evidence and costs must be independently verified.
+- `@openai/agents` is pinned to `0.22.0`; use `npm ci --ignore-scripts` to verify the committed lockfile.
+- Run `npm test`. These tests use mock SDK responses and are not evidence of provider-backed execution.
+- A real synthetic smoke requires an already authorized secret-store configuration, a verified existing API budget and explicit `VINTERRO_SDK_ALLOW_PAID_SMOKE=true`. It may incur provider charges. Never put secrets in git or logs.
+- SDK import and Agent/handoff construction checks are not a real provider handoff.
 
-## Integration gate
-Only after the live smoke passes: inspect the existing authorized claim/fail/receipt contracts, implement a tenant-scoped adapter, add approved read-only tools with idempotency and budget guards, validate signed execution receipts, and test against an isolated queue. Preserve existing production workers. Do not run live queued jobs or enable side-effect tools without review. No deployment or paid infrastructure is enabled by this PR.
+## Supabase integration gate
+The live worker contracts were read from Supabase catalog metadata on 2026-11-29 and recorded in [SUPABASE_LIVE_CONTRACT.md](./SUPABASE_LIVE_CONTRACT.md). The isolated adapter maps the exact heartbeat, atomic claim and terminal fail RPCs. It does not call them in tests.
 
+Signed submission remains disabled by default. It requires both reviewed SQL proposals:
+1. `supabase/vinterro-agent-execution-receipt-signature-v2-20261129.sql`
+2. `supabase/vinterro-agent-execution-signed-submit-v2-20261129.sql`
 
-## Queue contract boundary (2026-11-29)
-The execution orchestrator uses an injected queue port with internal operations `heartbeat`, `claim`, and `submitReceipt`; these are **not** Supabase RPC names. The checked-in SQL defines the immutable execution-receipt table and service-role-only `vinterro_has_agent_execution_receipt(p_run_id)` lookup. The repository does not define Agents worker heartbeat, atomic-claim, or fail/retry RPCs. The similarly named `vinterro_prepare_first_touch` is an outreach email lock and must not be reused for agent execution.
+The proposed signed-submit RPC stores only run/worker/provider/request/token metadata plus digest/signature in the immutable receipt row. It stores output text on `ercan_os_runs.output` for independent review. The legacy unsigned submit RPC is deliberately not used by the pilot. No migration has been applied to the live database.
 
-Do not connect a production Supabase queue adapter until the exact worker RPC/table contract is supplied and independently reviewed. The receipt port receives only identifiers, token accounting, V2 evidence and signature—not provider output text. No fail/retry behavior is inferred. The old `rpc` option is retained only as a legacy test-dispatcher alias; real integrations must use the explicit `queue` port.
+The existing fail RPC is terminal: it marks a matching claimed run as `error` and sets `completed_at`; it is not a retry/requeue operation. Do not auto-fail ambiguous provider or receipt responses.
+
+No production merge/deploy, live queue operation, Supabase mutation, paid resource, external business action, or Vinterro One health-tracking automation change is authorized by this pilot.
