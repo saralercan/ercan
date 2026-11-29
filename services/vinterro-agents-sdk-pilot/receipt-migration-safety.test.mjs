@@ -74,22 +74,22 @@ test("base receipt contract stays immutable and service-role scoped", () => {
 
 test("V2 immutable receipt read returns signed metadata only to service_role", () => {
   const functionSql = migration.match(
-    /create\\s+or\\s+replace\\s+function\\s+public\\.vinterro_agent_read_immutable_receipt[\\s\\S]*?\\$function\\$;/i,
+    /create\s+or\s+replace\s+function\s+public\.vinterro_agent_read_immutable_receipt[\s\S]*?\$function\$;/i,
   )?.[0];
   assert.ok(functionSql, "V2 read function must be present");
-  assert.match(functionSql, /returns\\s+jsonb/i);
-  assert.match(functionSql, /security\\s+definer/i);
-  assert.match(functionSql, /auth\\.jwt\\(\\)\\s*->>\\s*'role'/i);
+  assert.match(functionSql, /returns\s+jsonb/i);
+  assert.match(functionSql, /security\s+definer/i);
+  assert.match(functionSql, /auth\.jwt\(\)\s*->>\s*'role'/i);
   assert.match(functionSql, /'signature_version'/i);
   assert.match(functionSql, /'output_sha256'/i);
   assert.match(functionSql, /'evidence_signature'/i);
   assert.doesNotMatch(functionSql, /'text'|output_text/i);
   assert.match(
     migration,
-    /revoke\\s+all\\s+on\\s+function\\s+public\\.vinterro_agent_read_immutable_receipt\\(uuid\\)\\s+from\\s+public,\\s*anon,\\s*authenticated/i,
+    /revoke\s+all\s+on\s+function\s+public\.vinterro_agent_read_immutable_receipt\(uuid\)\s+from\s+public,\s*anon,\s*authenticated/i,
   );
   assert.match(
     migration,
-    /grant\\s+execute\\s+on\\s+function\\s+public\\.vinterro_agent_read_immutable_receipt\\(uuid\\)\\s+to\\s+service_role/i,
+    /grant\s+execute\s+on\s+function\s+public\.vinterro_agent_read_immutable_receipt\(uuid\)\s+to\s+service_role/i,
   );
 });
