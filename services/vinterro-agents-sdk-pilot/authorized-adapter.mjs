@@ -39,7 +39,9 @@ export async function executeAuthorized({runId, workerId, queue, rpc, provider, 
     requestId: p.requestId,
     inputTokens: p.inputTokens,
     outputTokens: p.outputTokens,
-    // The receipt port receives signed proof metadata, never provider output text.
+    // The signed-submit RPC stores text on the run for independent review;
+    // the immutable receipt row stores only the digest and signature metadata.
+    outputText: p.text,
     evidence: p.evidence ?? null,
     signature: p.signature ?? null,
   });
