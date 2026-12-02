@@ -2,7 +2,7 @@
 import json
 import unittest
 from types import SimpleNamespace
-import httpx
+import httpx2 as httpx
 from openai import AsyncOpenAI
 from agents import Agent, RunConfig
 from responses_provider import invoke_once
