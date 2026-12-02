@@ -1,0 +1,81 @@
+{
+  "schema": "portable-reference-v1",
+  "importable_agentkit": false,
+  "activation": "explicit_operator_command_only",
+  "nodes": [
+    {
+      "id": "route",
+      "kind": "deterministic_role_validation"
+    },
+    {
+      "id": "produce",
+      "kind": "agents_sdk_responses"
+    },
+    {
+      "id": "review",
+      "kind": "separate_model_eval"
+    },
+    {
+      "id": "correct",
+      "kind": "bounded_repair",
+      "max_attempts": 1
+    },
+    {
+      "id": "retest",
+      "kind": "fresh_review"
+    },
+    {
+      "id": "evidence",
+      "kind": "candidate_receipts"
+    },
+    {
+      "id": "gate",
+      "kind": "external_independent_review_required"
+    },
+    {
+      "id": "codex",
+      "kind": "separately_authorized_sandbox_handoff"
+    },
+    {
+      "id": "mcp",
+      "kind": "optional_reviewed_read_only_tool"
+    }
+  ],
+  "edges": [
+    [
+      "route",
+      "produce"
+    ],
+    [
+      "produce",
+      "review"
+    ],
+    [
+      "review",
+      "correct"
+    ],
+    [
+      "correct",
+      "retest"
+    ],
+    [
+      "review",
+      "evidence"
+    ],
+    [
+      "retest",
+      "evidence"
+    ],
+    [
+      "evidence",
+      "gate"
+    ]
+  ],
+  "limits": {
+    "max_turns_per_call": 4,
+    "max_repairs": 1,
+    "max_roles": 4
+  },
+  "external_writes": false,
+  "production_release": false
+}
