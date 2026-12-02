@@ -5,7 +5,7 @@
   "nodes": [
     {
       "id": "route",
-      "kind": "deterministic_role_validation"
+      "kind": "sdk_workflow_migration"
     },
     {
       "id": "produce",
@@ -74,7 +74,10 @@
   "limits": {
     "max_turns_per_call": 4,
     "max_repairs": 1,
-    "max_roles": 4
+    "max_roles": 4,
+    "max_task_chars": 12000,
+    "max_output_chars": 24000,
+    "call_timeout_seconds": 90
   },
   "external_writes": false,
   "production_release": false

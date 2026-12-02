@@ -36,5 +36,41 @@ class ContractTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(result["model_review_pass"])
         self.assertEqual(result["state"], "NOT_VERIFIED")
 
+    async def test_oversized_task_stops_before_call(self):
+        async def invoke(role, prompt):
+            self.fail("must not invoke")
+        with self.assertRaises(ValueError):
+            await execute("x" * 12001, ["research"], invoke)
+
+    async def test_duplicate_receipt_fails_closed(self):
+        async def invoke(role, prompt):
+            return "draft", [{"response_id": "same", "total_tokens": 1}]
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            await execute("synthetic", ["research"], invoke)
+
+    async def test_malformed_receipt_fails_closed(self):
+        async def invoke(role, prompt):
+            return "draft", [{"response_id": "r", "total_tokens": -1}]
+        with self.assertRaisesRegex(ValueError, "invalid"):
+            await execute("synthetic", ["research"], invoke)
+
+    async def test_oversized_output_stops(self):
+        async def invoke(role, prompt):
+            return "x" * 24001, []
+        with self.assertRaisesRegex(ValueError, "output"):
+            await execute("synthetic", ["research"], invoke)
+
+    async def test_repair_then_pass_requires_external_review(self):
+        calls = []
+        async def invoke(role, prompt):
+            calls.append(role)
+            if role == "reviewer":
+                return ({"verdict":"PASS","findings":[]} if calls.count("reviewer") == 2 else {"verdict":"FAIL","findings":["fix"]}), []
+            return "draft", []
+        result = await execute("synthetic", ["content"], invoke)
+        self.assertTrue(result["model_review_pass"])
+        self.assertFalse(result["release_allowed"])
+        self.assertEqual(result["state"], "NOT_VERIFIED")
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,19 @@
+name: Cookbook reference contract tests
+on:
+  pull_request:
+    paths:
+      - 'examples/openai-cookbook-reference/**'
+      - '.github/workflows/openai-cookbook-reference.yml'
+permissions:
+  contents: read
+jobs:
+  offline-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run offline synthetic contract tests
+        working-directory: examples/openai-cookbook-reference
+        run: python3 -m unittest -v

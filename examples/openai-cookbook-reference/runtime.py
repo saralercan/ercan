@@ -9,6 +9,9 @@ from urllib.parse import urlparse
 ROLES = frozenset({"research", "engineering", "sales", "content", "quality"})
 MAX_ROLES = 4
 MAX_TURNS = 4
+MAX_TASK_CHARS = 12000
+MAX_OUTPUT_CHARS = 24000
+CALL_TIMEOUT_SECONDS = 90
 
 def validate_roles(roles):
     if not isinstance(roles, list) or not 1 <= len(roles) <= MAX_ROLES:
@@ -35,12 +38,23 @@ def candidate_receipts(result):
 
 async def execute(task, roles, invoke):
     roles = validate_roles(roles)
-    if not isinstance(task, str) or not task.strip():
-        raise ValueError("task required")
+    if not isinstance(task, str) or not task.strip() or len(task) > MAX_TASK_CHARS:
+        raise ValueError("bounded nonempty task required")
     evidence = []
     async def call(role, prompt):
-        output, receipts = await invoke(role, prompt)
-        evidence.extend(receipts)
+        output, receipts = await asyncio.wait_for(invoke(role, prompt), timeout=CALL_TIMEOUT_SECONDS)
+        if len(json.dumps(output)) > MAX_OUTPUT_CHARS:
+            raise ValueError("output exceeds bounded size")
+        if not isinstance(receipts, list):
+            raise ValueError("invalid candidate receipt list")
+        seen = {r["response_id"] for r in evidence}
+        for r in receipts:
+            if not isinstance(r, dict) or not isinstance(r.get("response_id"), str) or not r["response_id"] or type(r.get("total_tokens")) is not int or r["total_tokens"] <= 0:
+                raise ValueError("invalid candidate receipt")
+            if r["response_id"] in seen:
+                raise ValueError("duplicate candidate receipt")
+            seen.add(r["response_id"])
+            evidence.append(r)
         return output
     drafts = []
     for role in roles:
@@ -63,9 +77,9 @@ def build_read_only_mcp(url, approved):
     parsed = urlparse(url)
     if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
         raise ValueError("trusted HTTPS endpoint required")
-    approved = frozenset(approved)
-    if not approved or any(not isinstance(n, str) or not n for n in approved):
+    if not isinstance(approved, (list, tuple, set, frozenset)) or not approved or any(not isinstance(n, str) or not n for n in approved):
         raise ValueError("explicit reviewed tool names required")
+    approved = frozenset(approved)
     def decide(request):
         allowed = allow_mcp_tool(request.data.name, approved)
         return {"approve": allowed, "reason": "Explicit read-only allowlist" if allowed else "Denied"}
@@ -91,6 +105,8 @@ def sdk_invoker(model, read_only_tool=None):
                       output_type=Review if reviewer else str)
         result = await Runner.run(agent, prompt, max_turns=MAX_TURNS,
                                   run_config=RunConfig(tracing_disabled=True))
+        if getattr(result, "interruptions", None):
+            raise RuntimeError("unresolved approval; execution stopped")
         output = result.final_output.model_dump() if reviewer else result.final_output
         return output, candidate_receipts(result)
     return invoke
