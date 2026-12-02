@@ -6,7 +6,7 @@ credentials discovery, or implicit approval. Never marks a task complete.
 """
 from dataclasses import dataclass
 from queue_contract import execute_authorized
-from responses_provider import invoke_once
+from responses_provider import invoke_once, validate_client
 
 @dataclass(frozen=True)
 class AuthorizedTask:
@@ -20,6 +20,8 @@ async def run_explicit_task(*, run_id, worker_id, rpc, read_claimed_task, client
         raise PermissionError("explicit operator and API approval required")
     if not callable(read_claimed_task) or client is None or not isinstance(model, str) or not model.strip():
         raise ValueError("authorized reader, client and model required")
+
+    validate_client(client)
 
     async def provider(claimed_run_id, claimed_worker_id):
         task = await read_claimed_task(claimed_run_id, claimed_worker_id)

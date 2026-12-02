@@ -35,6 +35,18 @@ class SDKCompatibility(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(evidence.result.request_id,"req_fixture")
         self.assertEqual(evidence.response_id,"resp_fixture")
 
+    async def test_sdk_retries_rejected_before_network(self):
+        requests = []
+        def transport(request):
+            requests.append(request)
+            return httpx.Response(500)
+        async with AsyncOpenAI(api_key="fixture-not-a-real-key", base_url="https://api.openai.com/v1",
+                              http_client=httpx.AsyncClient(transport=httpx.MockTransport(transport)),
+                              max_retries=2) as client:
+            with self.assertRaisesRegex(ValueError, "client_must_disable_retries"):
+                await invoke_once(client, task="Synthetic", model="gpt-test", approved=True)
+        self.assertEqual(requests, [])
+
     def test_mcp_configuration_and_approval(self):
         tool = build_read_only_mcp("https://example.invalid/mcp", ["read"])
         self.assertEqual(tool.tool_config["require_approval"],"always")

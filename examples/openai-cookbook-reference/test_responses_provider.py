@@ -18,7 +18,7 @@ class ProviderTests(unittest.IsolatedAsyncioTestCase):
         async def create(**kwargs):
             calls.append(kwargs)
             return raw_response()
-        client=NS(responses=NS(with_raw_response=NS(create=create)))
+        client=NS(max_retries=0,responses=NS(with_raw_response=NS(create=create)))
         out=await invoke_once(client,task="synthetic",model="test",approved=True)
         self.assertEqual(len(calls),1)
         self.assertEqual(calls[0]["tools"],[])
@@ -27,6 +27,11 @@ class ProviderTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(calls[0]["max_output_tokens"],512)
         self.assertEqual(out.result.request_id,"req_test")
         self.assertEqual(out.response_id,"resp_test")
+    async def test_retrying_client_rejected(self):
+        for client in (NS(max_retries=2), NS(), NS(max_retries=False)):
+            with self.assertRaisesRegex(ValueError, "client_must_disable_retries"):
+                await invoke_once(client, task="synthetic", model="test", approved=True)
+
     def test_incomplete(self):
         with self.assertRaisesRegex(ValueError,"response_not_completed"):
             parse_evidence(raw_response(status="incomplete"))

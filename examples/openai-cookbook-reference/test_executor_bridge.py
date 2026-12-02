@@ -12,7 +12,7 @@ class BridgeTests(unittest.IsolatedAsyncioTestCase):
         self.claim = RUN
         self.task = AuthorizedTask(RUN, WORKER, "Synthetic library notice")
         self.raw = raw_response()
-        self.client = NS(responses=NS(with_raw_response=NS(create=self.create)))
+        self.client = NS(max_retries=0,responses=NS(with_raw_response=NS(create=self.create)))
 
     async def rpc(self, name, params):
         self.events.append(name)
@@ -53,6 +53,12 @@ class BridgeTests(unittest.IsolatedAsyncioTestCase):
         for operator, api in [(False, True), (True, False), (False, False)]:
             with self.assertRaises(PermissionError):
                 await self.invoke(operator, api)
+        self.assertEqual(self.events, [])
+
+    async def test_retrying_client_rejected_before_claim(self):
+        self.client.max_retries = 2
+        with self.assertRaisesRegex(ValueError, "client_must_disable_retries"):
+            await self.invoke()
         self.assertEqual(self.events, [])
 
     async def test_unclaimable_no_read_no_provider(self):

@@ -39,6 +39,11 @@ def parse_evidence(raw):
             raise ValueError("unexpected_message")
     return ResponseEvidence(result, response_id)
 
+def validate_client(client):
+    retries = getattr(client, "max_retries", None)
+    if type(retries) is not int or retries != 0:
+        raise ValueError("client_must_disable_retries")
+
 async def invoke_once(client, *, task, model, approved=False):
     if approved is not True:
         raise PermissionError("explicit_api_approval_required")
@@ -46,6 +51,7 @@ async def invoke_once(client, *, task, model, approved=False):
         raise ValueError("invalid_task")
     if not isinstance(model, str) or not model.strip():
         raise ValueError("invalid_model")
+    validate_client(client)
     raw = await client.responses.with_raw_response.create(
         model=model, input=task, instructions="Produce a factual text draft only. Never claim external actions or verification.",
         tools=[], tool_choice="none", store=False, background=False, max_output_tokens=512)
