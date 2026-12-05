@@ -35,7 +35,11 @@ export async function sendHeartbeat({origin,key,workerId,fetchImpl=fetch,now=Dat
  return data;
 }
 export async function runBridge({env=process.env,fetchImpl=fetch,signal,intervalMs=DEFAULT_INTERVAL_MS,onEvent=()=>{},delay=sleep}={}){
- if(env.VINTERRO_LIFECYCLE_BRIDGE_ENABLED!=="true"){onEvent({state:"disabled",execution:false});return {state:"disabled",ticks:0};}
+ if(env.VINTERRO_LIFECYCLE_BRIDGE_ENABLED!=="true"){
+  onEvent({state:"disabled",execution:false});
+  if(signal){await new Promise(resolve=>{if(signal.aborted)return resolve();signal.addEventListener("abort",resolve,{once:true});});}
+  return {state:"disabled",ticks:0};
+ }
  const origin=env.VINTERRO_RENDER_GATEWAY_URL,key=env.VINTERRO_BRIDGE_HMAC_KEY,workerId=env.VINTERRO_WORKER_ID||"vinterro-sdk-staging";
  if(!origin||!key||Buffer.byteLength(key)<32)throw new Error("bridge_configuration_missing");
  if(!Number.isSafeInteger(intervalMs)||intervalMs<15000)throw new Error("bridge_interval_invalid");
