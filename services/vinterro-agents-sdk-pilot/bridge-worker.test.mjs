@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import {createHmac} from "node:crypto";
 import assert from "node:assert/strict";
-import {makeHeartbeat,requestSignature,responseSignature,sendHeartbeat,runBridge,verifyResponse} from "./bridge-worker.mjs";
+import {makeHeartbeat,requestSignature,responseSignature,sendHeartbeat,runBridge,runOnce,verifyResponse} from "./bridge-worker.mjs";
 
 const KEY="a".repeat(64),WORKER="vinterro-sdk-staging";
 test("heartbeat signs method path timestamp and exact body",()=>{
@@ -41,4 +41,21 @@ test("disabled mode sends no network requests",async()=>{
  const controller=new AbortController();controller.abort();let calls=0;
  const result=await runBridge({env:{VINTERRO_LIFECYCLE_BRIDGE_ENABLED:"false"},fetchImpl:async()=>{calls++;throw Error("should_not_call");},signal:controller.signal});
  assert.deepEqual(result,{state:"disabled",ticks:0});assert.equal(calls,0);
+});
+
+test("one-shot mode stays disabled and makes no network request by default",async()=>{
+ let calls=0;
+ const result=await runOnce({env:{VINTERRO_LIFECYCLE_BRIDGE_ENABLED:"false"},fetchImpl:async()=>{calls++;throw Error("unexpected");}});
+ assert.deepEqual(result,{state:"disabled",ticks:0});assert.equal(calls,0);
+});
+test("one-shot mode sends exactly one signed heartbeat and returns",async()=>{
+ let calls=0;
+ const fetchImpl=async(_url,init)=>{
+  calls++;
+  const now=String(Date.now());
+  const body=JSON.stringify({state:"heartbeat_recorded",receipt_id:"00000000-0000-4000-8000-000000000001",worker_id:WORKER,mode:"review-only",execution:false,db_recorded:true});
+  return new Response(body,{status:200,headers:{"x-bridge-response-timestamp":now,"x-bridge-response-signature":responseSignature(KEY,now,body)}});
+ };
+ const result=await runOnce({env:{VINTERRO_LIFECYCLE_BRIDGE_ENABLED:"true",VINTERRO_RENDER_GATEWAY_URL:"https://draganddrop-support-pg-qa-q3pm.onrender.com",VINTERRO_BRIDGE_HMAC_KEY:KEY,VINTERRO_WORKER_ID:WORKER},fetchImpl});
+ assert.equal(result.state,"completed");assert.equal(result.ticks,1);assert.equal(calls,1);
 });
