@@ -34,6 +34,14 @@ export async function sendHeartbeat({origin,key,workerId,fetchImpl=fetch,now=Dat
  if(data.state!=="heartbeat_recorded"||data.worker_id!==workerId||data.mode!=="review-only"||data.execution!==false||data.db_recorded!==true)throw new Error("gateway_receipt_invalid");
  return data;
 }
+export async function runOnce({env=process.env,fetchImpl=fetch,onEvent=()=>{}}={}) {
+ if(env.VINTERRO_LIFECYCLE_BRIDGE_ENABLED!=="true")return {state:"disabled",ticks:0};
+ const origin=env.VINTERRO_RENDER_GATEWAY_URL,key=env.VINTERRO_BRIDGE_HMAC_KEY,workerId=env.VINTERRO_WORKER_ID||"vinterro-sdk-staging";
+ if(!origin||!key||Buffer.byteLength(key)<32)throw new Error("bridge_configuration_missing");
+ const receipt=await sendHeartbeat({origin,key,workerId,fetchImpl});
+ onEvent({state:"heartbeat_recorded",tick:1,receipt_id:receipt.receipt_id,execution:false});
+ return {state:"completed",ticks:1,receipt};
+}
 export async function runBridge({env=process.env,fetchImpl=fetch,signal,intervalMs=DEFAULT_INTERVAL_MS,onEvent=()=>{},delay=sleep}={}){
  if(env.VINTERRO_LIFECYCLE_BRIDGE_ENABLED!=="true"){
   onEvent({state:"disabled",execution:false});
@@ -63,6 +71,11 @@ export async function runBridge({env=process.env,fetchImpl=fetch,signal,interval
 if(import.meta.url===new URL(process.argv[1]||"", "file://").href){
  const controller=new AbortController();
  process.once("SIGTERM",()=>controller.abort());process.once("SIGINT",()=>controller.abort());
- try{const result=await runBridge({signal:controller.signal,onEvent:e=>console.log(JSON.stringify(e))});console.log(JSON.stringify(result));}
- catch(e){console.error(JSON.stringify({state:"blocked",reason:e instanceof Error?e.message:"unknown",execution:false}));process.exitCode=1;}
+ try{
+  const event=e=>console.log(JSON.stringify(e));
+  const result=process.argv.includes("--once")
+   ?await runOnce({onEvent:event})
+   :await runBridge({signal:controller.signal,onEvent:event});
+  console.log(JSON.stringify(result));
+ }catch(e){console.error(JSON.stringify({state:"blocked",reason:e instanceof Error?e.message:"unknown",execution:false}));process.exitCode=1;}
 }
