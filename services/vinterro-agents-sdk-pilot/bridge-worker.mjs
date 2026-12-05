@@ -8,7 +8,7 @@ const DEFAULT_INTERVAL_MS=30_000;
 
 export function canonicalBody(value){return JSON.stringify(value);}
 export function requestSignature(key,ts,body){return createHmac("sha256",key).update("vinterro-bridge-v33\nPOST\n"+PATH+"\n"+ts+"\n"+body).digest("hex");}
-export function responseSignature(key,ts,body){return createHmac("sha256",key).update("vinterro-bridge-v33\nRESPONSE\n"+ts+"\n"+body).digest("hex");}
+export function responseSignature(key,ts,body){return createHmac("sha256",key).update("vinterro-bridge-v33\nRESPONSE\n"+PATH+"\n"+ts+"\n"+body).digest("hex");}
 export function verifyResponse({key,headers,body,now=Date.now()}){
  const ts=headers.get("x-bridge-response-timestamp"),sig=headers.get("x-bridge-response-signature");
  if(!/^\d{13}$/.test(ts||"")||Math.abs(now-Number(ts))>WINDOW_MS||!/^[a-f0-9]{64}$/.test(sig||"")||typeof body!=="string"||Buffer.byteLength(body)>MAX_BODY)return false;
