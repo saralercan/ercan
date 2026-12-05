@@ -1,0 +1,47 @@
+name: Isolated signed service transfer QA
+on:
+  push:
+    branches: [qa/support-bridge-v28-20261205]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify one synthetic signed transfer
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import {createHash,verify,createPublicKey} from 'node:crypto';
+          import {setTimeout as sleep} from 'node:timers/promises';
+          const base='https://draganddrop-support-pg-qa-q3pm.onrender.com/qa/v28';
+          const get=async (url,init={})=>fetch(url,{...init,redirect:'error',signal:AbortSignal.timeout(12000)});
+          let c;
+          for(let i=0;i<30;i++){
+            try{const r=await get(base+'/challenge');if(r.status===200){c=await r.json();break;}}catch{}
+            await sleep(4000);
+          }
+          if(!c||!/^[a-f0-9]{64}$/.test(c.challenge)||c.task?.kind!=='synthetic_review_probe'||c.task?.requires_approval!==true||c.task?.execution!==false)throw Error('challenge_unavailable');
+          const body=JSON.stringify({challenge:c.challenge,task:c.task});
+          const hash=createHash('sha256').update(body).digest('hex');
+          const audience='dd-support-v28:'+hash;
+          const u=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+          if(u.protocol!=='https:')throw Error('bad_oidc_url');
+          u.searchParams.set('audience',audience);
+          const id=await get(u,{headers:{Authorization:'Bearer '+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}});
+          if(!id.ok)throw Error('oidc_issuance');
+          const token=(await id.json()).value;
+          if(typeof token!=='string')throw Error('oidc_token');
+          const submit=()=>get(base+'/transfer',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body});
+          const r=await submit();
+          if(r.status!==200)throw Error('transfer_http_'+r.status);
+          const e=await r.json();
+          const receipt=JSON.parse(e.body);
+          if(!verify(null,Buffer.from(e.body),createPublicKey(c.public_key),Buffer.from(e.signature,'base64url'))||receipt.task_hash!==hash||receipt.challenge!==c.challenge||receipt.state!=='received_for_review'||receipt.execution!==false||receipt.run_id!==process.env.GITHUB_RUN_ID)throw Error('receipt_invalid');
+          console.log('SIGNED_CROSS_SERVICE_RECEIPT_VERIFIED');
+          const replay=await submit();
+          if(replay.status!==409)throw Error('replay_not_denied_'+replay.status);
+          console.log('CROSS_SERVICE_REPLAY_REJECTED');
+          NODE
