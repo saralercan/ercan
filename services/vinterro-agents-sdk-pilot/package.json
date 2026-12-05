@@ -7,7 +7,9 @@
   },
   "scripts": {
     "test": "node --test pilot.test.mjs",
-    "smoke": "node pilot.mjs"
+    "smoke": "node pilot.mjs",
+    "test:bridge": "node --test bridge-worker.test.mjs",
+    "start:bridge": "node bridge-worker.mjs"
   },
   "dependencies": {
     "@openai/agents": "0.22.0"
