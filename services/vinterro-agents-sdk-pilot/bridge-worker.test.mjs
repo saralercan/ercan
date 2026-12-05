@@ -29,7 +29,7 @@ test("signed gateway response binds worker, receipt and review-only mode",async(
  assert.equal(out.state,"heartbeat_recorded");assert.equal(out.execution,false);
 });
 test("response signature binds the heartbeat route",()=>{
- const body="{\\"ok\\":true}",ts="1764930000000";
+ const body="{\"ok\":true}",ts="1764930000000";
  const expected=createHmac("sha256",KEY).update("vinterro-bridge-v33\\nRESPONSE\\n/bridge/v33/heartbeat\\n"+ts+"\\n"+body).digest("hex");
  assert.equal(responseSignature(KEY,ts,body),expected);
 });
