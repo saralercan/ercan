@@ -1,4 +1,5 @@
 import {test} from "node:test";
+import {createHmac} from "node:crypto";
 import assert from "node:assert/strict";
 import {makeHeartbeat,requestSignature,responseSignature,sendHeartbeat,runBridge,verifyResponse} from "./bridge-worker.mjs";
 
@@ -26,6 +27,11 @@ test("signed gateway response binds worker, receipt and review-only mode",async(
  };
  const out=await sendHeartbeat({origin:"https://draganddrop-support-pg-qa-q3pm.onrender.com",key:KEY,workerId:WORKER,fetchImpl});
  assert.equal(out.state,"heartbeat_recorded");assert.equal(out.execution,false);
+});
+test("response signature binds the heartbeat route",()=>{
+ const body="{\\"ok\\":true}",ts="1764930000000";
+ const expected=createHmac("sha256",KEY).update("vinterro-bridge-v33\\nRESPONSE\\n/bridge/v33/heartbeat\\n"+ts+"\\n"+body).digest("hex");
+ assert.equal(responseSignature(KEY,ts,body),expected);
 });
 test("tampered response signature is rejected",()=>{
  const body='{"state":"heartbeat_recorded"}',now=String(Date.now());
