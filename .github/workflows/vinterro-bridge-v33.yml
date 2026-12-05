@@ -1,0 +1,18 @@
+name: Vinterro bridge v3.3 unit tests
+on:
+  push:
+    branches: [qa/vinterro-render-bridge-v33-20261205]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  bridge-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test services/vinterro-agents-sdk-pilot/bridge-worker.test.mjs
