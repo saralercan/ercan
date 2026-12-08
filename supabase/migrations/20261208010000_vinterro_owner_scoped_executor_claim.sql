@@ -11,8 +11,8 @@ create or replace function public.vinterro_agent_claim_owner_scoped_run(
 )
 returns uuid
 language plpgsql
-security definer
-set search_path to 'pg_catalog', 'public', 'pg_temp'
+security invoker
+set search_path to ''
 as $function$
 declare
   v_run public.ercan_os_runs%rowtype;
@@ -65,11 +65,9 @@ begin
     and exists (
       select 1
       from public.ercan_os_memberships m
-      join auth.users u on u.id = m.user_id
       where m.user_id = p_owner_id
         and m.organization_id = r.organization_id
         and m.role = 'owner'
-        and u.email_confirmed_at is not null
     )
   for update of r skip locked;
 
@@ -112,4 +110,4 @@ revoke all on function public.vinterro_agent_claim_owner_scoped_run(uuid, text, 
 grant execute on function public.vinterro_agent_claim_owner_scoped_run(uuid, text, uuid, uuid[]) to service_role;
 
 comment on function public.vinterro_agent_claim_owner_scoped_run(uuid, text, uuid, uuid[])
-  is 'Atomically claims one explicit synthetic read-only run only for the AAL2-authenticated owner and their owner organization memberships.';
+  is 'SECURITY INVOKER: service_role-only atomic claim, scoped to the AAL2-authenticated owner and their owner organization memberships.';
