@@ -160,4 +160,5 @@ test("control center forwards only the owner bearer token to the executor status
  assert.match(helper,/apikey: ANON/);
  assert.doesNotMatch(helper,/SERVICE|SUPABASE_SERVICE_ROLE_KEY/);
  assert.match(panel,/getExecutorStatus\(token\)/);
+ assert.match(panel,/release_gate_closed/);
 });
