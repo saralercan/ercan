@@ -71,7 +71,7 @@ def main() -> int:
     bridge = (ROOT / "docs/standards/CODEX_NATIVE_AGENT_BRIDGE.md").read_text(encoding="utf-8")
     if "not additional Vinterro One runtime identities" not in bridge:
         failures.append("Codex bridge must preserve runtime identity separation")
-    if "performance auditor must remain independent" not in bridge.lower():
+    if "as the independent audit/review lane" not in bridge.lower():
         failures.append("Codex bridge must preserve independent performance-auditor review")
 
     if failures:
