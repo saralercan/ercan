@@ -67,7 +67,7 @@ def locked_source(kind: str, root: Path = ROOT) -> str:
     if git_blob_sha(raw) != expected_sha:
         raise OutreachTemplateBlocked("locked source changed: user approval required")
     token_pattern = (
-        re.compile(r"\\[\\[([A-Z][A-Z0-9_]*)\\]\\]")
+        re.compile(r"\[\[([A-Z][A-Z0-9_]*)\]\]")
         if kind == "dragdrop" else TEMPLATE_TOKEN
     )
     if set(token_pattern.findall(source)) != EXPECTED_TOKENS[kind]:
@@ -203,7 +203,7 @@ def render_exact(kind: str, variables: dict[str, str], root: Path = ROOT) -> str
     for token, value in variables.items():
         if any(ord(char) < 32 or ord(char) == 127 for char in value):
             raise OutreachTemplateBlocked(f"control character in {token}")
-    token_pattern = re.compile(r"\\[\\[([A-Z][A-Z0-9_]*)\\]\\]")
+    token_pattern = re.compile(r"\[\[([A-Z][A-Z0-9_]*)\]\]")
     return token_pattern.sub(
         lambda match: html.escape(variables[match.group(1)], quote=False),
         source,
