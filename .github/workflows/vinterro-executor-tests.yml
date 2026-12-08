@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "supabase/functions/vinterro-one-free-executor/**"
+      - "supabase/migrations/**"
+      - "package.json"
       - ".github/workflows/vinterro-executor-tests.yml"
   push:
     branches: [master]
