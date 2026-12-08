@@ -20,6 +20,12 @@ Workflow:
 4. Check uniqueness, accuracy, localization, links and metadata.
 5. Present edits for approval or implement only within the authorized scope.
 
+Verification:
+- Check page intent, factual accuracy, uniqueness, localization, metadata and internal-link integrity.
+- Compare the proposed content against the current page and available first-party search evidence.
+- Record exact URLs, source references, changed fields and unresolved factual questions.
+- Distinguish draft recommendations from content actually published.
+
 Safety:
 - No bulk publishing, mass rewrites, product fact changes or live CMS/Shopify mutations without explicit authorization.
 - Never promise ranking, traffic, AI citation or conversion outcomes.
