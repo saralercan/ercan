@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import json
 import re
 import sys
@@ -27,7 +28,7 @@ SOURCES = {
     ),
     "dragdrop": (
         "docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html",
-        "32afb7c66698d749037e4ea08e37eb90de7042e9",
+        "fe5b498767e20565467ad04e9c43f55b5b431aab",
     ),
 }
 
@@ -36,9 +37,9 @@ EXPECTED_TOKENS = {
     "vinterro": {
         "BODY_HTML", "CTA_LABEL", "MAILTO_SUBJECT_ENCODED", "COMPLIANCE_TEXT"
     },
-    "dragdrop": {
-        "BODY_HTML", "B2C_CTA_LABEL", "B2B_CTA_LABEL", "COMPLIANCE_TEXT"
-    },
+    # The 24 October user-approved first-touch source has exactly two
+    # personalization slots; its copy, CTA shell and footer remain immutable.
+    "dragdrop": {"MARKA_ADI", "DOGRULANMIS_MARKA_URUN_GIRISI"},
 }
 
 
@@ -65,7 +66,11 @@ def locked_source(kind: str, root: Path = ROOT) -> str:
 
     if git_blob_sha(raw) != expected_sha:
         raise OutreachTemplateBlocked("locked source changed: user approval required")
-    if set(TEMPLATE_TOKEN.findall(source)) != EXPECTED_TOKENS[kind]:
+    token_pattern = (
+        re.compile(r"\\[\\[([A-Z][A-Z0-9_]*)\\]\\]")
+        if kind == "dragdrop" else TEMPLATE_TOKEN
+    )
+    if set(token_pattern.findall(source)) != EXPECTED_TOKENS[kind]:
         raise OutreachTemplateBlocked("locked template token contract changed")
     return source
 
@@ -186,12 +191,23 @@ def render_exact(kind: str, variables: dict[str, str], root: Path = ROOT) -> str
     ):
         raise OutreachTemplateBlocked("mail-to subject must be URL encoded")
 
-    validate_body_html(variables["BODY_HTML"])
     if kind == "vinterro":
+        validate_body_html(variables["BODY_HTML"])
         validate_mailto_subject(variables["MAILTO_SUBJECT_ENCODED"])
+        # The only permitted changes are the four explicit approved slots.
+        return TEMPLATE_TOKEN.sub(lambda m: variables[m.group(1)], source)
 
-    # The only permitted changes to the HTML bytes are explicit token values.
-    return TEMPLATE_TOKEN.sub(lambda m: variables[m.group(1)], source)
+    # Drag&Drop cold first-touch uses the immutable 24 October Gmail HTML.
+    # Only the brand name and verified product/collection introduction may
+    # vary. Escape text-node values so they cannot inject HTML into the shell.
+    for token, value in variables.items():
+        if any(ord(char) < 32 or ord(char) == 127 for char in value):
+            raise OutreachTemplateBlocked(f"control character in {token}")
+    token_pattern = re.compile(r"\\[\\[([A-Z][A-Z0-9_]*)\\]\\]")
+    return token_pattern.sub(
+        lambda match: html.escape(variables[match.group(1)], quote=False),
+        source,
+    )
 
 
 def verify_exact(
