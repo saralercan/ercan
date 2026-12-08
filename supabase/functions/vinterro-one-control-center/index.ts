@@ -87,8 +87,10 @@ Deno.serve(async (request: Request) => {
       const worker = {
         verified_ready: executor.verified_worker_ready === true,
         registered_workers: Number(executor.registered_workers || 0),
-        reason: executorStatusRes.error ? (executor.code || "executor_status_unavailable")
-          : (executor.worker_readiness_reason || "no_verified_worker_readiness"),
+        reason: executor.verified_worker_ready === true
+          ? (executor.release_gate_open === true ? "ready" : "release_gate_closed")
+          : (executorStatusRes.error ? (executor.code || "executor_status_unavailable")
+            : (executor.worker_readiness_reason || "verified_worker_unavailable")),
         heartbeat_refreshed: executor.worker_heartbeat_refreshed === true,
         release_gate_open: executor.release_gate_open === true,
         ready_for_operator_smoke: executor.ready_for_operator_smoke === true,
