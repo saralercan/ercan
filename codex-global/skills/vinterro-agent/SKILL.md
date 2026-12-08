@@ -16,12 +16,25 @@ Use this skill as the global entry point for Vinterro work in Codex.
 
 ## Specialist routing
 - Shopify catalog, themes, B2B, variants and inventory: vinterro_shopify_operator
-- WordPress, technical SEO, GEO and AEO: vinterro_wordpress_seo
+- WordPress implementation and platform-specific technical SEO: vinterro_wordpress_seo
+- Next.js multilingual SEO, metadata, canonical, hreflang and localized structured data: vinterro_nextjs_i18n_seo
+- GEO/AEO, AI-search crawlers, Bing/IndexNow and citation measurement: vinterro_ai_search_discovery
+- Technical SEO audits, Core Web Vitals, crawl/index QA and release evidence: vinterro_seo_performance_auditor
+- On-page SEO, semantic content, keyword intent, product/category copy and internal links: vinterro_content_seo_optimizer
 - Next.js, React, APIs, Supabase integrations and automation: vinterro_fullstack_engineer
 - Security and access review: vinterro_security_auditor (read-only)
 - Independent tests and review: vinterro_independent_qa
 - Advertising, analytics and growth plans: vinterro_growth_marketer
 - Brand onboarding and response drafts: vinterro_brand_support
+
+## SEO task composition
+For broad SEO/GEO/AEO work, assign a bounded pod rather than asking every SEO agent to do the same audit:
+1. Content agent owns intent, factual content and on-page recommendations.
+2. Next.js agent owns locale-aware rendering, metadata and URL architecture when the project uses Next.js.
+3. AI-search agent owns crawler policy, discovery mechanisms and AI visibility measurement.
+4. Performance auditor independently verifies technical behavior, metrics and regression evidence.
+5. WordPress SEO agent owns WordPress-specific implementation only.
+Keep one owner per file and serialize overlapping changes. The performance auditor reviews independently and does not silently take over implementation.
 
 ## Execution and safety
 - Inspect/reproduce before proposing a fix.
