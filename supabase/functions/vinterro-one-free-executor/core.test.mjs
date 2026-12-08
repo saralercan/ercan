@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { configuration, vaultRuntimeConfig, claimedRunAllowed, validatedGeminiResult, executeOnce, TEST_TASK, TEST_REPLY, MODEL } from "./core.mjs";
 
 const runId="11111111-1111-4111-8111-111111111111";
@@ -97,4 +98,13 @@ test("executeOnce never retries a provider quota failure and does not report suc
  }}),{code:"provider_quota_exhausted"});
  assert.equal(calls.filter(x=>x.includes("generativelanguage.googleapis.com")).length,1);
  assert.equal(calls.filter(x=>x.includes("vinterro_agent_fail_claimed_run")).length,1);
+});
+
+test("owner-scoped claim migration enforces owner/org scope and service-role-only execution", async () => {
+ const sql = await readFile(new URL("../../migrations/20261208010000_vinterro_owner_scoped_executor_claim.sql", import.meta.url), "utf8");
+ assert.match(sql, /r\\.requested_by\\s*=\\s*p_owner_id/);
+ assert.match(sql, /r\\.organization_id\\s*=\\s*any\\(p_organization_ids\\)/i);
+ assert.match(sql, /for update of r skip locked/i);
+ assert.match(sql, /revoke all on function[\\s\\S]*from public, anon, authenticated/i);
+ assert.match(sql, /grant execute on function[\\s\\S]*to service_role/i);
 });
