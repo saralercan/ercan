@@ -110,3 +110,8 @@ test("owner-scoped claim migration enforces owner/org scope and service-role-onl
  assert.ok(sql.toLowerCase().includes("revoke all on function") && sql.toLowerCase().includes("from public, anon, authenticated"));
  assert.ok(sql.toLowerCase().includes("grant execute on function") && sql.toLowerCase().includes("to service_role"));
 });
+
+test("production Edge Function release gate remains hard-closed", async () => {
+ const entry = await readFile(new URL("./index.ts", import.meta.url), "utf8");
+ assert.match(entry, /const RELEASE_GATE_OPEN = false;/);
+});
