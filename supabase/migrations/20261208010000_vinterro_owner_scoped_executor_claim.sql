@@ -108,6 +108,7 @@ $function$;
 
 revoke all on function public.vinterro_agent_claim_owner_scoped_run(uuid, text, uuid, uuid[]) from public, anon, authenticated;
 grant execute on function public.vinterro_agent_claim_owner_scoped_run(uuid, text, uuid, uuid[]) to service_role;
+grant execute on function vinterro_internal.sales_worker_authorized(text) to service_role;
 
 comment on function public.vinterro_agent_claim_owner_scoped_run(uuid, text, uuid, uuid[])
   is 'SECURITY INVOKER: service_role-only atomic claim, scoped to the AAL2-authenticated owner and their owner organization memberships.';
