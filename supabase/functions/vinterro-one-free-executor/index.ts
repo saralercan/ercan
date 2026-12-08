@@ -1,7 +1,7 @@
 // Vinterro One zero-paid-plan, explicit one-shot synthetic executor.
 // Deployed fail-closed; does not queue, scan, retry, send email or use customer data.
 import { createClient } from 'npm:@supabase/supabase-js@2.112.2';
-import { configuration, executeOnce, provisionOnce, vaultRuntimeConfig } from './core.mjs';
+import { configuration, executeOnce, heartbeatWorker, provisionOnce, vaultRuntimeConfig } from './core.mjs';
 
 const env = (name: string): string => Deno.env.get(name) || '';
 const cfg = configuration(env);
@@ -68,28 +68,34 @@ Deno.serve(async (request: Request) => {
       // A configured API key or an old scheduler tick is not a worker.
       // Read the existing DB-authenticated heartbeat contract (AAL2 owner only).
       // Any 404, missing migration, expired heartbeat or denied auth fails closed.
+      // Status may refresh only the Edge worker heartbeat after owner AAL2.
+      // This proves backend connectivity; it does not run a task or call Gemini.
+      const statusCfg = claims?.aal === 'aal2' ? await vaultRuntimeConfig({env}) : cfg;
+      const heartbeatFresh = claims?.aal === 'aal2'
+        ? await heartbeatWorker({cfg:statusCfg}) : false;
       let workerReady=false;
       let readinessReason=claims?.aal==='aal2' ? 'verified_worker_unavailable' : 'owner_aal2_required';
       if(claims?.aal==='aal2') {
         try {
           const check=await client.rpc('vinterro_agent_executor_readiness');
-          workerReady=!check.error && check.data?.ready===true
+          workerReady=heartbeatFresh && !check.error && check.data?.ready===true
             && Number.isInteger(check.data?.registered_workers)
             && check.data.registered_workers>0
             && check.data.tick_is_not_execution_evidence===true;
           if(!workerReady) readinessReason=check.error
             ? 'worker_readiness_rpc_unavailable'
-            : (check.data?.reason||'verified_worker_unavailable');
+            : (heartbeatFresh ? (check.data?.reason||'verified_worker_unavailable')
+              : 'worker_heartbeat_failed');
         } catch { readinessReason='worker_readiness_rpc_unavailable'; }
       }
-      const canRun=RELEASE_GATE_OPEN && runtimeCfg.enabled && runtimeCfg.unbilled && runtimeCfg.configured
-        && (workerReady || runtimeCfg.worker_source === 'supabase_vault');
+      const canRun=RELEASE_GATE_OPEN && statusCfg.enabled && statusCfg.unbilled && statusCfg.configured && workerReady;
       return json({ok:true,mode:'explicit_synthetic_only',provider:'gemini',
-        model:'gemini-2.5-flash-lite', enabled:runtimeCfg.enabled,release_gate_open:RELEASE_GATE_OPEN,
-        unbilled_attested:runtimeCfg.unbilled,
-        credentials_configured:runtimeCfg.configured, verified_worker_ready:workerReady,
-        worker_registration_source:runtimeCfg.worker_source === 'supabase_vault' ? 'encrypted_vault'
-          : runtimeCfg.configured ? 'explicit_secret' : 'not_loaded',
+        model:'gemini-2.5-flash-lite', enabled:statusCfg.enabled,release_gate_open:RELEASE_GATE_OPEN,
+        unbilled_attested:statusCfg.unbilled,
+        credentials_configured:statusCfg.configured, verified_worker_ready:workerReady,
+        worker_heartbeat_refreshed:heartbeatFresh,
+        worker_registration_source:statusCfg.worker_source === 'supabase_vault' ? 'encrypted_vault'
+          : statusCfg.configured ? 'explicit_secret' : 'not_loaded',
         worker_readiness_reason:workerReady?null:readinessReason,
         ready_for_operator_smoke:canRun,
         queued_tasks_consumed:0, legacy_queue_replay:false, verified_success:false,
