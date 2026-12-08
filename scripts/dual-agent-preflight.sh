@@ -13,7 +13,7 @@ printf '%s\n' '=============================='
 
 if command -v git >/dev/null 2>&1 && git rev-parse --show-toplevel >/dev/null 2>&1; then
   ok "Git repository: $(git rev-parse --show-toplevel)"
-  if git diff --quiet && git diff --cached --quiet; then
+  if [ -z "$(git status --porcelain)" ]; then
     ok "Tracked working tree is clean"
   else
     warn "Tracked working tree has uncommitted changes; review before agent handoff"
