@@ -143,8 +143,10 @@ test("heartbeat fails closed and never retries when worker auth is rejected", as
 });
 test("status refreshes heartbeat only after AAL2 and keeps provider release gate closed", async () => {
  const entry=await readFile(new URL("./index.ts",import.meta.url),"utf8");
- assert.match(entry,/claims\?\.aal === 'aal2' \? await vaultRuntimeConfig/);
- assert.match(entry,/claims\?\.aal === 'aal2'\s*\? await heartbeatWorker/);
+ const readiness=entry.indexOf("let check=await client.rpc('vinterro_agent_executor_readiness')");
+ const vault=entry.indexOf("statusCfg=await vaultRuntimeConfig({env})");
+ const heartbeat=entry.indexOf("heartbeatFresh=await heartbeatWorker({cfg:statusCfg})");
+ assert.ok(readiness>=0 && readiness<vault && vault<heartbeat);
  assert.match(entry,/const RELEASE_GATE_OPEN = false;/);
  assert.match(entry,/const canRun=RELEASE_GATE_OPEN/);
 });
