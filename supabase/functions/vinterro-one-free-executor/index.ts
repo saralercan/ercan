@@ -74,6 +74,7 @@ Deno.serve(async (request: Request) => {
       let statusCfg=cfg;
       let heartbeatFresh=false;
       let workerReady=false;
+      let registeredWorkers=0;
       let readinessReason=claims?.aal==='aal2' ? 'verified_worker_unavailable' : 'owner_aal2_required';
       if(claims?.aal==='aal2') {
         try {
@@ -83,12 +84,14 @@ Deno.serve(async (request: Request) => {
             && r.data.registered_workers>0
             && r.data.tick_is_not_execution_evidence===true;
           workerReady=valid(check);
+          registeredWorkers=Number(check.data?.registered_workers||0);
           if(!workerReady) {
             statusCfg=await vaultRuntimeConfig({env});
             heartbeatFresh=await heartbeatWorker({cfg:statusCfg});
             if(heartbeatFresh) {
               check=await client.rpc('vinterro_agent_executor_readiness');
               workerReady=valid(check);
+              registeredWorkers=Number(check.data?.registered_workers||0);
             }
           }
           if(!workerReady) readinessReason=check.error
@@ -102,7 +105,7 @@ Deno.serve(async (request: Request) => {
         model:'gemini-2.5-flash-lite', enabled:statusCfg.enabled,release_gate_open:RELEASE_GATE_OPEN,
         unbilled_attested:statusCfg.unbilled,
         credentials_configured:statusCfg.configured, verified_worker_ready:workerReady,
-        worker_heartbeat_refreshed:heartbeatFresh,
+        registered_workers:registeredWorkers, worker_heartbeat_refreshed:heartbeatFresh,
         worker_registration_source:statusCfg.worker_source === 'supabase_vault' ? 'encrypted_vault'
           : statusCfg.configured ? 'explicit_secret' : 'not_loaded',
         worker_readiness_reason:workerReady?null:readinessReason,
