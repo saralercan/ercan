@@ -1,0 +1,34 @@
+name: Vinterro Global Codex Installer
+
+on:
+  pull_request:
+    paths:
+      - "codex-global/**"
+      - "scripts/install-vinterro-global-codex.mjs"
+      - "scripts/install-vinterro-global-codex.test.mjs"
+      - ".github/workflows/vinterro-global-codex-install.yml"
+  push:
+    branches: [master]
+    paths:
+      - "codex-global/**"
+      - "scripts/install-vinterro-global-codex.mjs"
+      - "scripts/install-vinterro-global-codex.test.mjs"
+      - ".github/workflows/vinterro-global-codex-install.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  installer-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax-check installer and tests
+        run: |
+          node --check scripts/install-vinterro-global-codex.mjs
+          node --check scripts/install-vinterro-global-codex.test.mjs
+      - name: Run installer tests
+        run: node --test scripts/install-vinterro-global-codex.test.mjs
