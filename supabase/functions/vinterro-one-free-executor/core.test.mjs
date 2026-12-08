@@ -149,4 +149,5 @@ test("status refreshes heartbeat only after AAL2 and keeps provider release gate
  assert.ok(readiness>=0 && readiness<vault && vault<heartbeat);
  assert.match(entry,/const RELEASE_GATE_OPEN = false;/);
  assert.match(entry,/const canRun=RELEASE_GATE_OPEN/);
+ assert.match(entry,/registered_workers:registeredWorkers/);
 });
