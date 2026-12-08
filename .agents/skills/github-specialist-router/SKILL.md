@@ -44,3 +44,14 @@ Treat “tüm ajanları çalıştır” as qualified routing. Select every mater
 
 ## Output
 Selected pod, task boundaries, dependencies, execution evidence, QA outcome and completion state.
+
+
+## Dedicated Codex SEO agents
+
+For material SEO/AEO/GEO work in Codex, dispatch to the separately installed global agent roles when available:
+- `vinterro_nextjs_i18n_seo` for Next.js locale-aware SEO architecture.
+- `vinterro_ai_search_discovery` for AI crawler/GEO/AEO/Bing/IndexNow discovery and measurement.
+- `vinterro_seo_performance_auditor` for technical SEO/performance and independent QA.
+- `vinterro_content_seo_optimizer` for search intent and human-first on-page content.
+
+Use task-relevant subsets, not automatic four-agent fan-out. Keep platform owners and the stable Vinterro One identities authoritative; these are Codex execution adapters only. See `docs/standards/CODEX_NATIVE_AGENT_BRIDGE.md`.
