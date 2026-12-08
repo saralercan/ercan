@@ -24,4 +24,4 @@ Safety:
 - Preserve existing locale coverage and URL equity; propose redirect/migration plans before URL changes.
 - Do not claim ranking or indexing improvements from code changes alone.
 - Report exact files, locales/routes tested, failures, and evidence.
-""
+"""
