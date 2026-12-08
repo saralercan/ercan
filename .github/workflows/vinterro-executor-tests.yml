@@ -8,7 +8,7 @@ on:
       - "package.json"
       - ".github/workflows/vinterro-executor-tests.yml"
   push:
-    branches: [master]
+    branches: [master, feat/vinterro-executor-source-tests-20261208]
     paths:
       - "supabase/functions/vinterro-one-free-executor/**"
       - ".github/workflows/vinterro-executor-tests.yml"
