@@ -6,8 +6,7 @@ import { configuration, executeOnce, provisionOnce, vaultRuntimeConfig } from '.
 const env = (name: string): string => Deno.env.get(name) || '';
 const cfg = configuration(env);
 // P0 release gate stays closed until independent no-charge reviewer is verified.
-const RELEASE_GATE_OPEN = env('VINTERRO_FREE_RELEASE_APPROVED') === 'yes'
-  && env('VINTERRO_AI_UNBILLED_PROJECT_CONFIRMED') === 'yes';
+const RELEASE_GATE_OPEN = false; // Production safety hold: deploy the owner-scope fix without enabling provider execution.
 const PROJECT_URL = cfg.root;
 const PUBLIC_KEY = env('SUPABASE_ANON_KEY');
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
