@@ -7,6 +7,7 @@ set -u
 failures=0
 ok()   { printf 'PASS  %s\n' "$1"; }
 warn() { printf 'WAIT  %s\n' "$1"; failures=$((failures + 1)); }
+note() { printf 'NOTE  %s\n' "$1"; }
 
 printf '\nCodex + Claude local preflight\n'
 printf '%s\n' '=============================='
@@ -23,7 +24,7 @@ else
 fi
 
 if [ -f AGENTS.md ]; then ok "AGENTS.md present"; else warn "AGENTS.md missing"; fi
-if [ -f CLAUDE.md ]; then ok "CLAUDE.md present"; else warn "CLAUDE.md missing"; fi
+if [ -f CLAUDE.md ]; then ok "CLAUDE.md present"; else note "CLAUDE.md absent; follow the project AGENTS.md and public-repository policy"; fi
 
 if command -v codex >/dev/null 2>&1; then
   ok "Codex CLI installed: $(codex --version 2>/dev/null | head -n 1)"
