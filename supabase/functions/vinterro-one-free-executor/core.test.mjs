@@ -174,7 +174,7 @@ test("Control Center requires a verified TOTP challenge before AAL2 owner access
  assert.ok(ui.includes("/auth/v1/factors"));
  assert.ok(ui.includes("/challenge"));
  assert.ok(ui.includes("/verify"));
- assert.ok(ui.includes("status===\\"verified\\""));
- assert.ok(ui.includes("jwtClaims().aal===\\"aal2\\""));
+ assert.ok(ui.includes(String.raw`status===\\"verified\\"`));
+ assert.ok(ui.includes(String.raw`jwtClaims().aal===\\"aal2\\"`));
  assert.ok(ui.includes("AAL2 için önce MFA etkinleştirilmeli."));
 });
