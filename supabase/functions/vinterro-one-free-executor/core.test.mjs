@@ -151,3 +151,13 @@ test("status refreshes heartbeat only after AAL2 and keeps provider release gate
  assert.match(entry,/const canRun=RELEASE_GATE_OPEN/);
  assert.match(entry,/registered_workers:registeredWorkers/);
 });
+
+test("control center forwards only the owner bearer token to the executor status action", async () => {
+ const panel = await readFile(new URL("../vinterro-one-control-center/index.ts", import.meta.url), "utf8");
+ const helper = panel.slice(panel.indexOf("async function getExecutorStatus"), panel.indexOf("Deno.serve"));
+ assert.match(helper,/authorization: "Bearer " \+ token/);
+ assert.match(helper,/JSON.stringify\(\{ action: "status" \}\)/);
+ assert.match(helper,/apikey: ANON/);
+ assert.doesNotMatch(helper,/SERVICE|SUPABASE_SERVICE_ROLE_KEY/);
+ assert.match(panel,/getExecutorStatus\(token\)/);
+});
