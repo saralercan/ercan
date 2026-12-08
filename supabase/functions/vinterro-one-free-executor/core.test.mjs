@@ -168,3 +168,13 @@ test("control center UI distinguishes online worker from a closed provider relea
  assert.ok(ui.includes("WORKER ONLINE / GATE CLOSED"));
  assert.ok(ui.includes("ONLINE / GATE CLOSED"));
 });
+
+test("Control Center requires a verified TOTP challenge before AAL2 owner access", async () => {
+ const ui=await readFile(new URL("../vinterro-one-control-center-web/index.ts",import.meta.url),"utf8");
+ assert.ok(ui.includes("/auth/v1/factors"));
+ assert.ok(ui.includes("/challenge"));
+ assert.ok(ui.includes("/verify"));
+ assert.ok(ui.includes("status===\\"verified\\""));
+ assert.ok(ui.includes("jwtClaims().aal===\\"aal2\\""));
+ assert.ok(ui.includes("AAL2 için önce MFA etkinleştirilmeli."));
+});
