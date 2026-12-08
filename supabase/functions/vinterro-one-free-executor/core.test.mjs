@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { configuration, vaultRuntimeConfig, claimedRunAllowed, validatedGeminiResult, executeOnce, TEST_TASK, TEST_REPLY, MODEL } from "./core.mjs";
+import { configuration, vaultRuntimeConfig, heartbeatWorker, claimedRunAllowed, validatedGeminiResult, executeOnce, TEST_TASK, TEST_REPLY, MODEL } from "./core.mjs";
 
 const runId="11111111-1111-4111-8111-111111111111";
 const ownerId="22222222-2222-4222-8222-222222222222";
@@ -114,4 +114,37 @@ test("owner-scoped claim migration enforces owner/org scope and service-role-onl
 test("production Edge Function release gate remains hard-closed", async () => {
  const entry = await readFile(new URL("./index.ts", import.meta.url), "utf8");
  assert.match(entry, /const RELEASE_GATE_OPEN = false;/);
+});
+
+test("AAL2 status heartbeat authenticates the worker without contacting Gemini", async () => {
+ const cfg=configuration(env());
+ let calls=0;
+ const ok=await heartbeatWorker({cfg,fetcher:async (url,options)=>{
+  calls++;
+  assert.equal(url,cfg.root+"/rest/v1/rpc/vinterro_agent_worker_heartbeat");
+  assert.equal(options.method,"POST");
+  assert.equal(options.headers.authorization,"Bearer "+cfg.key);
+  assert.equal(options.headers["x-vinterro-worker-token"],token);
+  assert.deepEqual(JSON.parse(options.body),{p_worker_id:cfg.workerId});
+  return response("2026-12-08T00:00:00Z");
+ }});
+ assert.equal(ok,true);
+ assert.equal(calls,1);
+});
+test("heartbeat fails closed and never retries when worker auth is rejected", async () => {
+ const cfg=configuration(env());
+ let calls=0;
+ const ok=await heartbeatWorker({cfg,fetcher:async ()=>{
+  calls++;
+  return response({message:"denied"},403);
+ }});
+ assert.equal(ok,false);
+ assert.equal(calls,1);
+});
+test("status refreshes heartbeat only after AAL2 and keeps provider release gate closed", async () => {
+ const entry=await readFile(new URL("./index.ts",import.meta.url),"utf8");
+ assert.match(entry,/claims\?\.aal === 'aal2' \? await vaultRuntimeConfig/);
+ assert.match(entry,/claims\?\.aal === 'aal2'\s*\? await heartbeatWorker/);
+ assert.match(entry,/const RELEASE_GATE_OPEN = false;/);
+ assert.match(entry,/const canRun=RELEASE_GATE_OPEN/);
 });
