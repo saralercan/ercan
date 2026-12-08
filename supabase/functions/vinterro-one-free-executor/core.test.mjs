@@ -162,3 +162,9 @@ test("control center forwards only the owner bearer token to the executor status
  assert.match(panel,/getExecutorStatus\(token\)/);
  assert.match(panel,/release_gate_closed/);
 });
+
+test("control center UI distinguishes online worker from a closed provider release gate", async () => {
+ const ui=await readFile(new URL("../vinterro-one-control-center-web/index.ts",import.meta.url),"utf8");
+ assert.ok(ui.includes("WORKER ONLINE / GATE CLOSED"));
+ assert.ok(ui.includes("ONLINE / GATE CLOSED"));
+});
