@@ -6,6 +6,12 @@ on:
       - "codex-global/**"
       - "scripts/install-vinterro-global-codex.mjs"
       - "scripts/install-vinterro-global-codex.test.mjs"
+      - "scripts/validate_vinterro_seo_agent_routing.py"
+      - "docs/standards/CODEX_NATIVE_AGENT_BRIDGE.md"
+      - "docs/standards/QUALIFIED_AGENT_ROUTING.md"
+      - ".agents/skills/seo-aeo-geo-specialist/**"
+      - ".agents/skills/github-specialist-router/**"
+      - ".codex/agents/vinterro-orchestrator.toml"
       - ".github/workflows/vinterro-global-codex-install.yml"
   push:
     branches: [master, feat/vinterro-codex-agent-system-20261208]
@@ -32,3 +38,5 @@ jobs:
           node --check scripts/install-vinterro-global-codex.test.mjs
       - name: Run installer tests
         run: node --test scripts/install-vinterro-global-codex.test.mjs
+      - name: Validate dedicated SEO agent routing
+        run: python3 scripts/validate_vinterro_seo_agent_routing.py
