@@ -101,7 +101,7 @@ test("executeOnce never retries a provider quota failure and does not report suc
 });
 
 test("owner-scoped claim migration enforces owner/org scope and service-role-only execution", async () => {
- const sql = await readFile(new URL("../../migrations/20261208010000_vinterro_owner_scoped_executor_claim.sql", import.meta.url), "utf8");
+ const sql = await readFile(new URL("../../migrations/20261208002535_vinterro_owner_scoped_executor_claim.sql", import.meta.url), "utf8");
  assert.ok(sql.includes("r.requested_by = p_owner_id"));
  assert.ok(sql.includes("r.organization_id = any(p_organization_ids)"));
  assert.ok(sql.toLowerCase().includes("for update of r skip locked"));
