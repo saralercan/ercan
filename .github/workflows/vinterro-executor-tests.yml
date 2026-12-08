@@ -1,4 +1,5 @@
 name: Vinterro Executor Core Tests
+# Deterministic offline tests only; no provider or database calls.
 
 on:
   pull_request:
