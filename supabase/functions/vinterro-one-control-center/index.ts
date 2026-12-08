@@ -49,9 +49,17 @@ Deno.serve(async (request: Request) => {
       auth: { persistSession: false, autoRefreshToken: false },
       global: { headers: { Authorization: "Bearer " + token } }
     });
-    const { data: verified, error: userError } = await auth.auth.getUser(token);
-    const user = verified?.user;
-    if (userError || !user || !user.email_confirmed_at) return reply({ ok: false, error: "verified_session_required" }, 401);
+    const [userResult, claimsResult] = await Promise.all([
+      auth.auth.getUser(token),
+      auth.auth.getClaims(token)
+    ]);
+    const user = userResult.data?.user;
+    const claims = claimsResult.data?.claims;
+    if (userResult.error || claimsResult.error || !user || !user.email_confirmed_at
+        || claims?.sub !== user.id) return reply({ ok: false, error: "verified_session_required" }, 401);
+    // The browser MFA screen is not an authorization boundary. Enforce AAL2
+    // here before constructing a service-role client or reading any private data.
+    if (claims.aal !== "aal2") return reply({ ok: false, error: "owner_aal2_required" }, 403);
 
     const admin = createClient(URL, SERVICE, { auth: { persistSession: false, autoRefreshToken: false } });
     const memberResult = await admin.from("ercan_os_memberships")
@@ -71,7 +79,6 @@ Deno.serve(async (request: Request) => {
         admin.from("ercan_os_connectors").select("id,name,provider,status,last_checked_at").eq("organization_id", org).limit(30),
         admin.from("ercan_os_projects").select("id,name,status").eq("organization_id", org).limit(40),
         admin.from("vinterro_one_supervision_runs").select("id,run_id,state,risk_tier,task_class,final_gate_state,created_at").eq("organization_id", org).order("created_at",{ascending:false}).limit(40),
-        admin.from("vinterro_sales_super_agent_tasks").select("status").limit(5000),
         getExecutorStatus(token)
       ]);
       const mandatory = { agents:agentRes, runs:runRes, tool_calls:callRes, connectors:connectorRes, projects:projectRes };
@@ -79,7 +86,6 @@ Deno.serve(async (request: Request) => {
         return reply({ ok:false, error:"data_fetch_failed", source:name }, 503);
       }
       const agents=agentRes.data || [], runs=runRes.data || [], calls=callRes.data || [];
-      const sales = salesRes.data || [];
       const grouped = (items: Array<{status:string}>) => items.reduce((a: Record<string,number>,x) => {
         const key=String(x.status || "unknown"); a[key]=(a[key]||0)+1; return a;
       },{});
@@ -101,7 +107,7 @@ Deno.serve(async (request: Request) => {
         timestamp:new Date().toISOString(),
         system:"Vinterro One Agent Control Center",
         totals:{agents:agents.length,runs:runs.length,tool_calls_recent:calls.length,connectors:(connectorRes.data||[]).length},
-        counts:{runs:grouped(runs),agents:grouped(agents),sales_tasks:grouped(sales)},
+        counts:{runs:grouped(runs),agents:grouped(agents)},
         worker,
         agents, runs, tool_calls:calls, connectors:connectorRes.data || [], projects:projectRes.data || [],
         supervision:supervisionRes.data || []
