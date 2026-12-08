@@ -181,7 +181,7 @@ test("Control Center requires a verified TOTP challenge before AAL2 owner access
 
 test("Control Center HTML keeps the TOTP flow inside the compiled HTML string", async () => {
  const ui=await readFile(new URL("../vinterro-one-control-center-web/index.ts",import.meta.url),"utf8");
- assert.equal(ui.split("\\n").length,2);
+ assert.equal(ui.split("\n").length,2);
  assert.ok(ui.includes("\\nasync function authRequest"));
  assert.ok(ui.includes("verifyMfa"));
 });
