@@ -3,7 +3,7 @@
 Status: portable global Codex configuration; not a production executor.
 
 ## Included
-- Eight standalone Codex custom agents with unique Vinterro-prefixed names.
+- Twelve standalone Codex custom agents with unique Vinterro-prefixed names, including four dedicated SEO specialists.
 - One reusable global skill named vinterro-agent.
 - An installer with dry-run support that skips existing files and never overwrites them.
 - Automated installer tests using Node's built-in test runner.
