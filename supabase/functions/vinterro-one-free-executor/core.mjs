@@ -57,6 +57,28 @@ export async function vaultRuntimeConfig({ env, fetcher = fetch }) {
   return {...configured, worker_source: 'supabase_vault'};
 }
 
+// Refresh only the authenticated Edge worker heartbeat. This endpoint never
+// contacts Gemini, reads queued work or changes run records.
+export async function heartbeatWorker({ cfg, fetcher = fetch }) {
+  if (!ROOT.test(cfg.root) || cfg.key.length < 16
+      || !WORKER.test(cfg.workerId) || !/^[a-f0-9]{64}$/i.test(cfg.workerToken)) return false;
+  let response;
+  try {
+    response = await fetcher(cfg.root + '/rest/v1/rpc/vinterro_agent_worker_heartbeat', {
+      method: 'POST',
+      headers: {
+        apikey: cfg.key,
+        authorization: 'Bearer ' + cfg.key,
+        'x-vinterro-worker-token': cfg.workerToken,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ p_worker_id: cfg.workerId }),
+      signal: AbortSignal.timeout(7000),
+    });
+  } catch { return false; }
+  return response?.ok === true;
+}
+
 export function claimedRunAllowed(run, { runId, ownerId, workerId, organizationIds }) {
   if (!run || run.id !== runId || run.status !== 'running'
     || !UUID.test(runId) || run.requested_by !== ownerId
