@@ -185,3 +185,12 @@ test("Control Center HTML keeps the TOTP flow inside the compiled HTML string", 
  assert.ok(ui.includes("\\nasync function authRequest"));
  assert.ok(ui.includes("verifyMfa"));
 });
+
+test("Control Center preserves Turkish UTF-8 UI text without mojibake", async () => {
+ const ui=await readFile(new URL("../vinterro-one-control-center-web/index.ts",import.meta.url),"utf8");
+ assert.ok(ui.includes("Canlı ajan kayıtları"));
+ assert.ok(ui.includes("GİRİŞ YAP"));
+ assert.ok(ui.includes("Authenticator doğrulama kodu"));
+ assert.ok(!ui.includes("CanlÄ±"));
+ assert.ok(!ui.includes("Ã‡IKI"));
+});
