@@ -23,4 +23,4 @@ Safety:
 - No production robots, DNS, firewall, CDN, analytics, IndexNow key or sitemap mutation without explicit authorization.
 - Do not block unknown bots based on guesswork or expose private URLs.
 - Report provider, crawler, tested URL, response, timestamp and confidence; state when a metric is unavailable.
-""
+"""
