@@ -7,13 +7,13 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."
 
 export async function installVinterroCodex({ home = homedir(), sourceRoot = repoRoot, dryRun = false } = {}) {
   const sourceAgents = path.join(sourceRoot, "codex-global", "agents");
-  const sourceSkill = path.join(sourceRoot, "codex-global", "skills", "vinterro-agent");
+  const sourceSkillFile = path.join(sourceRoot, "codex-global", "skills", "vinterro-agent", "SKILL.md");
   const targetAgents = path.join(home, ".codex", "agents");
   const targetSkill = path.join(home, ".agents", "skills", "vinterro-agent");
   const results = [];
 
   await stat(sourceAgents);
-  await stat(path.join(sourceSkill, "SKILL.md"));
+  await stat(sourceSkillFile);
   if (!dryRun) {
     await mkdir(targetAgents, { recursive: true });
     await mkdir(path.dirname(targetSkill), { recursive: true });
@@ -31,17 +31,17 @@ export async function installVinterroCodex({ home = homedir(), sourceRoot = repo
     }
   }
 
-  const skillFile = path.join(targetSkill, "SKILL.md");
+  const skillDestination = path.join(targetSkill, "SKILL.md");
   let skillExists = false;
-  try { await stat(skillFile); skillExists = true; }
+  try { await stat(skillDestination); skillExists = true; }
   catch (error) { if (error.code !== "ENOENT") throw error; }
-  if (skillExists) results.push({ path: skillFile, status: "skipped-existing" });
+  if (skillExists) results.push({ path: skillDestination, status: "skipped-existing" });
   else {
     if (!dryRun) {
       await mkdir(targetSkill, { recursive: true });
-      await cp(sourceSkill, targetSkill, { recursive: true, errorOnExist: true, force: false });
+      await cp(sourceSkillFile, skillDestination);
     }
-    results.push({ path: skillFile, status: dryRun ? "would-install" : "installed" });
+    results.push({ path: skillDestination, status: dryRun ? "would-install" : "installed" });
   }
   return results;
 }
