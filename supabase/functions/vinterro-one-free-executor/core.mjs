@@ -130,7 +130,7 @@ export async function executeOnce({ cfg, runId, ownerId, organizationIds, fetche
   });
   try {
     await rpc('vinterro_agent_worker_heartbeat',{p_worker_id:cfg.workerId});
-    const id = await rpc('vinterro_agent_claim_authorized_run',{p_run_id:runId,p_worker_id:cfg.workerId});
+    const id = await rpc('vinterro_agent_claim_owner_scoped_run',{p_run_id:runId,p_worker_id:cfg.workerId,p_owner_id:ownerId,p_organization_ids:organizationIds});
     if (id !== runId) throw safeError('run_not_claimable');
     claimed = true;
     const runRows = await httpJson(fetcher,
