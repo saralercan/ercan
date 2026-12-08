@@ -22,4 +22,4 @@ Safety:
 - No production deployment, cache purge, redirect change, sitemap publication or destructive cleanup without explicit authorization.
 - Do not delete or noindex URLs solely because a crawler report labels them low value; require business and analytics context.
 - Report severity, affected URLs/templates, reproducible evidence, recommended minimal fix and rollback considerations.
-""
+"""
