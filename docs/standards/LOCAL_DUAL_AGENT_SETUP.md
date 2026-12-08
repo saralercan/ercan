@@ -12,11 +12,11 @@ bash scripts/dual-agent-preflight.sh
 
 The script checks:
 - Git repository and tracked working-tree cleanliness;
-- presence of `AGENTS.md` and `CLAUDE.md`;
+- presence of `AGENTS.md`; `CLAUDE.md` is optional because some public repositories intentionally prohibit provider-specific root configuration;
 - Codex CLI availability and `codex login status`;
 - Claude Code availability and `claude auth status`.
 
-It intentionally suppresses authentication command output so credentials, account details and tokens are not copied into logs. It does not install software, change configuration, run model requests, edit files, or deploy anything.
+It intentionally suppresses authentication command output so credentials, account details and tokens are not copied into logs. It treats `CLAUDE.md` as optional and defers to each repository's public/private policy. It does not install software, change configuration, run model requests, edit files, or deploy anything.
 
 ## 2. Authenticate separately if required
 
