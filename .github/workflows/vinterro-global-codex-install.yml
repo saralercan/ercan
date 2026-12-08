@@ -8,7 +8,7 @@ on:
       - "scripts/install-vinterro-global-codex.test.mjs"
       - ".github/workflows/vinterro-global-codex-install.yml"
   push:
-    branches: [master]
+    branches: [master, feat/vinterro-codex-agent-system-20261208]
     paths:
       - "codex-global/**"
       - "scripts/install-vinterro-global-codex.mjs"
