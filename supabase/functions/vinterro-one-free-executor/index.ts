@@ -68,24 +68,33 @@ Deno.serve(async (request: Request) => {
       // A configured API key or an old scheduler tick is not a worker.
       // Read the existing DB-authenticated heartbeat contract (AAL2 owner only).
       // Any 404, missing migration, expired heartbeat or denied auth fails closed.
-      // Status may refresh only the Edge worker heartbeat after owner AAL2.
-      // This proves backend connectivity; it does not run a task or call Gemini.
-      const statusCfg = claims?.aal === 'aal2' ? await vaultRuntimeConfig({env}) : cfg;
-      const heartbeatFresh = claims?.aal === 'aal2'
-        ? await heartbeatWorker({cfg:statusCfg}) : false;
+      // Check the current heartbeat first; only refresh an absent/stale worker.
+      // This keeps the 20-second dashboard refresh from repeatedly reading Vault.
+      // The refresh proves backend connectivity only; it never runs a task or calls Gemini.
+      let statusCfg=cfg;
+      let heartbeatFresh=false;
       let workerReady=false;
       let readinessReason=claims?.aal==='aal2' ? 'verified_worker_unavailable' : 'owner_aal2_required';
       if(claims?.aal==='aal2') {
         try {
-          const check=await client.rpc('vinterro_agent_executor_readiness');
-          workerReady=heartbeatFresh && !check.error && check.data?.ready===true
-            && Number.isInteger(check.data?.registered_workers)
-            && check.data.registered_workers>0
-            && check.data.tick_is_not_execution_evidence===true;
+          let check=await client.rpc('vinterro_agent_executor_readiness');
+          const valid=(r)=>!r.error && r.data?.ready===true
+            && Number.isInteger(r.data?.registered_workers)
+            && r.data.registered_workers>0
+            && r.data.tick_is_not_execution_evidence===true;
+          workerReady=valid(check);
+          if(!workerReady) {
+            statusCfg=await vaultRuntimeConfig({env});
+            heartbeatFresh=await heartbeatWorker({cfg:statusCfg});
+            if(heartbeatFresh) {
+              check=await client.rpc('vinterro_agent_executor_readiness');
+              workerReady=valid(check);
+            }
+          }
           if(!workerReady) readinessReason=check.error
             ? 'worker_readiness_rpc_unavailable'
             : (heartbeatFresh ? (check.data?.reason||'verified_worker_unavailable')
-              : 'worker_heartbeat_failed');
+              : 'worker_heartbeat_missing_or_stale');
         } catch { readinessReason='worker_readiness_rpc_unavailable'; }
       }
       const canRun=RELEASE_GATE_OPEN && statusCfg.enabled && statusCfg.unbilled && statusCfg.configured && workerReady;
