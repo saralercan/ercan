@@ -105,6 +105,8 @@ test("owner-scoped claim migration enforces owner/org scope and service-role-onl
  assert.ok(sql.includes("r.requested_by = p_owner_id"));
  assert.ok(sql.includes("r.organization_id = any(p_organization_ids)"));
  assert.ok(sql.toLowerCase().includes("for update of r skip locked"));
+ assert.ok(sql.toLowerCase().includes("security invoker"));
+ assert.ok(sql.includes("grant execute on function vinterro_internal.sales_worker_authorized(text) to service_role"));
  assert.ok(sql.toLowerCase().includes("revoke all on function") && sql.toLowerCase().includes("from public, anon, authenticated"));
  assert.ok(sql.toLowerCase().includes("grant execute on function") && sql.toLowerCase().includes("to service_role"));
 });
