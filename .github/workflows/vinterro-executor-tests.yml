@@ -1,0 +1,28 @@
+name: Vinterro Executor Core Tests
+
+on:
+  pull_request:
+    paths:
+      - "supabase/functions/vinterro-one-free-executor/**"
+      - ".github/workflows/vinterro-executor-tests.yml"
+  push:
+    branches: [master]
+    paths:
+      - "supabase/functions/vinterro-one-free-executor/**"
+      - ".github/workflows/vinterro-executor-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  executor-core-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax check
+        run: node --check supabase/functions/vinterro-one-free-executor/core.mjs && node --check supabase/functions/vinterro-one-free-executor/core.test.mjs
+      - name: Run deterministic executor tests
+        run: node --test supabase/functions/vinterro-one-free-executor/core.test.mjs
