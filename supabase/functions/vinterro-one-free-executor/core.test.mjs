@@ -55,7 +55,7 @@ test("executeOnce sends only the explicit synthetic task and submits provider pr
  const result=await executeOnce({cfg:configuration(env()),runId,ownerId,organizationIds:[orgId],fetcher:async(url,opts={})=>{
   const u=String(url);calls.push({url:u,body:opts.body});
   if(u.includes("vinterro_agent_worker_heartbeat"))return response(null);
-  if(u.includes("vinterro_agent_claim_authorized_run"))return response(runId);
+  if(u.includes("vinterro_agent_claim_owner_scoped_run"))return response(runId);
   if(u.includes("/rest/v1/ercan_os_runs?"))return response([run()]);
   if(u.includes("generativelanguage.googleapis.com"))return response(gemini());
   if(u.includes("vinterro_agent_submit_provider_result"))return response({status:"under_review",independent_supervision_required:true});
@@ -63,6 +63,10 @@ test("executeOnce sends only the explicit synthetic task and submits provider pr
  }});
  assert.equal(result.status,"under_review");assert.equal(result.provider_receipt_recorded,true);assert.equal(result.verified_success,false);
  assert.equal(calls.length,5);
+ const claim=calls.find(x=>x.url.includes("vinterro_agent_claim_owner_scoped_run"));
+ const claimBody=JSON.parse(claim.body);
+ assert.equal(claimBody.p_owner_id,ownerId);
+ assert.deepEqual(claimBody.p_organization_ids,[orgId]);
  const provider=calls.find(x=>x.url.includes("generativelanguage.googleapis.com"));
  assert.equal(JSON.parse(provider.body).contents[0].parts[0].text,TEST_TASK);
  const receipt=calls.find(x=>x.url.includes("vinterro_agent_submit_provider_result"));
@@ -74,7 +78,7 @@ test("executeOnce stops before provider when the run is not claimable",async()=>
  await assert.rejects(executeOnce({cfg:configuration(env()),runId,ownerId,organizationIds:[orgId],fetcher:async(url)=>{
   calls.push(String(url));
   if(String(url).includes("vinterro_agent_worker_heartbeat"))return response(null);
-  if(String(url).includes("vinterro_agent_claim_authorized_run"))return response(null);
+  if(String(url).includes("vinterro_agent_claim_owner_scoped_run"))return response(null);
   throw new Error("unexpected_network_call");
  }}),{code:"run_not_claimable"});
  assert.equal(calls.length,2);assert.equal(calls.some(x=>x.includes("generativelanguage.googleapis.com")),false);
@@ -85,7 +89,7 @@ test("executeOnce never retries a provider quota failure and does not report suc
  await assert.rejects(executeOnce({cfg:configuration(env()),runId,ownerId,organizationIds:[orgId],fetcher:async(url)=>{
   const u=String(url);calls.push(u);
   if(u.includes("vinterro_agent_worker_heartbeat"))return response(null);
-  if(u.includes("vinterro_agent_claim_authorized_run"))return response(runId);
+  if(u.includes("vinterro_agent_claim_owner_scoped_run"))return response(runId);
   if(u.includes("/rest/v1/ercan_os_runs?"))return response([run()]);
   if(u.includes("generativelanguage.googleapis.com"))return response({error:"quota"},429);
   if(u.includes("vinterro_agent_fail_claimed_run"))return response(null);
