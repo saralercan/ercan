@@ -596,6 +596,16 @@ Secondary tags may capture specifics.
 
 A reply always exits cold-outreach state.
 
+## First-touch connector and release-gate enforcement
+
+**Direct Gmail access is not an exception** to the Vinterro Digital first-touch release gate. A connected Gmail connector, direct Gmail API, Codex tool, alternate client or operator session must not be used to bypass the gate.
+
+Before every cold first-touch, including a sample/test first-touch, read the authoritative live `public.vinterro_sales_super_agent_state.health.outreach_first_touch_release_gate` for `primary`. Missing, unreadable, unknown or non-`OPEN` state means `BLOCKED`; do not invoke any send path. A user request to continue or send is not a release-gate override.
+
+**Only after an explicitly QA-approved release state** is verified as `OPEN` may a first-touch proceed, and then only after the account-level Gmail-history dedupe, atomic `vinterro_prepare_first_touch(...)` authorization with `allowed=true` and a valid `send_attempt_token`, and independent MailQA requirements are satisfied. An `OPEN` gate alone is not send authorization. Preserve Gmail SENT reconciliation and ledger finalization after the send.
+
+This release gate applies to Vinterro Digital cold first-touch and does not replace Drag&Drop's separately governed communication policy. Active-lead replies remain subject to their own explicit user-approval and same-thread requirements.
+
 ## Connected Gmail execution contract
 
 The authorized connected mailbox is `info@vinterro.digital`.

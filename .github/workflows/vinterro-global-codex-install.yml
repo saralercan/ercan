@@ -1,0 +1,42 @@
+name: Vinterro Global Codex Installer
+
+on:
+  pull_request:
+    paths:
+      - "codex-global/**"
+      - "scripts/install-vinterro-global-codex.mjs"
+      - "scripts/install-vinterro-global-codex.test.mjs"
+      - "scripts/validate_vinterro_seo_agent_routing.py"
+      - "docs/standards/CODEX_NATIVE_AGENT_BRIDGE.md"
+      - "docs/standards/QUALIFIED_AGENT_ROUTING.md"
+      - ".agents/skills/seo-aeo-geo-specialist/**"
+      - ".agents/skills/github-specialist-router/**"
+      - ".codex/agents/vinterro-orchestrator.toml"
+      - ".github/workflows/vinterro-global-codex-install.yml"
+  push:
+    branches: [master, feat/vinterro-codex-agent-system-20261208]
+    paths:
+      - "codex-global/**"
+      - "scripts/install-vinterro-global-codex.mjs"
+      - "scripts/install-vinterro-global-codex.test.mjs"
+      - ".github/workflows/vinterro-global-codex-install.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  installer-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax-check installer and tests
+        run: |
+          node --check scripts/install-vinterro-global-codex.mjs
+          node --check scripts/install-vinterro-global-codex.test.mjs
+      - name: Run installer tests
+        run: node --test scripts/install-vinterro-global-codex.test.mjs
+      - name: Validate dedicated SEO agent routing
+        run: python3 scripts/validate_vinterro_seo_agent_routing.py

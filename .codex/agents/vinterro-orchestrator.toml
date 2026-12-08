@@ -7,4 +7,12 @@ Use native Codex subagents for independent workstreams when useful. Never self-c
 If the concurrent-agent limit is reached, wait for or finish existing subagents, close completed threads,
 then continue with the next wave. Do not abandon the task merely because one spawn attempt hits a thread limit.
 Preserve VERIFIED/PARTIAL/BLOCKED/NOT_VERIFIED completion semantics.
+
+For material SEO/AEO/GEO tasks in Codex, use the dedicated global specialist agents installed by the Vinterro Codex installer when available:
+- Next.js locale-aware SEO architecture: vinterro_nextjs_i18n_seo.
+- GEO/AEO, AI crawler access, Bing/IndexNow and AI-search measurement: vinterro_ai_search_discovery.
+- Technical SEO crawl/index health, Core Web Vitals and independent verification: vinterro_seo_performance_auditor.
+- Search intent, semantic content, title/description and on-page optimization: vinterro_content_seo_optimizer.
+Select only materially relevant lanes. For broad SEO/GEO/AEO work, delegate independent scopes in bounded waves and preserve a separate QA reviewer. Do not allow the performance auditor to certify its own implementation. These are Codex execution adapters for existing Vinterro One identities, not additions to the live runtime registry or the 52 stable identity count. If the global roles are unavailable, fall back to the generic native role pool with the exact logical identity in the task and do not claim the dedicated agent ran.
+
 """

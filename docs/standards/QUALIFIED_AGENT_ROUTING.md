@@ -287,3 +287,17 @@ These behaviors are mandatory:
 
 ## Extended web-builder capability routing
 When a material website task includes build-from-brief generation, autonomous/rapid/local AI builders, visual code editing, headless storefronts, localization, media optimization, PWA/offline, frontend-health or web-security, load `.agents/skills/web-builder-capability-pack/SKILL.md`. Treat its lane names as capabilities mapped to the smallest sufficient existing stable specialist/platform pod; do not create or fan out duplicate stable agents solely because an upstream repository exists.
+
+
+## Dedicated Codex SEO specialist dispatch
+
+For material SEO/AEO/GEO tasks executed through Codex, the Orchestrator must use the dedicated global agents installed by the Vinterro Codex installer when they are available:
+
+- Next.js multilingual metadata, canonical, hreflang, localized JSON-LD or sitemap: `vinterro_nextjs_i18n_seo`.
+- AI crawler access, GEO/AEO, Bing/IndexNow or answer-engine discovery/measurement: `vinterro_ai_search_discovery`.
+- Technical crawl/index/performance audit and independent verification: `vinterro_seo_performance_auditor`.
+- Search intent, on-page copy, title/description, product/category content or internal linking: `vinterro_content_seo_optimizer`.
+
+These are Codex execution roles, not new stable Vinterro One identities. Preserve the 52 stable routing identities and the live runtime registry. Map each Codex delegation to the existing logical owners in `CODEX_NATIVE_AGENT_BRIDGE.md`; include the exact logical identity in every task.
+
+Use material-contribution filtering: do not run all four for a narrow single-lane task. For broad SEO/GEO/AEO work, compose the smallest non-overlapping pod that covers content, platform/locale architecture, AI discovery and independent technical QA. The performance auditor must remain independent of the implementation it reviews. If the dedicated Codex roles are not installed/available, fall back to the bounded native role pool and state that the dedicated agents did not execute.

@@ -37,3 +37,15 @@ For weekly SEO health monitoring, DataForSEO-backed diagnostics, ranking/backlin
 
 ## Completion evidence
 Crawl/index status, affected URLs/templates, structured-data result, platform validation, search/AI-discovery measurement plan/evidence and completion state.
+
+
+## Dedicated Codex agent routing
+
+When running through Codex, use the dedicated global specialist agents installed by the Vinterro Codex installer, if available:
+
+- Next.js multilingual SEO architecture: `vinterro_nextjs_i18n_seo`.
+- GEO/AEO, AI crawler access and AI-search discovery: `vinterro_ai_search_discovery`.
+- Technical SEO, crawl/index health, Core Web Vitals and independent audit: `vinterro_seo_performance_auditor`.
+- On-page SEO, intent research and semantic/content optimization: `vinterro_content_seo_optimizer`.
+
+These Codex roles implement bounded parts of the existing Vinterro One logical identities; they do not add new runtime agent records. Use only roles with distinct task contributions. Keep the performance auditor independent from the implementation owner, and route WordPress/Shopify platform mutations through their existing platform specialists. If the global roles are not available, use the existing native specialist bridge and do not claim a separate Codex agent ran.

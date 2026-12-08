@@ -1,4 +1,4 @@
-"""Production-safe tests for the 2026-10-08 user-approved HTML source locks."""
+"""Production-safe tests for the current user-approved outreach HTML source locks."""
 from __future__ import annotations
 
 import sys
@@ -25,10 +25,8 @@ VINTERRO = {
     "COMPLIANCE_TEXT": "İletişim istemiyorsanız yanıtlayabilirsiniz.",
 }
 DRAGDROP = {
-    "BODY_HTML": "<p>Merhaba, tasarımcı iş birliği hakkında.</p>",
-    "B2C_CTA_LABEL": "Bize Katılın",
-    "B2B_CTA_LABEL": "Kurumsal Siparişler",
-    "COMPLIANCE_TEXT": "E-posta almak istemiyorsanız yanıtlayabilirsiniz.",
+    "MARKA_ADI": "Örnek Tasarım Atölyesi",
+    "DOGRULANMIS_MARKA_URUN_GIRISI": "Seramik ve el yapımı sofra ürünlerinden oluşan koleksiyonunuzu inceledik.",
 }
 
 
@@ -55,10 +53,14 @@ class LockedOutreachTests(unittest.TestCase):
     def test_render_and_verify_approved_dragdrop(self):
         html = render_exact("dragdrop", DRAGDROP)
         verify_exact("dragdrop", DRAGDROP, html)
-        self.assertIn(">B2C</span>", html)
-        self.assertIn(">B2B</span>", html)
+        self.assertIn("Merhaba Örnek Tasarım Atölyesi ekibi", html)
+        self.assertIn(DRAGDROP["DOGRULANMIS_MARKA_URUN_GIRISI"], html)
+        self.assertIn("Tasarımcı Başvurusu", html)
+        self.assertIn("Kurumsal Projeler", html)
         self.assertIn("info@draganddrop.tr", html)
         self.assertIn("max-width:680px", html)
+        self.assertEqual(html.count("[[MARKA_ADI]]"), 0)
+        self.assertEqual(html.count("[[DOGRULANMIS_MARKA_URUN_GIRISI]]"), 0)
 
     def test_spacing_divider_footer_drift_blocked(self):
         html = render_exact("vinterro", VINTERRO)
