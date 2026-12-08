@@ -194,3 +194,18 @@ test("Control Center preserves Turkish UTF-8 UI text without mojibake", async ()
  assert.ok(!ui.includes("CanlÄ±"));
  assert.ok(!ui.includes("Ã‡IKI"));
 });
+
+test("Control Center backend enforces AAL2 before creating service-role access", async () => {
+ const api=await readFile(new URL("../vinterro-one-control-center/index.ts",import.meta.url),"utf8");
+ const claims=api.indexOf("auth.auth.getClaims(token)");
+ const aal2=api.indexOf('claims.aal !== "aal2"');
+ const service=api.indexOf("createClient(URL, SERVICE");
+ assert.ok(claims>=0 && claims<aal2 && aal2<service);
+ assert.ok(api.includes('error: "owner_aal2_required"'));
+ assert.ok(api.includes("claims?.sub !== user.id"));
+});
+test("Control Center overview does not aggregate the global unscoped sales task queue", async () => {
+ const api=await readFile(new URL("../vinterro-one-control-center/index.ts",import.meta.url),"utf8");
+ assert.ok(!api.includes("vinterro_sales_super_agent_tasks"));
+ assert.ok(!api.includes("sales_tasks:grouped"));
+});
