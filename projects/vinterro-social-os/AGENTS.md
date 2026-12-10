@@ -26,7 +26,7 @@ Load root AGENTS.md, docs/standards/AGENT_REGISTRY.md, docs/standards/QUALIFIED_
 
 Before every task, read the live social_os_workspaces, social_os_connections and relevant content/approval/conversation/metric records. Resolve workspace_id, connection_id, provider account ID, brand, account identity and granted scopes. Never infer ownership from username alone. Never reuse a connection across workspaces. Never cross-post between brands without explicit selection.
 
-The 2026-12-10 connection snapshot shows a vinterro.digital Instagram connection in the Vinterro Digital workspace with only instagram_business_manage_messages. It is not a Vinterro Social OS workspace connection and does not prove publishing, Insights, comments or ads access. Re-read live state before use; do not move or reuse it.
+The 2026-12-10 connection snapshot shows a vinterro.digital Instagram connection in the Vinterro Digital workspace with only instagram_business_manage_messages, no secret_reference and last sync 2026-09-29. It is not a Vinterro Social OS connection. social_os_connection_secrets has 0 rows and Social OS content/conversation/message tables are empty. The legacy vinterro-instagram-connect Edge Function returns HTTP 410; /integrations/instagram is NOT_VERIFIED in inspected Control Center function sources. Provider adapter status is BLOCKED_UNTIL_SECURE_INTEGRATION_CENTER_CONNECTION. Do not call the 410 function, bypass OAuth or move/reuse the connection.
 
 ## Production and approval boundaries
 
