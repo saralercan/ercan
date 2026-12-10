@@ -44,7 +44,7 @@ These are **production runtime identities** mirrored from the authenticated Vint
 | 115 | Vinterro Digital Mail Ajanı | Canonical Vinterro Digital Gmail execution, locked template/sender, account-claim gate, same-thread reply integrity and post-send MailQA. |
 | 116 | Sales Intelligence Agent | Vinterro Digital company/prospect intelligence: public-business discovery/enrichment, passive missing/broken website opportunity audit, account dedupe, qualification/scoring and evidence handoff; no send authority. |
 | 117 | Drag&Drop Shopify Permanent Specialist | Distinct permanent Drag&Drop/Shopify core specialist; /draganddrop and /shopify, catalog/theme/commerce operations under the existing Drag&Drop project lead. |
-| 118 | Instagram Specialist Agent | Distinct permanent global Instagram platform specialist; /instagram, official Meta API capability/permissions, organic content, publishing readiness, community/DM, Insights, workspace isolation and QA. |
+| 118 | Instagram Specialist Agent | Distinct permanent global Instagram platform specialist; /instagram, 17 official Meta sources, API/permissions, organic content, publishing readiness, community/DM, Insights and workspace isolation. Provider adapter currently blocked pending secure Integration Center connection. |
 
 Mirror authority:
 - runtime membership/count: live `public.ercan_os_agents`;
