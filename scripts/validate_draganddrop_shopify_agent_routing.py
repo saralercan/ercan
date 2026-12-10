@@ -83,7 +83,8 @@ def main():
     req(lp is not None and lp.get("delegated_specialist_agent_id")==AGENT_ID,"lead delegation missing",fail)
     pm=json.loads(read("plugins/vinterro-one/skills/vinterro-one-router/references/VINTERRO_RUNTIME_AGENT_MANIFEST.json",fail))
     req(pm.get("runtime_agent_count")==117,"plugin manifest count mismatch",fail)
-    req(any(a.get("permissions",{}).get("agent_id")==AGENT_ID for a in pm.get("agents",[])),"plugin manifest agent missing",fail)
+    plugin_hits=[a for a in pm.get("agents",[]) if isinstance(a.get("permissions"),dict) and a.get("permissions",{}).get("agent_id")==AGENT_ID]
+    req(len(plugin_hits)==1,"plugin manifest must contain exactly one specialist",fail)
     wf=read(".github/workflows/vinterro-global-codex-install.yml",fail)
     req("scripts/validate_draganddrop_shopify_agent_routing.py" in wf,"workflow validator not referenced",fail)
     req("python3 scripts/validate_draganddrop_shopify_agent_routing.py" in wf,"workflow validator not executed",fail)
