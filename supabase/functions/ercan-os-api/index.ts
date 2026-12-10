@@ -25,7 +25,10 @@ const json = (data: unknown, status = 200) => new Response(JSON.stringify(data),
 const now = () => new Date().toISOString()
 const slugify = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || crypto.randomUUID().slice(0, 8)
 
-const MASTER_TRIGGER = /(ajanları çalıştır|ajanlari calistir|tüm ajanları çalıştır|tum ajanlari calistir|bütün ajanları çalıştır|butun ajanlari calistir|run agents|run the agents|run all agents)/i
+const MASTER_TRIGGER = /(?:\\/agent\\s+\\/auto\\s+\\/all\\b|\\/agent\\s+\\/all\\b|ajanları çalıştır|ajanlari calistir|tüm ajanları çalıştır|tum ajanlari calistir|bütün ajanları çalıştır|butun ajanlari calistir|run agents|run the agents|run all agents)/i
+const DRAGDROP_SHOPIFY_AGENT_NAME = 'Drag&Drop Shopify Uzman Ajanı'
+const DRAGDROP_PROJECT_SLUG = 'drag-drop'
+const DRAGDROP_SHOPIFY_COMMAND = /(?:^|\\s)\\/(?:draganddrop|shopify)(?=\\s|$)/i
 
 type RoutingRule = { rx: RegExp; agents: string[]; weight?: number }
 const ROUTING_RULES: RoutingRule[] = [
@@ -143,7 +146,10 @@ function selectAgentPod(
   }
 
   const masterMode = MASTER_TRIGGER.test(task)
-  const project = resolveProject(task, projects, explicitProjectId)
+  const explicitDragDropShopifyCommand = DRAGDROP_SHOPIFY_COMMAND.test(task)
+  const project = explicitDragDropShopifyCommand
+    ? activeProjects.find((p: any) => p.slug === DRAGDROP_PROJECT_SLUG) || null
+    : resolveProject(task, projects, explicitProjectId)
   const projectAgents = project
     ? activeAgents.filter((a: any) => a.project_id === project.id)
     : []
@@ -153,14 +159,25 @@ function selectAgentPod(
     projectAgents.find((a: any) => /bas uzman|baş uzman/i.test(String(a.name || ''))) ||
     projectAgents.find((a: any) => /vinterro_kesif_lead/i.test(String(a.role || ''))) ||
     null
+  const isDragDropProject = Boolean(project && (
+    project.slug === DRAGDROP_PROJECT_SLUG || normalizeRouteText(project.name) === 'drag and drop'
+  ))
+  const dragDropShopifyAgent = isDragDropProject
+    ? projectAgents.find((a: any) => a.name === DRAGDROP_SHOPIFY_AGENT_NAME && a.role === 'shopify_project_specialist') || null
+    : null
+  const routeBlocked = explicitDragDropShopifyCommand && (!isDragDropProject || !dragDropShopifyAgent)
 
   if (masterMode) add('Orchestrator', 100)
   if (projectLead) add(projectLead.name, 120)
+  if (dragDropShopifyAgent) add(dragDropShopifyAgent.name, explicitDragDropShopifyCommand ? 220 : 118)
 
   for (const rule of ROUTING_RULES) {
     if (!rule.rx.test(task)) continue
     const base = rule.weight || 5
-    rule.agents.forEach((name, i) => add(name, Math.max(1, base - i)))
+    const candidates = isDragDropProject && dragDropShopifyAgent
+      ? rule.agents.filter((name) => name !== 'Shopify Agent')
+      : rule.agents
+    candidates.forEach((name, i) => add(name, Math.max(1, base - i)))
   }
 
   if (project) {
@@ -193,11 +210,13 @@ function selectAgentPod(
     .sort((a,b) => b[1] - a[1])
     .map(([name,score]) => ({ ...(byName.get(name) || {}), routing_score: score }))
 
-  const primary = projectLead
-    ? ({ ...projectLead, routing_score: Math.max(scores.get(projectLead.name) || 0, 120) })
-    : masterMode
-      ? ({ ...(byName.get('Orchestrator') || ranked[0] || activeAgents[0] || {}), routing_score: scores.get('Orchestrator') || ranked[0]?.routing_score || 0 })
-      : (ranked[0] || byName.get('Orchestrator') || activeAgents[0] || null)
+  const primary = explicitDragDropShopifyCommand && dragDropShopifyAgent
+    ? ({ ...dragDropShopifyAgent, routing_score: 220 })
+    : projectLead
+      ? ({ ...projectLead, routing_score: Math.max(scores.get(projectLead.name) || 0, 120) })
+      : masterMode
+        ? ({ ...(byName.get('Orchestrator') || ranked[0] || activeAgents[0] || {}), routing_score: scores.get('Orchestrator') || ranked[0]?.routing_score || 0 })
+        : (ranked[0] || byName.get('Orchestrator') || activeAgents[0] || null)
 
   const selected: any[] = []
   const seen = new Set<string>()
@@ -220,10 +239,12 @@ function selectAgentPod(
   const standby = activeAgents.filter((a: any) => !seen.has(a.name))
   const routingReason = [
     project ? `project=${project.name}` : 'project=unresolved',
+    explicitDragDropShopifyCommand ? 'explicit-dragdrop-shopify-command' : null,
+    dragDropShopifyAgent ? 'dragdrop-shopify-project-specialist' : null,
     masterMode ? 'master-trigger-complete-relevant-pod' : 'task-relevance',
     `active=${selected.length}`,
     'no-fixed-agent-cap',
-  ].join('; ')
+  ].filter(Boolean).join('; ')
 
   return {
     primary,
@@ -232,6 +253,8 @@ function selectAgentPod(
     master_mode: masterMode,
     routing_reason: routingReason,
     project,
+    route_blocked: routeBlocked,
+    route_block_reason: routeBlocked ? 'The permanent Drag&Drop Shopify specialist is not active in the Drag&Drop project registry.' : null,
   }
 }
 
@@ -496,6 +519,7 @@ Deno.serve(async (req: Request) => {
       if (agentsError) throw agentsError
       if (projectsError) throw projectsError
       const routing = selectAgentPod(task, agents ?? [], requestedAction, projects ?? [], body.project_id || null)
+      if (routing.route_blocked) return json({ ok: false, code: 'dragdrop_shopify_agent_unavailable', error: routing.route_block_reason }, 409)
       const activeIds = routing.active.map((a: any) => a.id)
       const { data: expertiseHealth } = activeIds.length
         ? await userClient.from('ercan_os_agent_expertise_health').select('agent_id,agent_name,expertise_state,refresh_hours,last_source_verification_at,verified_learning_count,last_learning_at,source_count,authority_source_count').in('agent_id', activeIds)
@@ -535,6 +559,7 @@ Deno.serve(async (req: Request) => {
       if (projectsError) throw projectsError
       const requestedAction = String(body.requested_action ?? 'research')
       const routing = selectAgentPod(task, agents ?? [], requestedAction, projects ?? [], body.project_id || null)
+      if (routing.route_blocked) return json({ ok: false, code: 'dragdrop_shopify_agent_unavailable', error: routing.route_block_reason }, 409)
       const agent = routing.primary; if (!agent) return json({ error: 'No active agent available' }, 409)
       const decision = await policyDecision(userClient, orgId, requestedAction)
       const status = decision === 'deny' ? 'blocked' : decision === 'approval_required' ? 'awaiting_approval' : 'queued'
@@ -556,11 +581,52 @@ Deno.serve(async (req: Request) => {
           .select('agent_id,agent_name,expertise_state,refresh_hours,last_source_verification_at,verified_learning_count,last_learning_at,source_count,authority_source_count')
           .in('agent_id', activeIds)
       ])
+
+      // Versioned, owner-scoped project decisions are loaded only on task routing.
+      // Older empty "ready" documents are never included in model context.
+      const { data: knowledgeRows, error: knowledgeError } = await admin
+        .from('ercan_os_knowledge_documents')
+        .select('title,project_id,content,metadata')
+        .eq('organization_id',orgId)
+        .eq('status','ready')
+        .contains('metadata',{ training_batch:'expert-masterclass-2026-11-23-v1' })
+        .order('created_at',{ ascending:false })
+        .limit(30)
+      if (knowledgeError) return json({ok:false,code:'curated_knowledge_unavailable',
+        error:'Project knowledge was unavailable; no model execution started.'},503)
+      const knowledgeProjectId = routing.project?.id || body.project_id || null
+      const knowledgeTask = task.toLocaleLowerCase('tr-TR')
+      const scopedKnowledge = (knowledgeRows || [])
+        .filter((d:any) => typeof d.content==='string' && d.content.trim().length>80)
+        .filter((d:any) => !d.project_id || d.project_id===knowledgeProjectId)
+        .filter((d:any) => !String(d.title||'').includes('SkiHub') || knowledgeTask.includes('skihub'))
+        .slice(0,8)
+        .map((d:any)=>({document:d.title,evidence_type:'OWNER_DECISION_SNAPSHOT_NOT_LIVE_STATUS',
+          content:d.content.slice(0,3600)}))
+      // Include a small set of role-scoped canonical references even when
+      // legacy source maps are large. These are JIT candidates, not VERIFIED facts.
+      const { data: roleReferenceRows, error: roleReferenceError } = await userClient
+        .from('ercan_os_agent_sources')
+        .select('agent_id,agent_name,topic,source_name,source_uri,source_kind,authority_tier,freshness_days,last_verified_at,metadata')
+        .in('agent_id',activeIds)
+        .eq('enabled',true)
+        .contains('metadata',{source_scope:'role_official_reference'})
+        .order('source_name',{ascending:true})
+        .limit(250)
+      if (roleReferenceError) {
+        return json({ok:false,code:'expert_reference_source_unavailable',
+          error:'Specialist source retrieval failed, and no AI model run was started.'},503)
+      }
       const sourceByAgent = new Map<string, any[]>()
-      for (const s of expertiseSources || []) {
+      const seenSources = new Set<string>()
+      for (const s of [...(roleReferenceRows || []),...(expertiseSources || [])]) {
         const list = sourceByAgent.get(s.agent_id) || []
-        if (list.length < 12) list.push(s)
-        sourceByAgent.set(s.agent_id, list)
+        const key = String(s.agent_id)+'/'+String(s.source_uri)
+        if (!seenSources.has(key) && list.length < 12) {
+          list.push(s)
+          seenSources.add(key)
+        }
+        sourceByAgent.set(s.agent_id,list)
       }
       const profileByAgent = new Map((expertiseProfiles || []).map((p: any) => [p.agent_id, p]))
       const healthByAgent = new Map((expertiseHealth || []).map((h: any) => [h.agent_id, h]))
@@ -579,6 +645,7 @@ Deno.serve(async (req: Request) => {
           min_sources: profile?.min_independent_sources || 3,
           refresh_hours: profile?.refresh_hours || 168,
           source_hierarchy: profile?.source_hierarchy || [],
+          principal_training: profile?.curriculum?.principal_training_v1 || null,
           authority_sources: sources.map((s: any) => ({
             topic: s.topic,
             name: s.source_name,
@@ -596,6 +663,9 @@ Deno.serve(async (req: Request) => {
       const expertiseInstruction = [
         'ACTIVE POD EXPERTISE CONTEXT:',
         JSON.stringify(expertiseContext),
+        '',
+        'CURATED SCOPED PROJECT KNOWLEDGE (dated operator rules; revalidate live facts):',
+        JSON.stringify(scopedKnowledge),
         '',
         'ACTIVE POD SPECIALIST MANDATES:',
         podInstructions,
@@ -658,6 +728,8 @@ Deno.serve(async (req: Request) => {
           routing_reason: routing.routing_reason,
         },
         decision,
+        training_context: { version:'2026-11-23-v1', curated_documents_loaded:scopedKnowledge.length,
+          principal_agents:routing.active.length, behavior_eval_state:'NOT_RUN', model_execution_started:false },
         approval,
         supervision: supervision?.supervision || supervision || null
       })
