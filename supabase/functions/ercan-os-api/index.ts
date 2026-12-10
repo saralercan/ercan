@@ -25,10 +25,10 @@ const json = (data: unknown, status = 200) => new Response(JSON.stringify(data),
 const now = () => new Date().toISOString()
 const slugify = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || crypto.randomUUID().slice(0, 8)
 
-const MASTER_TRIGGER = /(?:\\/agent\\s+\\/auto\\s+\\/all\\b|\\/agent\\s+\\/all\\b|ajanları çalıştır|ajanlari calistir|tüm ajanları çalıştır|tum ajanlari calistir|bütün ajanları çalıştır|butun ajanlari calistir|run agents|run the agents|run all agents)/i
+const MASTER_TRIGGER = /(?:\/agent\s+\/auto\s+\/all\b|\/agent\s+\/all\b|ajanları çalıştır|ajanlari calistir|tüm ajanları çalıştır|tum ajanlari calistir|bütün ajanları çalıştır|butun ajanlari calistir|run agents|run the agents|run all agents)/i
 const DRAGDROP_SHOPIFY_AGENT_NAME = 'Drag&Drop Shopify Uzman Ajanı'
 const DRAGDROP_PROJECT_SLUG = 'drag-drop'
-const DRAGDROP_SHOPIFY_COMMAND = /(?:^|\\s)\\/(?:draganddrop|shopify)(?=\\s|$)/i
+const DRAGDROP_SHOPIFY_COMMAND = /(?:^|\s)\/(?:draganddrop|shopify)(?=\s|$)/i
 
 type RoutingRule = { rx: RegExp; agents: string[]; weight?: number }
 const ROUTING_RULES: RoutingRule[] = [
@@ -145,6 +145,7 @@ function selectAgentPod(
     scores.set(name, Math.max(scores.get(name) || 0, score))
   }
 
+  const activeProjects = (projects || []).filter((p: any) => p.status === 'active')
   const masterMode = MASTER_TRIGGER.test(task)
   const explicitDragDropShopifyCommand = DRAGDROP_SHOPIFY_COMMAND.test(task)
   const project = explicitDragDropShopifyCommand
@@ -165,7 +166,7 @@ function selectAgentPod(
   const dragDropShopifyAgent = isDragDropProject
     ? projectAgents.find((a: any) => a.name === DRAGDROP_SHOPIFY_AGENT_NAME && a.role === 'shopify_project_specialist') || null
     : null
-  const routeBlocked = explicitDragDropShopifyCommand && (!isDragDropProject || !dragDropShopifyAgent)
+  const routeBlocked = (explicitDragDropShopifyCommand || isDragDropProject) && !dragDropShopifyAgent
 
   if (masterMode) add('Orchestrator', 100)
   if (projectLead) add(projectLead.name, 120)
