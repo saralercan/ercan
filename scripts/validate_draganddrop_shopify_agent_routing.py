@@ -50,7 +50,7 @@ def main():
     agents=m.get("agents",[])
     req(m.get("runtime_agent_count")==117,"runtime manifest count must be 117",fail)
     req(len(agents)==117,"runtime manifest records must be 117",fail)
-    hits=[a for a in agents if a.get("permissions",{}).get("agent_id")==AGENT_ID]
+    hits=[a for a in agents if isinstance(a.get("permissions"),dict) and a.get("permissions",{}).get("agent_id")==AGENT_ID]
     req(len(hits)==1,"exactly one dedicated runtime identity required",fail)
     if hits:
         a=hits[0]
@@ -60,6 +60,11 @@ def main():
         req(a.get("activation")=="jit" and a.get("default_state")=="STANDBY","activation/default state mismatch",fail)
         req(a.get("permissions",{}).get("command_aliases")==ALIASES,"runtime aliases mismatch",fail)
         req("Drag&Drop Baş Uzman Ajanı" in a.get("handoffs",[]),"project lead handoff missing",fail)
+    lifecycle=next((a for a in agents if a.get("name")=="Agent Lifecycle Agent"),None)
+    req(lifecycle is not None,"Agent Lifecycle Agent missing",fail)
+    if lifecycle:
+        req(DISPLAY_NAME in lifecycle.get("handoffs",[]),"lifecycle monitor handoff missing",fail)
+        req("[DRAGDROP_SHOPIFY_LIFECYCLE_MONITOR_V1]" in lifecycle.get("instructions",""),"lifecycle monitor contract missing",fail)
     lead=next((a for a in agents if a.get("name")=="Drag&Drop Baş Uzman Ajanı"),None)
     req(lead is not None,"project lead missing",fail)
     if lead:
