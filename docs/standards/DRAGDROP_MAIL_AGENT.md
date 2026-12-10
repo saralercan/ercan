@@ -97,8 +97,10 @@ XML rule:
 - offer the canonical workbook workflow as the practical product-data intake route unless a verified supported integration is actually available.
 
 Catalog rule:
-- do not default to arbitrarily limiting a designer/brand to a small starter selection;
-- the operational goal is to ingest the catalog the partner wants to provide, subject to valid product data, commercial eligibility and platform constraints.
+- import the complete official brand catalogue and all variants; do not ask the brand to prepare a limited or curated starter selection;
+- the brand may choose in its Drag&Drop panel which imported products it wants activated;
+- no product is published without the required brand publication approval;
+- respect real product-data, commercial eligibility and platform constraints; never invent missing catalogue data.
 
 ## Approved 24 Ekim 2026 warm-reply template — 2026-12-10
 
