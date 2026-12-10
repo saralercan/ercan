@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-10T20:32:45.911Z",
+  "generated_at": "2026-12-10T20:35:03.618Z",
   "source_of_truth": "Vinterro One live ercan_os_agents registry",
   "runtime_agent_count": 118,
   "activation_contract": {
@@ -5606,7 +5606,9 @@
         "chatgpt": true,
         "openai": true
       },
-      "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json"
+      "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json",
+      "expertise_state": "SOURCE_MAPPED",
+      "expertise_verified_at": null
     }
   ],
   "product_name": "Vinterro One",
@@ -5625,7 +5627,7 @@
     "verification": "Authenticated Vinterro One Supabase registry; 118/118 runtime agents and expertise profiles verified. Instagram Specialist Agent is a distinct permanent global specialist (ID 118), JIT/STANDBY, with 17 enabled official Meta/Instagram sources.",
     "last_verified_at": "2026-12-10",
     "live_count": 118,
-    "note": "Live Supabase registry and expertise profile verified at 118/118. Instagram Specialist Agent (runtime ID 118) is a permanent global platform specialist with workspace-scoped permissions, no automatic publish/DM authority and 17 enabled official Meta/Instagram sources. Vinterro Social OS project lead remains separate. The inspected vinterro.digital connection has no secret reference, only messaging scope, and is not a usable Social OS publishing/Insights connection.",
+    "note": "Live Supabase registry and expertise profile verified at 118/118. Instagram Specialist Agent (runtime ID 118) is a permanent global platform specialist with workspace-scoped permissions, no automatic publish/DM authority and 17 enabled official Meta/Instagram sources. Vinterro Social OS project lead remains separate. The inspected vinterro.digital connection has no secret reference, only messaging scope and belongs to Vinterro Digital; the legacy Edge Function returns HTTP 410 and /integrations/instagram is NOT_VERIFIED.",
     "planned_source_change": "Live registry, expertise profile, 17 official Meta sources and Orchestrator/Social OS/Social Media Director/Lifecycle handoffs are registered and verified; repository mirror and adapters are in feature branch pending PR.",
     "expected_active_count": 114,
     "expected_canonical_advertising_agent": "Reklam Ajansı",
@@ -5771,7 +5773,9 @@
       "no_auto_publish": true,
       "no_auto_dm": true,
       "paid_media_owner": "Reklam Ajansı",
-      "lifecycle_failure": "report_and_block"
+      "lifecycle_failure": "report_and_block",
+      "provider_adapter_status": "BLOCKED_UNTIL_SECURE_INTEGRATION_CENTER_CONNECTION",
+      "behavioral_verification": "PENDING_REPRESENTATIVE_END_TO_END_TEST_AND_INDEPENDENT_QA"
     }
   }
 }
