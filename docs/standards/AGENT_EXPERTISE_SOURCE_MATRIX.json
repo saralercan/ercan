@@ -13761,7 +13761,7 @@
     }
   },
   "coverage_contract": {
-    "profiles": 117,
+    "profiles": 118,
     "every_profile_requires": [
       "source_packs",
       "source_tiers.primary",
