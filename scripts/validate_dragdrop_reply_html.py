@@ -33,6 +33,8 @@ FORBIDDEN = [
     ("unrendered body slot", "{{REPLY_BODY_HTML}}"),
     ("personal sender name", "Ercan Saral"),
     ("personal sign-off", "Sevgiler,<br>Ercan"),
+    ("personal sign-off", "İyi çalışmalar,<br>Ercan"),
+    ("personal signature paragraph", ">Ercan</p>"),
     ("personal signature label", "Ercan<br>Drag&amp;Drop"),
     ("Vinterro signature", "info@vinterro.digital"),
     ("wrong 770px shell", "max-width:770px"),
