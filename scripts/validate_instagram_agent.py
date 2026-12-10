@@ -34,7 +34,7 @@ def main() -> int:
     require(reg.get("planned_runtime_id") == 118, "planned runtime ID must be 118", failures)
     require(reg.get("current_live_runtime_count") == 117, "live count snapshot must remain 117", failures)
     require(reg.get("expected_live_runtime_count_after_registration") == 118, "post-registration live count must be 118", failures)
-    require(agent.get("name") == "Instagram Agent", "agent display name mismatch", failures)
+    require(agent.get("name") == "Instagram Specialist Agent", "agent display name mismatch", failures)
     require(agent.get("role") == "instagram_specialist", "agent role mismatch", failures)
     require(agent.get("status") == "active", "registered agent should be enabled", failures)
     require(permissions.get("agent_id") == "instagram-agent", "stable agent_id missing", failures)
@@ -46,7 +46,7 @@ def main() -> int:
     require(permissions.get("schedule_execution") == "calendar_only_until_worker_verified", "scheduler truth contract missing", failures)
     require(permissions.get("command_aliases") == ["/instagram", "/ig"], "command aliases mismatch", failures)
     require(len(reg.get("sources", [])) >= 8, "at least eight authority sources are required", failures)
-    require(profile.get("id") == 118 and profile.get("name") == "Instagram Agent", "expertise profile identity mismatch", failures)
+    require(profile.get("id") == 118 and profile.get("name") == "Instagram Specialist Agent", "expertise profile identity mismatch", failures)
     require(profile.get("refresh_hours") == 24, "JIT expertise refresh must be 24 hours", failures)
 
     manifest = load_json("docs/standards/VINTERRO_RUNTIME_AGENT_MANIFEST.json", failures)
@@ -54,7 +54,7 @@ def main() -> int:
     matrix = load_json("docs/standards/AGENT_EXPERTISE_SOURCE_MATRIX.json", failures)
     require(manifest.get("runtime_agent_count") == 117 and len(manifest.get("agents", [])) == 117, "live runtime manifest must remain an honest 117-agent snapshot until migration", failures)
     require(plugin_manifest.get("runtime_agent_count") == 117 and len(plugin_manifest.get("agents", [])) == 117, "plugin runtime manifest must remain an honest 117-agent snapshot until migration", failures)
-    require(not any(isinstance(a, dict) and a.get("name") == "Instagram Agent" for a in manifest.get("agents", [])), "pending agent must not be falsely represented as live", failures)
+    require(not any(isinstance(a, dict) and a.get("name") == "Instagram Specialist Agent" for a in manifest.get("agents", [])), "pending agent must not be falsely represented as live", failures)
     require(len(matrix.get("profiles", [])) == 117, "expertise matrix must remain an honest 117-profile snapshot until migration", failures)
     require(not any(p.get("id") == 118 for p in matrix.get("profiles", [])), "pending profile must not be falsely represented as live", failures)
 
@@ -70,7 +70,7 @@ def main() -> int:
 
     checks = {
         "AGENTS.md": ["instagram-agent", "/instagram", "/ig", "PENDING_LIVE_REGISTRY_MIGRATION"],
-        "docs/standards/AGENT_REGISTRY.md": ["Instagram Agent", "runtime ID 118", "PENDING_LIVE_REGISTRY_MIGRATION"],
+        "docs/standards/AGENT_REGISTRY.md": ["Instagram Specialist Agent", "runtime ID 118", "PENDING_LIVE_REGISTRY_MIGRATION"],
         "docs/standards/INSTAGRAM_AGENT.md": ["does not expose a future-time scheduled-publishing action", "explicit user approval", "workspace"],
         ".agents/skills/instagram-specialist/SKILL.md": ["get_connectors", "get_fields", "explicit user approval"],
         "projects/vinterro-social-os/AGENTS.md": ["Vinterro Social OS Baş Uzman Ajanı", "workspace", "vinterro.digital"],
@@ -94,11 +94,11 @@ def main() -> int:
     require("scripts/validate_instagram_agent.py" in workflow, "agency excellence workflow does not run the Instagram validator", failures)
 
     if failures:
-        print("Instagram Agent contract: FAIL")
+        print("Instagram Specialist Agent contract: FAIL")
         for failure in failures:
             print(" - " + failure)
         return 1
-    print("Instagram Agent contract: PASS")
+    print("Instagram Specialist Agent contract: PASS")
     print("Planned runtime ID 118 | /instagram + /ig | STANDBY default")
     print("Live manifests remain at 117 until the Supabase migration is explicitly applied.")
     print(f"Authority sources: {len(reg.get('sources', []))} | Regression cases: {len(reg.get('eval_cases', []))}")
