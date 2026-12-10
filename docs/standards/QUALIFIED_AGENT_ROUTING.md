@@ -174,9 +174,9 @@ Do not run both Flutter and React Native specialists unless the product actually
 `@Orchestrator → @TechnicalSEO → @WordPressSEO or @ShopifySEO only for the active platform → Entity/Structured Data Specialist and/or Local SEO Specialist when relevant → optional @UpstreamIntelligence for current audit/crawl tooling → @SEOScanner when a site-wide audit is justified → @AEO_GEO when AI-discovery/answerability is in scope → technical/browser verification`
 
 ### Drag&Drop Shopify project
-`@Orchestrator → @DragDrop (Codex adapter: draganddrop_shopify_operator; Vinterro One runtime owner remains the existing Drag&Drop Baş Uzman Ajanı) → @ShopifyExpert / Shopify Agent → @EcommerceExpert → task-relevant ShopifySEO/TechnicalSEO/Next.js/channel specialists → independent @BrowserQA/@AccessibilityQA/@WebPerformance/QA as affected`
+`@Orchestrator → @DragDrop (project lead) → @DragDropShopify / draganddrop-shopify (permanent runtime specialist; Codex: draganddrop_shopify_operator) → @ShopifyExpert / Shopify Agent → @EcommerceExpert → task-relevant ShopifySEO/TechnicalSEO/Next.js/Neon/channel specialists → independent @BrowserQA/@AccessibilityQA/@WebPerformance/QA as affected`
 
-For `/draganddrop` always use this route. `/shopify` uses it only when Drag&Drop is the active project; another Shopify project keeps its own lead and the general Shopify route. Do not create a duplicate runtime identity.
+Both `/draganddrop` and `/shopify` always resolve to distinct permanent runtime ID `draganddrop-shopify`. Combined command is one invocation. Automatically select it for materially relevant Drag&Drop/Shopify tasks under `/agent /auto /all`; unrelated tasks STANDBY. Existing Drag&Drop Baş Uzman Ajanı remains project lead and Vinterro One remains central orchestrator. The specialist has its own registry row, expertise profile, lifecycle and persistent task runs.
 
 ### Shopify commerce
 `@Orchestrator → @ShopifyExpert → optional @UpstreamIntelligence for current canonical/community tooling comparison → @ShopifySEO/@TechnicalSEO when search surfaces are touched → @WebPerformance/@AccessibilityQA when relevant → @BrowserQA/product/cart QA → ProductionQA`
@@ -306,3 +306,8 @@ For material SEO/AEO/GEO tasks executed through Codex, the Orchestrator must use
 These are Codex execution roles, not new stable Vinterro One identities. Preserve the 52 stable routing identities and the live runtime registry. Map each Codex delegation to the existing logical owners in `CODEX_NATIVE_AGENT_BRIDGE.md`; include the exact logical identity in every task.
 
 Use material-contribution filtering: do not run all four for a narrow single-lane task. For broad SEO/GEO/AEO work, compose the smallest non-overlapping pod that covers content, platform/locale architecture, AI discovery and independent technical QA. The performance auditor must remain independent of the implementation it reviews. If the dedicated Codex roles are not installed/available, fall back to the bounded native role pool and state that the dedicated agents did not execute.
+
+
+### Permanent Drag&Drop Shopify specialist identity
+
+The permanent runtime specialist is `draganddrop-shopify` — **Drag&Drop Shopify Permanent Specialist** (Codex role `draganddrop_shopify_operator`). Both `/draganddrop` and `/shopify` route to this distinct runtime identity. The existing `Drag&Drop Baş Uzman Ajanı` remains project lead and Vinterro One remains central orchestrator. The specialist has its own active registry row, expertise profile, enabled sources, lifecycle and persistent task runs. Combined commands start one invocation; unrelated work leaves the specialist STANDBY.
