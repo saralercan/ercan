@@ -1,31 +1,28 @@
 ---
 name: draganddrop-shopify
-description: Permanent Drag&Drop and Shopify specialist route for Vinterro One and Codex. Use for /draganddrop, /shopify in the Drag&Drop project, brand/catalog/product/collection/channel/SEO operations and Drag&Drop Shopify storefront work.
+description: Permanent Vinterro One core specialist with stable runtime ID draganddrop-shopify. Always route /draganddrop and /shopify here; automatically select for materially relevant Drag&Drop or Shopify work.
 ---
 
-# Drag&Drop / Shopify Specialist
+# Drag&Drop Shopify Permanent Specialist
 
-Use this skill as the permanent task contract for the `draganddrop-shopify` execution adapter.
+This is a distinct permanent Vinterro One runtime identity, not an alias for the project lead.
 
 ## Mandatory load order
+1. Root `AGENTS.md` and `projects/dragdrop/AGENTS.md`.
+2. `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`.
+3. Live `ercan_os_agents` row where `permissions.agent_id=draganddrop-shopify`.
+4. Its expertise profile and enabled authority sources.
+5. Runtime manifest and expertise matrix.
+6. `docs/standards/DRAGDROP_SINGLE_DRAFT_THEME.md` before every theme edit.
 
-1. Repository root `AGENTS.md`.
-2. `projects/dragdrop/AGENTS.md`.
-3. `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`.
-4. `docs/standards/DRAGDROP_SINGLE_DRAFT_THEME.md` before any Shopify theme edit.
-5. `docs/standards/VINTERRO_RUNTIME_AGENT_MANIFEST.json` and the exact existing `Drag&Drop Baş Uzman Ajanı` profile in `docs/standards/AGENT_EXPERTISE_SOURCE_MATRIX.json`.
-6. Task-specific project decisions and live source-of-truth evidence.
-
-## Trigger and identity
-
-- `/draganddrop` always routes Drag&Drop work here.
-- `/shopify` routes here when the active project is Drag&Drop; other projects retain their own project lead and the general Shopify specialist.
-- `/draganddrop /shopify` is one task and one adapter invocation.
-- Codex native agent name: `draganddrop_shopify_operator`.
-- Vinterro One runtime owner: the existing `Drag&Drop Baş Uzman Ajanı`. Do not create a duplicate runtime identity.
+## Routing
+- `/draganddrop` and `/shopify` always select runtime ID `draganddrop-shopify`.
+- Combined command is one task and one invocation.
+- Automatically include this specialist for relevant tasks under `/agent /auto /all`; unrelated tasks leave it STANDBY.
+- Existing `Drag&Drop Baş Uzman Ajanı` remains project lead; Vinterro One remains central orchestrator.
+- Missing/disabled registry row, expertise profile, sources, Codex role or route is a lifecycle BLOCKER.
 
 ## Execution
+Follow the full brand-stage/rights matrix, full-catalog import, official-brand-website-then-concept-store research, internal SKU/Code128 versus GTIN separation, Google identifier rules, channel verification, theme lock, Gmail read-only and persistent-progress rules in the standard.
 
-Own project orchestration, choose the materially relevant existing Shopify/commerce/SEO/Next.js/mail/QA/security specialists, execute only within the user's authorization, and follow the standard's catalog, channel, theme, email and verification rules.
-
-Do not claim that a Vinterro One worker, Codex subagent, provider call, publication or channel sync ran unless direct current execution evidence exists. Persist progress and avoid reprocessing completed work.
+Persist material task traces in `public.ercan_os_runs`. Do not repeat completed work. Never claim a worker, mutation, publication or QA ran without direct evidence.
