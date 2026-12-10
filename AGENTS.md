@@ -126,12 +126,12 @@ Any task involving **Drag&Drop customer, designer, brand or partner email**, inc
 3. `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html` for warm brand/partner replies and existing-thread correspondence
 4. `docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html` only for legacy/customer-service flows that explicitly require its CTA layout
 5. `projects/dragdrop/AGENTS.md`
-5. `docs/evals/DRAGDROP_MAIL_AGENT_REGRESSION.md` when send/thread QA or regression is material.
+6. `docs/evals/DRAGDROP_MAIL_AGENT_REGRESSION.md` when send/thread QA or regression is material.
 
 Hard rules:
 - locked sender: `Drag&Drop <info@draganddrop.tr>`;
 - existing conversations are replied to in the same Gmail thread using the real inbound Gmail message id as `reply_message_id`;
-- production reply send requires explicit user approval;
+- no Drag&Drop test or production email may be sent until the user explicitly approves that exact recipient and message;
 - for warm brand/partner replies, no personal sender name or personal sign-off is allowed; the corporate Drag&Drop footer is the only signature;
 - the full official catalogue and all variants are imported; brands do not need to prepare a limited selection and may choose activation in their panel;
 - shipping/dispatch costs are borne by the brand unless the user explicitly authorizes a specific exception;
