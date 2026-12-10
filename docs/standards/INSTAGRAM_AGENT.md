@@ -7,7 +7,7 @@ Runtime mirror ID: 118
 Command: /instagram  
 Codex role: instagram_specialist_operator  
 Default activation: JIT / STANDBY  
-Current expertise state: SOURCE_MAPPED; behavioral mastery is not yet verified.
+Current expertise state: STRUCTURALLY_READY; all static routing/expertise/installer regression gates passed. Behavioral verification remains pending.
 
 ## 1. Mission
 
