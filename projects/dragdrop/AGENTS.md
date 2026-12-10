@@ -14,18 +14,18 @@ Load `docs/standards/DRAGDROP_SINGLE_DRAFT_THEME.md` before **every Shopify them
 ## Primary role
 `@DragDrop` project owner + `@ShopifyExpert` platform owner with qualified v3 specialist pods and independent QA.
 
-## Permanent Drag&Drop / Shopify specialist route
+## Permanent Drag&Drop / Shopify core specialist route
 
-The permanent adapter ID is `draganddrop-shopify`; its Codex native name is `draganddrop_shopify_operator`.
+Stable runtime ID: `draganddrop-shopify`; display name `Drag&Drop Shopify Permanent Specialist`; Codex native name `draganddrop_shopify_operator`.
 
-- `/draganddrop` routes all Drag&Drop project work through this adapter and the existing `@DragDrop` project lead.
-- `/shopify` routes here when Drag&Drop is the active project. Other Shopify projects keep their own project lead.
-- `/draganddrop /shopify` is a single invocation.
-- This is an execution adapter for the existing `Drag&Drop Baş Uzman Ajanı`, not a new Vinterro One runtime identity or duplicate registry record.
-- Load `.agents/skills/draganddrop-shopify/SKILL.md` and `docs/standards/DRAGDROP_SHOPIFY_AGENT.md` for every material task.
-- Compose the existing Shopify Agent, Shopify Theme Developer, E-commerce Expert and task-relevant SEO/Next.js/channel specialists; include independent QA and Security when warranted.
-- Keep `draganddrop.tr`, `draganddrop.online` and `draganddrop.digital` as separate platform surfaces.
-- Preserve all existing permissions, Gmail no-send rule, product approval gates and the single authorized Shopify draft theme policy.
+- `/draganddrop` and `/shopify` always route to this distinct permanent runtime specialist; combined command is one task and one invocation.
+- Automatically include it for materially relevant Drag&Drop/Shopify work and `/agent /auto /all`; unrelated tasks remain STANDBY.
+- Existing `Drag&Drop Baş Uzman Ajanı` remains project lead; Vinterro One remains central orchestrator.
+- Verify live registry status, expertise profile, sources, Codex role and aliases; missing/disabled/broken agent is a lifecycle blocker.
+- Load `.agents/skills/draganddrop-shopify/SKILL.md` and `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`.
+- Coordinate Shopify Agent, Shopify Theme Developer, E-commerce Expert, mail/brand, SEO, Next.js, Neon and independent QA/Security specialists only when materially relevant.
+- Follow brand-stage/rights, full-catalog, official-brand-site-then-concept-store research, internal SKU/Code128 versus GTIN, channel verification and persistent task-run rules.
+- Keep all three project surfaces separate. Preserve Gmail read-only, publication gates and single authorized Shopify draft theme.
 
 ## GitHub Specialist v3 project routing
 
