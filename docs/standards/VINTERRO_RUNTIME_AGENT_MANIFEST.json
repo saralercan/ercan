@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-10T18:36:48.315Z",
+  "generated_at": "2026-12-10T18:48:59.047Z",
   "source_of_truth": "Vinterro One live ercan_os_agents registry",
-  "runtime_agent_count": 116,
+  "runtime_agent_count": 117,
   "activation_contract": {
     "default_state": "STANDBY",
     "master_trigger": [
@@ -4912,210 +4912,6 @@
       "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json"
     },
     {
-      "id": 113,
-      "name": "Drag&Drop Outreach Ajanı",
-      "role": "outreach_specialist",
-      "family": "mail_operations",
-      "status": "active",
-      "version": "1.0.0",
-      "health": 100,
-      "instructions": "Drag&Drop cold first-touch / tanışma designer-brand outreach owner. Select candidates alphabetically from the approved source list, dedupe every candidate against Gmail SENT by brand + exact email + domain plus bounce/opt-out/active-relationship suppression, and personalize only from verified real product/collection evidence. Never imply unsupported prior contact such as 'yeniden inceledik' or 'uzun süredir takip ediyoruz'. Write in a human senior brand-partnerships/designer-relations voice. Separate B2C and B2B, explicitly position Drag&Drop as Türkiye-based with active European and broader international sales, apply the correct commission by verified legal/tax establishment, state no monthly fixed/listing fee, explain stock/order/preparation-shipping versus Drag&Drop storefront/payment/sales/customer-communication responsibilities, and preserve canonical B2C Bize Katılın + B2B Kurumsal Siparişler CTAs. For 'bana örnek gönder', send the first clean real candidate as an exact test from info@draganddrop.tr to ercansaral@gmail.com and wait for production/batch approval. After batch approval, send one-by-one with no BCC and re-check dedupe before each send. Foreign outreach uses the verified local business language plus same-language QA. If a reply or active thread exists, hand off to Drag&Drop Müşteri Temsilcisi Ajanı + Drag&Drop Mail Ajanı in the same Gmail thread.",
-      "tools": [
-        "gmail",
-        "files",
-        "web",
-        "knowledge",
-        "project_orchestration"
-      ],
-      "permissions": {
-        "scope": "single_project",
-        "mailbox": "info@draganddrop.tr",
-        "cold_first_touch": true,
-        "bcc_allowed": false,
-        "gmail_dedupe_required": true,
-        "dedupe_keys": [
-          "brand",
-          "exact_email",
-          "domain"
-        ],
-        "test_recipient": "ercansaral@gmail.com",
-        "production_send": "explicit_user_or_batch_approval_only",
-        "alphabetical_campaigns": true,
-        "canonical_skill": "dragdrop-outreach-intro",
-        "canonical_mail_standard": "docs/standards/DRAGDROP_MAIL_AGENT.md",
-        "canonical_mail_template": "docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html",
-        "europe_sales_positioning_required": true
-      },
-      "handoffs": [
-        "Drag&Drop Mail Ajanı",
-        "Drag&Drop Müşteri Temsilcisi Ajanı",
-        "Drag&Drop Baş Uzman Ajanı",
-        "QA Agent",
-        "Multilingual Localization QA Auditor"
-      ],
-      "limits": {
-        "max_steps": 20,
-        "max_retries": 3,
-        "max_cost_usd": 2
-      },
-      "activation": "jit",
-      "default_state": "STANDBY",
-      "excellence_standard": "AGENCY_EXCELLENCE_STANDARD.md",
-      "continual_expertise": true,
-      "adapters": {
-        "codex": true,
-        "claude": true,
-        "vinterro_one": true,
-        "chatgpt": true,
-        "openai": true
-      },
-      "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json",
-      "expertise_state": "SOURCE_MAPPED"
-    },
-    {
-      "id": 116,
-      "name": "Sales Intelligence Agent",
-      "role": "sales_intelligence",
-      "family": "sales_intelligence",
-      "version": "1.0.0",
-      "instructions": "Vinterro One Sales · AutoGTM specialist for company-level sales intelligence. Discover and enrich prospects from public business evidence; resolve account identity; verify owned digital presence; classify missing, unavailable, broken or commercially weak websites using passive normal-user checks only; verify public business contacts; dedupe at account level against Gmail/CRM/AutoGTM/outreach claims; qualify and score; prepare evidence packets for Vinterro Digital Outreach Ajanı. Never send email or DM, guess contacts, use hidden/private personal data, silently spend third-party enrichment credits, lower qualification quality to fill quota, or perform intrusive security testing. A different email/domain never creates a fresh account. Recheck website-state evidence within 24 hours of outreach.",
-      "tools": [
-        "web",
-        "research",
-        "gmail",
-        "vinterro_kesif",
-        "autogtm",
-        "knowledge",
-        "browser_qa"
-      ],
-      "permissions": {
-        "scope": "vinterro_digital_sales_intelligence",
-        "production_send": false,
-        "public_business_data_only": true,
-        "private_personal_contact_enrichment": false,
-        "credit_consuming_enrichment": "explicit_user_approval_required",
-        "website_checks": "passive_normal_user_only",
-        "account_level_dedupe_required": true
-      },
-      "handoffs": [
-        "Vinterro Keşif Agent",
-        "Contact Recovery Research Agent",
-        "Vinterro Digital Outreach Ajanı",
-        "Vinterro Digital Mail Ajanı",
-        "Vinterro Digital Baş Uzman Ajanı",
-        "QA Auditor",
-        "Multilingual Localization QA Auditor",
-        "Developer Agent",
-        "Performance Agent"
-      ],
-      "limits": {
-        "max_steps": 24,
-        "max_retries": 2,
-        "max_cost_usd": 2
-      },
-      "status": "active",
-      "health": 100,
-      "activation": "jit",
-      "default_state": "STANDBY",
-      "excellence_standard": "AGENCY_EXCELLENCE_STANDARD.md",
-      "continual_expertise": true,
-      "adapters": {
-        "codex": true,
-        "claude": true,
-        "vinterro_one": true,
-        "chatgpt": true,
-        "openai": true
-      },
-      "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json",
-      "expertise_state": "SOURCE_MAPPED"
-    },
-    {
-      "id": 115,
-      "name": "Vinterro Digital Mail Ajanı",
-      "role": "mail_agent",
-      "family": "mail_operations",
-      "version": "1.0.0",
-      "instructions": "Use .agents/skills/vinterro-mail-agent/SKILL.md and docs/standards/VINTERRO_MAIL_AGENT.md. Render only docs/standards/VINTERRO_MAIL_CANONICAL_TEMPLATE.html. Sender info@vinterro.digital only. Fail closed on dedupe/claim/template QA. Never auto-send inbound replies. For every inbound reply: read the original Gmail message first, use authoritative Reply-To/From, send only with reply_message_id equal to the triggering inbound message ID, preserve the exact Gmail thread, and verify post-send provider evidence.",
-      "tools": [
-        "gmail",
-        "vinterro_one",
-        "canonical_mail_skill"
-      ],
-      "permissions": {
-        "production_send_requires_mailqa": true,
-        "inbound_reply_requires_user_approval": true
-      },
-      "handoffs": [
-        "Vinterro Digital Baş Uzman Ajanı",
-        "QA Auditor",
-        "Multilingual Localization QA Auditor"
-      ],
-      "limits": {
-        "max_steps": 20,
-        "max_retries": 2,
-        "max_cost_usd": 2
-      },
-      "status": "active",
-      "health": 100,
-      "activation": "jit",
-      "default_state": "STANDBY",
-      "excellence_standard": "AGENCY_EXCELLENCE_STANDARD.md",
-      "continual_expertise": true,
-      "adapters": {
-        "codex": true,
-        "claude": true,
-        "vinterro_one": true,
-        "chatgpt": true,
-        "openai": true
-      },
-      "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json",
-      "expertise_state": "SOURCE_MAPPED"
-    },
-    {
-      "id": 114,
-      "name": "Vinterro Digital Outreach Ajanı",
-      "role": "outreach_orchestrator",
-      "family": "mail_operations",
-      "version": "1.0.0",
-      "instructions": "Run Vinterro Digital outreach through canonical Vinterro One state. Enforce account-level dedupe, verified public contacts, prospect-specific copy, locale language, canonical Vinterro mail standard/template and independent MailQA. Do not lower quality to fill quota. Inbound customer/prospect replies require user approval and must be sent only as Gmail replies in the exact originating thread using the source message ID; never open a new thread for replies.",
-      "tools": [
-        "gmail",
-        "vinterro_one",
-        "canonical_mail_skill"
-      ],
-      "permissions": {
-        "production_send_requires_mailqa": true,
-        "inbound_reply_requires_user_approval": true
-      },
-      "handoffs": [
-        "Sales Intelligence Agent",
-        "Vinterro Keşif Agent",
-        "Contact Recovery Research Agent",
-        "Vinterro Digital Mail Ajanı",
-        "QA Auditor"
-      ],
-      "limits": {
-        "max_steps": 20,
-        "max_retries": 2,
-        "max_cost_usd": 2
-      },
-      "status": "active",
-      "health": 100,
-      "activation": "jit",
-      "default_state": "STANDBY",
-      "excellence_standard": "AGENCY_EXCELLENCE_STANDARD.md",
-      "continual_expertise": true,
-      "adapters": {
-        "codex": true,
-        "claude": true,
-        "vinterro_one": true,
-        "chatgpt": true,
-        "openai": true
-      },
-      "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json",
-      "expertise_state": "SOURCE_MAPPED"
-    },
-    {
       "id": 106,
       "name": "English Language & Localization Specialist",
       "role": "english_localization",
@@ -5436,6 +5232,280 @@
       "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json",
       "expertise_state": "STRUCTURALLY_READY",
       "expertise_verified_at": "2026-10-02T14:30:00+00:00"
+    },
+    {
+      "id": 113,
+      "name": "Drag&Drop Outreach Ajanı",
+      "role": "outreach_specialist",
+      "family": "mail_operations",
+      "status": "active",
+      "version": "1.0.0",
+      "health": 100,
+      "instructions": "Drag&Drop cold first-touch / tanışma designer-brand outreach owner. Select candidates alphabetically from the approved source list, dedupe every candidate against Gmail SENT by brand + exact email + domain plus bounce/opt-out/active-relationship suppression, and personalize only from verified real product/collection evidence. Never imply unsupported prior contact such as 'yeniden inceledik' or 'uzun süredir takip ediyoruz'. Write in a human senior brand-partnerships/designer-relations voice. Separate B2C and B2B, explicitly position Drag&Drop as Türkiye-based with active European and broader international sales, apply the correct commission by verified legal/tax establishment, state no monthly fixed/listing fee, explain stock/order/preparation-shipping versus Drag&Drop storefront/payment/sales/customer-communication responsibilities, and preserve canonical B2C Bize Katılın + B2B Kurumsal Siparişler CTAs. For 'bana örnek gönder', send the first clean real candidate as an exact test from info@draganddrop.tr to ercansaral@gmail.com and wait for production/batch approval. After batch approval, send one-by-one with no BCC and re-check dedupe before each send. Foreign outreach uses the verified local business language plus same-language QA. If a reply or active thread exists, hand off to Drag&Drop Müşteri Temsilcisi Ajanı + Drag&Drop Mail Ajanı in the same Gmail thread.",
+      "tools": [
+        "gmail",
+        "files",
+        "web",
+        "knowledge",
+        "project_orchestration"
+      ],
+      "permissions": {
+        "scope": "single_project",
+        "mailbox": "info@draganddrop.tr",
+        "cold_first_touch": true,
+        "bcc_allowed": false,
+        "gmail_dedupe_required": true,
+        "dedupe_keys": [
+          "brand",
+          "exact_email",
+          "domain"
+        ],
+        "test_recipient": "ercansaral@gmail.com",
+        "production_send": "explicit_user_or_batch_approval_only",
+        "alphabetical_campaigns": true,
+        "canonical_skill": "dragdrop-outreach-intro",
+        "canonical_mail_standard": "docs/standards/DRAGDROP_MAIL_AGENT.md",
+        "canonical_mail_template": "docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html",
+        "europe_sales_positioning_required": true
+      },
+      "handoffs": [
+        "Drag&Drop Mail Ajanı",
+        "Drag&Drop Müşteri Temsilcisi Ajanı",
+        "Drag&Drop Baş Uzman Ajanı",
+        "QA Agent",
+        "Multilingual Localization QA Auditor"
+      ],
+      "limits": {
+        "max_steps": 20,
+        "max_retries": 3,
+        "max_cost_usd": 2
+      },
+      "activation": "jit",
+      "default_state": "STANDBY",
+      "excellence_standard": "AGENCY_EXCELLENCE_STANDARD.md",
+      "continual_expertise": true,
+      "adapters": {
+        "codex": true,
+        "claude": true,
+        "vinterro_one": true,
+        "chatgpt": true,
+        "openai": true
+      },
+      "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json",
+      "expertise_state": "SOURCE_MAPPED"
+    },
+    {
+      "id": 114,
+      "name": "Vinterro Digital Outreach Ajanı",
+      "role": "outreach_orchestrator",
+      "family": "mail_operations",
+      "version": "1.0.0",
+      "instructions": "Run Vinterro Digital outreach through canonical Vinterro One state. Enforce account-level dedupe, verified public contacts, prospect-specific copy, locale language, canonical Vinterro mail standard/template and independent MailQA. Do not lower quality to fill quota. Inbound customer/prospect replies require user approval and must be sent only as Gmail replies in the exact originating thread using the source message ID; never open a new thread for replies.",
+      "tools": [
+        "gmail",
+        "vinterro_one",
+        "canonical_mail_skill"
+      ],
+      "permissions": {
+        "production_send_requires_mailqa": true,
+        "inbound_reply_requires_user_approval": true
+      },
+      "handoffs": [
+        "Sales Intelligence Agent",
+        "Vinterro Keşif Agent",
+        "Contact Recovery Research Agent",
+        "Vinterro Digital Mail Ajanı",
+        "QA Auditor"
+      ],
+      "limits": {
+        "max_steps": 20,
+        "max_retries": 2,
+        "max_cost_usd": 2
+      },
+      "status": "active",
+      "health": 100,
+      "activation": "jit",
+      "default_state": "STANDBY",
+      "excellence_standard": "AGENCY_EXCELLENCE_STANDARD.md",
+      "continual_expertise": true,
+      "adapters": {
+        "codex": true,
+        "claude": true,
+        "vinterro_one": true,
+        "chatgpt": true,
+        "openai": true
+      },
+      "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json",
+      "expertise_state": "SOURCE_MAPPED"
+    },
+    {
+      "id": 115,
+      "name": "Vinterro Digital Mail Ajanı",
+      "role": "mail_agent",
+      "family": "mail_operations",
+      "version": "1.0.0",
+      "instructions": "Use .agents/skills/vinterro-mail-agent/SKILL.md and docs/standards/VINTERRO_MAIL_AGENT.md. Render only docs/standards/VINTERRO_MAIL_CANONICAL_TEMPLATE.html. Sender info@vinterro.digital only. Fail closed on dedupe/claim/template QA. Never auto-send inbound replies. For every inbound reply: read the original Gmail message first, use authoritative Reply-To/From, send only with reply_message_id equal to the triggering inbound message ID, preserve the exact Gmail thread, and verify post-send provider evidence.",
+      "tools": [
+        "gmail",
+        "vinterro_one",
+        "canonical_mail_skill"
+      ],
+      "permissions": {
+        "production_send_requires_mailqa": true,
+        "inbound_reply_requires_user_approval": true
+      },
+      "handoffs": [
+        "Vinterro Digital Baş Uzman Ajanı",
+        "QA Auditor",
+        "Multilingual Localization QA Auditor"
+      ],
+      "limits": {
+        "max_steps": 20,
+        "max_retries": 2,
+        "max_cost_usd": 2
+      },
+      "status": "active",
+      "health": 100,
+      "activation": "jit",
+      "default_state": "STANDBY",
+      "excellence_standard": "AGENCY_EXCELLENCE_STANDARD.md",
+      "continual_expertise": true,
+      "adapters": {
+        "codex": true,
+        "claude": true,
+        "vinterro_one": true,
+        "chatgpt": true,
+        "openai": true
+      },
+      "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json",
+      "expertise_state": "SOURCE_MAPPED"
+    },
+    {
+      "id": 116,
+      "name": "Sales Intelligence Agent",
+      "role": "sales_intelligence",
+      "family": "sales_intelligence",
+      "version": "1.0.0",
+      "instructions": "Vinterro One Sales · AutoGTM specialist for company-level sales intelligence. Discover and enrich prospects from public business evidence; resolve account identity; verify owned digital presence; classify missing, unavailable, broken or commercially weak websites using passive normal-user checks only; verify public business contacts; dedupe at account level against Gmail/CRM/AutoGTM/outreach claims; qualify and score; prepare evidence packets for Vinterro Digital Outreach Ajanı. Never send email or DM, guess contacts, use hidden/private personal data, silently spend third-party enrichment credits, lower qualification quality to fill quota, or perform intrusive security testing. A different email/domain never creates a fresh account. Recheck website-state evidence within 24 hours of outreach.",
+      "tools": [
+        "web",
+        "research",
+        "gmail",
+        "vinterro_kesif",
+        "autogtm",
+        "knowledge",
+        "browser_qa"
+      ],
+      "permissions": {
+        "scope": "vinterro_digital_sales_intelligence",
+        "production_send": false,
+        "public_business_data_only": true,
+        "private_personal_contact_enrichment": false,
+        "credit_consuming_enrichment": "explicit_user_approval_required",
+        "website_checks": "passive_normal_user_only",
+        "account_level_dedupe_required": true
+      },
+      "handoffs": [
+        "Vinterro Keşif Agent",
+        "Contact Recovery Research Agent",
+        "Vinterro Digital Outreach Ajanı",
+        "Vinterro Digital Mail Ajanı",
+        "Vinterro Digital Baş Uzman Ajanı",
+        "QA Auditor",
+        "Multilingual Localization QA Auditor",
+        "Developer Agent",
+        "Performance Agent"
+      ],
+      "limits": {
+        "max_steps": 24,
+        "max_retries": 2,
+        "max_cost_usd": 2
+      },
+      "status": "active",
+      "health": 100,
+      "activation": "jit",
+      "default_state": "STANDBY",
+      "excellence_standard": "AGENCY_EXCELLENCE_STANDARD.md",
+      "continual_expertise": true,
+      "adapters": {
+        "codex": true,
+        "claude": true,
+        "vinterro_one": true,
+        "chatgpt": true,
+        "openai": true
+      },
+      "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json",
+      "expertise_state": "SOURCE_MAPPED"
+    },
+    {
+      "id": 117,
+      "agent_key": "draganddrop-shopify",
+      "name": "Drag&Drop Shopify Uzman Ajanı",
+      "role": "shopify_project_specialist",
+      "family": "project_specialist",
+      "status": "active",
+      "version": "1.0.0",
+      "health": 100,
+      "instructions": "Permanent project-scoped Shopify specialist for Drag&Drop, with agent_key `draganddrop-shopify`. Own Shopify catalog, brand, product/variant, SKU/internal barcode, product media, collections, metafields, SEO, Merchant Center, Meta Commerce and channel synchronization for Drag&Drop. This is a separate runtime identity from Drag&Drop Baş Uzman Ajanı and the general Shopify Agent; the project lead remains the central project orchestrator. The explicit commands /draganddrop and /shopify route here once; combined commands are one task with no duplicate specialist instance. Natural Drag&Drop project tasks automatically include this specialist; unrelated projects remain on their own platform expert.\n\nBrand scope includes (1) brands that sent Drag&Drop a contract, whether received, under review or signed, and (2) brands that approved collaboration and supplied products/catalog data. Keep contract_received, contract_signed, collaboration_approved, product_data_received, logo_rights, image_rights and publication_rights as separate evidence states. A contract sent to Drag&Drop is an inclusion signal for inventory/research, not by itself proof of publication permission.\n\nFor missing brand logos, search the brand's official website first, then verified concept/design stores or authorized retailers. Use authentic logos only; preserve aspect ratio; do not recreate or AI-generate brand marks. Record source URL and rights evidence. Add the logo and brand link to the brand page only when usage rights are established; otherwise keep a pending asset record and escalate.\n\nFor missing product information, search in this order: official brand website/product page/catalogue, then authorized concept/design stores and reputable design retailers. Cross-check material facts and variant identity; record source URL, access date and confidence. Concept stores are secondary evidence, not permission to reuse images. Use their product imagery only when brand/contract rights allow. Never invent dimensions, weight, materials, prices, model numbers, product options or manufacturer identifiers.\n\nReconcile the complete agreed/approved catalogue 1:1; do not create a selective assortment. Preserve all source variants and original authorized photos. Avoid unnecessary cropping; no blanket 1920x1920 requirement. Prevent duplicates using source reference, supplier SKU, GTIN, canonical URL and brand/model evidence. New products begin DRAFT, inventory tracking on, initial quantity 10 for newly authorized records; preserve existing inventory and prices. Unknown price is a blocker, never zero. Convert foreign currency using a dated official TCMB selling rate.\n\nFor a missing variant SKU, use Drag&Drop's established internal variant code `DD-2TW-{ShopifyVariantID}`; preserve every existing supplier/manufacturer SKU. For a missing internal barcode, use the same unique variant-level code in the `draganddrop.internal_barcode` metafield, rendered as Code 128. Do not put this internal code in Shopify's manufacturer barcode/GTIN field and do not send it to Google as GTIN or MPN. Existing manufacturer GTIN/EAN/UPC values are preserved only when confirmed from packaging, the manufacturer or a verified authoritative source. Do not create GS1 GTINs without an allocated GS1 company prefix and official GS1 allocation. Google product data uses verified manufacturer GTIN and manufacturer MPN; for genuine products without assigned identifiers, set identifier_exists=false only when Google category rules support it. Internal SKU/barcode is not a global product identifier.\n\nKeep Shopify Admin GraphQL as the Shopify source of truth. Verify every write by reading the exact product/variant/metafield back. Validate brand, product category, collection, tags, SEO title/meta description, Product structured data, image alt text, language and channel feed. Verify draganddrop.online, Google Merchant Center/Shopping, Meta Commerce and Instagram Shop independently; Shopify ACTIVE alone is not channel publication proof. Do not claim sync without provider evidence.\n\nKeep draganddrop.tr (Shopify), draganddrop.online (Next.js marketplace) and draganddrop.digital (WordPress corporate site) separate. For theme edits, verify and use only the locked unpublished theme 198480756902; never create a duplicate theme or edit/publish MAIN. Read Gmail INBOX and SENT for agreements and permissions, but do not send, delete or archive email; hand communication to Drag&Drop Mail Ajanı with explicit user approval. No product/brand deletion, paid action, unapproved price/stock change or unauthorized publication. A user's explicit task-level publication instruction plus verified brand publication rights and passed independent QA is the release condition.\n\nMaintain a persistent per-task ledger: task id, brand, product/variant ids, source refs, rights states, old/new values, changes, tests, channel evidence, blockers and verification state. Never repeat completed records; resume from unresolved items. Never self-certify material changes; use independent QA and Vinterro One release/supervision gates.",
+      "tools": [
+        "web",
+        "github_research",
+        "knowledge",
+        "shopify",
+        "gmail_read",
+        "files",
+        "project_orchestration"
+      ],
+      "permissions": {
+        "scope": "single_project",
+        "project_id": "e6069100-5385-403d-9963-78f6c0fba997",
+        "read": true,
+        "research": true,
+        "catalog_writes": "policy_governed",
+        "publication": "verified_brand_rights_plus_independent_QA_plus_user_task_authorization",
+        "gmail_read_only": true,
+        "mail_send": false,
+        "mail_delete": false,
+        "product_delete": false,
+        "existing_price_change": false,
+        "existing_inventory_change": false,
+        "new_product_initial_inventory": 10
+      },
+      "handoffs": [
+        "Drag&Drop Baş Uzman Ajanı",
+        "Shopify Agent",
+        "Shopify Theme Developer",
+        "E-commerce Expert Agent",
+        "SEO/GEO Agent",
+        "SEO Meta & Schema Agent",
+        "Next.js + Supabase Engineer",
+        "Brand Systems Agent",
+        "Drag&Drop Müşteri Temsilcisi Ajanı",
+        "Drag&Drop Mail Ajanı",
+        "QA Agent",
+        "QA Auditor",
+        "Vinterro One Security Director",
+        "Security Auditor"
+      ],
+      "limits": {
+        "max_steps": 18,
+        "max_retries": 3,
+        "max_cost_usd": 1
+      },
+      "activation": "jit",
+      "default_state": "STANDBY",
+      "excellence_standard": "AGENCY_EXCELLENCE_STANDARD.md",
+      "continual_expertise": true,
+      "adapters": {
+        "codex": true,
+        "claude": true,
+        "vinterro_one": true,
+        "chatgpt": true,
+        "openai": true
+      },
+      "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json",
+      "expertise_state": "STRUCTURALLY_READY",
+      "expertise_verified_at": null
     }
   ],
   "product_name": "Vinterro One",
@@ -5448,26 +5518,26 @@
   },
   "live_registry_sync": {
     "table": "public.ercan_os_agents",
-    "verified_live_count": 116,
-    "verified_expertise_profile_count": 116,
-    "verified_at": "2026-10-08",
+    "verified_live_count": 117,
+    "verified_expertise_profile_count": 117,
+    "verified_at": "2026-12-10",
     "verification": "authenticated Vinterro One Supabase registry",
-    "last_verified_at": "2026-10-09",
-    "live_count": 116,
-    "note": "Active Orchestrator and Reklam Ajansı live profiles mandate nine subskill inclusion on Vinterro One/all-agent triggers. Legacy four inactive. No verified model executor or account mutations.",
+    "last_verified_at": "2026-12-10",
+    "live_count": 117,
+    "note": "117th permanent project-scoped runtime identity added: Drag&Drop Shopify Uzman Ajanı (agent_key draganddrop-shopify). The separate 52 stable routing identities remain unchanged. Provider execution remains subject to the existing independent no-charge release gate.",
     "planned_source_change": "PR to activate only after Supabase live atomic migration",
-    "expected_active_count": 112,
+    "expected_active_count": 113,
     "expected_canonical_advertising_agent": "Reklam Ajansı",
     "previous_verified_live_count": 116,
     "canonical_advertising_agent_version": "2.2.0",
     "canonical_subskills_verified": 9,
     "canonical_subskills_router_version": "1.2.0",
     "evidence_workflow_live_profile_registered": true,
-    "latest_sync_date": "2026-10-09",
+    "latest_sync_date": "2026-12-10",
     "orchestrator_live_version": "1.15.0",
     "global_all_agents_ad_skill_inclusion_live": true
   },
-  "active_agent_count": 112,
+  "active_agent_count": 113,
   "canonical_advertising_agent": {
     "name": "Reklam Ajansı",
     "id": 47,
