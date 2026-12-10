@@ -56,7 +56,7 @@ Missing template, unrendered tokens, personal-name signature, wrong brand footer
 Execution authority:
 - For Drag&Drop, no alias or general command authorizes a send. Every outbound first-touch, follow-up, test or reply requires explicit approval of the exact recipient and exact message. A batch or previous approval never carries over to another recipient.
 - Inbound prospect replies may be read, researched, classified and drafted automatically, but the actual reply send requires explicit user approval.
-- No-response follow-up sends require either an explicit follow-up instruction or an already approved campaign/follow-up schedule.
+- For Drag&Drop, a no-response follow-up still requires explicit approval of the exact recipient and exact message; a schedule or earlier campaign approval never authorizes the send. Vinterro Digital follows its separate release and schedule rules.
 - Opt-out suppresses all future outreach across email and social channels.
 
 ## Canonical owner and specialist lanes
