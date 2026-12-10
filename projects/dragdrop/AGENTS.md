@@ -52,7 +52,7 @@ The machine-readable candidate map is `docs/standards/GITHUB_SPECIALIST_MANIFEST
 - Publish only after preview/development-theme verification and with a known rollback point.
 - Shopify-owned order/account/customer notifications remain platform-native unless a custom app/backend workflow materially requires another mail transport.
 - Do not send mail from storefront Liquid/JS. B2B/designer/custom workflow mail belongs in the app/backend/service layer and follows `MAIL_ENGINEERING.md` with idempotency, safe testing and delivery-event handling as relevant.
-- Drag&Drop customer/designer/brand email routes through `@DragDropCustomerService` + `@DragDropMailAgent`; it must load `docs/standards/DRAGDROP_MAIL_AGENT.md` and the locked `docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html` before rendering HTML.
+- Drag&Drop customer/designer/brand email routes through `@DragDropCustomerService` + `@DragDropMailAgent`; `/mail` in Drag&Drop context resolves to this existing route. Load `.agents/skills/dragdrop-mail-agent/SKILL.md`, `docs/standards/DRAGDROP_MAIL_AGENT.md` and the message-type-specific canonical HTML: `DRAGDROP_REPLY_CANONICAL_TEMPLATE.html` for warm/existing-thread replies, `DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html` for cold first-touch only.
 - Drag&Drop mail is country/recipient-locale routed: Türkiye→Turkish; verified foreign recipients use their verified local business language by default. English is not the generic foreign fallback when an exact local-language route is available. Multilingual-country/brand cases follow official-site/contact or thread evidence.
 - Every non-Türkiye mail activates the exact-match locale specialist / `@LocalizationEditor` plus independent same-language copy QA; canonical B2B/PANEL CTA styling and exact same-thread/approval/post-send QA rules remain mandatory.
 - Notification-template changes preserve current Shopify variables/localization and are preview/tested before live use.
@@ -83,11 +83,14 @@ Canonical product onboarding workbook:
 Product photos are supplied separately through Google Drive or WeTransfer, with filenames mapped to SKU/product code.
 
 Same-thread rule:
-- read the full Gmail thread;
-- show the production draft to the user;
-- require explicit approval before real send;
-- use the actual inbound Gmail message id as `reply_message_id`;
-- verify SENT, raw From = `Drag&Drop <info@draganddrop.tr>`, BCC empty and thread id integrity.
+- inspect only Gmail INBOX and SENT for `info@draganddrop.tr`; never inspect or use Drafts as evidence;
+- search both folders by brand, known addresses and domains, exhaust pagination, and read the complete thread;
+- compare the chronological inbound and sent messages before deciding whether a reply is actually required; do not repeat an answer already sent;
+- process one brand and one reply at a time; `/mail` and check/continue commands are read-only;
+- show the exact recipient, subject and rendered HTML in chat; do not create a Gmail draft;
+- require separate explicit approval for each exact recipient/message; approval never carries to the next brand;
+- after approval, use the actual inbound Gmail message id as `reply_message_id` in the direct send action;
+- verify SENT, raw From = `Drag&Drop <info@draganddrop.tr>`, BCC empty and thread id integrity; reconcile before any retry if the result is ambiguous.
 
 When `tüm ajanları çalıştır` or equivalent is used on a relevant Drag&Drop mail/customer task, both runtime agents are mandatory members of the qualified ACTIVE pod with `@DragDrop` and independent mail QA. For any non-Türkiye recipient, add the exact-match locale specialist / `@LocalizationEditor` and independent same-language copy reviewer as mandatory ACTIVE members.
 
