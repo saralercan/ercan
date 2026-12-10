@@ -4,6 +4,13 @@ on:
   pull_request:
     paths:
       - "codex-global/**"
+      - "AGENTS.md"
+      - "projects/dragdrop/AGENTS.md"
+      - ".agents/skills/draganddrop-shopify/**"
+      - "docs/standards/DRAGDROP_SHOPIFY_AGENT.md"
+      - ".codex/config.toml"
+      - ".codex/agents/draganddrop-shopify.toml"
+      - "scripts/validate_draganddrop_shopify_agent_routing.py"
       - "scripts/install-vinterro-global-codex.mjs"
       - "scripts/install-vinterro-global-codex.test.mjs"
       - "scripts/validate_vinterro_seo_agent_routing.py"
@@ -17,6 +24,13 @@ on:
     branches: [master, feat/vinterro-codex-agent-system-20261208]
     paths:
       - "codex-global/**"
+      - "AGENTS.md"
+      - "projects/dragdrop/AGENTS.md"
+      - ".agents/skills/draganddrop-shopify/**"
+      - "docs/standards/DRAGDROP_SHOPIFY_AGENT.md"
+      - ".codex/config.toml"
+      - ".codex/agents/draganddrop-shopify.toml"
+      - "scripts/validate_draganddrop_shopify_agent_routing.py"
       - "scripts/install-vinterro-global-codex.mjs"
       - "scripts/install-vinterro-global-codex.test.mjs"
       - ".github/workflows/vinterro-global-codex-install.yml"
@@ -40,3 +54,5 @@ jobs:
         run: node --test scripts/install-vinterro-global-codex.test.mjs
       - name: Validate dedicated SEO agent routing
         run: python3 scripts/validate_vinterro_seo_agent_routing.py
+      - name: Validate permanent Drag&Drop Shopify routing
+        run: python3 scripts/validate_draganddrop_shopify_agent_routing.py
