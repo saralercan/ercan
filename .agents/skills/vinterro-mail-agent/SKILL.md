@@ -12,6 +12,7 @@ This file is a **user-facing alias/router**, not a second sales agent. Canonical
 Load:
 - `docs/standards/VINTERRO_MAIL_AGENT.md`
 - `docs/standards/VINTERRO_MAIL_CANONICAL_TEMPLATE.html` — mandatory for non-outreach follow-up, active-lead reply and relevant non-cold test/example sends; cold first-touch uses only `docs/standards/VINTERRO_OUTREACH_CANONICAL_TEMPLATE.html`
+- For Drag&Drop existing-thread replies and warm brand correspondence, load `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html`; Drag&Drop cold first-touch continues to use only `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html`.
 - `docs/standards/MAIL_ENGINEERING.md`
 - `.agents/skills/email-delivery-qa/SKILL.md`
 - `.agents/skills/founder-operations/SKILL.md`
@@ -23,6 +24,31 @@ Load:
 For Vinterro Digital outreach and prospect replies, use only the connected Gmail mailbox `info@vinterro.digital`.
 
 Do not silently switch sender accounts.
+
+## Drag&Drop brand mail route — approved 2026-12-10
+
+This route applies whenever the conversation, recipient, thread or requested sender identifies **Drag&Drop / draganddrop.tr**. It is separate from Vinterro Digital's sender, commercial identity, canonical template and first-touch release gate.
+
+- **Sender:** use the connected Drag&Drop mailbox `info@draganddrop.tr`; never silently use `info@vinterro.digital`.
+- **Cold first-touch:** use only `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html`.
+- **Existing-thread replies, warm brand conversations and customer correspondence:** use only `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html`.
+- Read the full Gmail thread first and preserve the existing thread using the actual source message id.
+- For Drag&Drop correspondence, every outbound message — first-touch, follow-up or reply — requires the user's explicit approval of the specific recipient and message. `/agent`, `/auto`, `/all` or a request to prepare a reply is not send approval.
+- The approved Drag&Drop reply footer is corporate-only: Drag&Drop, DESIGN MARKETPLACE, `info@draganddrop.tr`, `draganddrop.tr`, and the locked service line. Never add an individual sender name, personal sign-off, title, phone number or personal contact details.
+- For brand onboarding, explain that the full official catalogue and all variants are imported; do not ask the brand to prepare a limited product selection. The brand may decide in its panel which products it wants activated. No product goes live without the required publication approval.
+- State that shipping and dispatch costs are borne by the brand. Do not promise that Drag&Drop pays shipping or absorbs freight costs unless the user explicitly authorizes a documented exception.
+- Do not mix Vinterro Digital signatures, links, first-touch release gates or templates into Drag&Drop mail.
+
+### Drag&Drop reply template lock
+
+Load `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html` before drafting/rendering a Drag&Drop reply. It is executable design data, not a visual suggestion.
+
+Replace only `{{GREETING_HTML}}` and `{{REPLY_BODY_HTML}}`. Preserve the 680px max-width white bordered card, `#f5f5f3` outer background, Arial/Helvetica typography, exact padding, two `#e31b23` dividers, Drag&Drop header and corporate footer. Do not add a personal signature, CTA buttons, a cold-outreach opt-out paragraph or any extra wrapper. The normal reply closing belongs inside the reply body; the corporate footer is the only signature block.
+
+Validate rendered HTML with:
+`python3 scripts/validate_dragdrop_reply_html.py --file <rendered.html>`
+
+Missing template, unrendered tokens, personal-name signature, wrong brand footer or visual-token drift => `BLOCKED`; do not improvise.
 
 Execution authority:
 - Explicit `@MailAgent` / "mail ajanı" outreach commands authorize first-touch execution within the stated scope.
@@ -308,7 +334,7 @@ Rules:
 
 ## Codex/OpenAI discoverability gate
 
-This skill is mandatory for **every Vinterro Digital commercial email task**, even when Codex starts from the repository root and never descends into `projects/vinterro-digital/`.
+This skill is mandatory for **every Vinterro Digital or Drag&Drop commercial email task routed through Vinterro One**, even when Codex starts from the repository root and never descends into `projects/vinterro-digital/`.
 
 Trigger terms include, but are not limited to:
 - `mail ajanı`, `@MailAgent`;
@@ -327,7 +353,7 @@ Fail closed:
 - MailQA not run when a material send/render is requested => not send-ready.
 
 For Codex work, the route is:
-`root AGENTS.md -> portable-agent-router -> vinterro-mail-agent -> VINTERRO_MAIL_AGENT.md -> VINTERRO_MAIL_CANONICAL_TEMPLATE.html -> copy lane -> MailQA -> provider action`.
+`root AGENTS.md -> portable-agent-router -> vinterro-mail-agent -> VINTERRO_MAIL_AGENT.md -> brand-specific canonical template (Vinterro Digital or Drag&Drop first-touch/reply) -> copy lane -> MailQA -> provider action`.
 
 ## Canonical HTML template lock
 
@@ -365,7 +391,7 @@ This is a **hard visual contract**, not a style suggestion. It also locks the si
 - A provider/tool success response without SENT evidence is not a successful email.
 - Gmail SENT acceptance is not proof of inbox delivery.
 
-When the user says `bana örnek gönder`, send a real test email from `info@vinterro.digital` to `ercansaral@gmail.com`; chat-only copy does not satisfy the command.
+For Vinterro Digital tasks only, `bana örnek gönder` means a real test email from `info@vinterro.digital` to `ercansaral@gmail.com`, subject to the Vinterro Digital release gate. For Drag&Drop, prepare the preview and require explicit approval before any test or customer send.
 
 ## Connector-independent Codex fallback
 
