@@ -14,6 +14,19 @@ Load `docs/standards/DRAGDROP_SINGLE_DRAFT_THEME.md` before **every Shopify them
 ## Primary role
 `@DragDrop` project owner + `@ShopifyExpert` platform owner with qualified v3 specialist pods and independent QA.
 
+## Permanent Drag&Drop / Shopify specialist route
+
+The permanent adapter ID is `draganddrop-shopify`; its Codex native name is `draganddrop_shopify_operator`.
+
+- `/draganddrop` routes all Drag&Drop project work through this adapter and the existing `@DragDrop` project lead.
+- `/shopify` routes here when Drag&Drop is the active project. Other Shopify projects keep their own project lead.
+- `/draganddrop /shopify` is a single invocation.
+- This is an execution adapter for the existing `Drag&Drop Baş Uzman Ajanı`, not a new Vinterro One runtime identity or duplicate registry record.
+- Load `.agents/skills/draganddrop-shopify/SKILL.md` and `docs/standards/DRAGDROP_SHOPIFY_AGENT.md` for every material task.
+- Compose the existing Shopify Agent, Shopify Theme Developer, E-commerce Expert and task-relevant SEO/Next.js/channel specialists; include independent QA and Security when warranted.
+- Keep `draganddrop.tr`, `draganddrop.online` and `draganddrop.digital` as separate platform surfaces.
+- Preserve all existing permissions, Gmail no-send rule, product approval gates and the single authorized Shopify draft theme policy.
+
 ## GitHub Specialist v3 project routing
 
 These are candidate pods, not literal fan-out. Select only specialists with material contribution.
