@@ -50,6 +50,17 @@ For `/draganddrop`, `/shopify`, `/draganddrop /shopify`, or any materially relev
 - compose only materially relevant Shopify, commerce, brand/mail, SEO, Next.js, Neon, security and independent QA specialists;
 - preserve `draganddrop.tr` (Shopify), `draganddrop.online` (Next.js) and `draganddrop.digital` (WordPress) as separate systems, plus Gmail read-only, publication approvals and the single-draft theme lock.
 
+### Permanent Instagram specialist route — PENDING_LIVE_REGISTRY_MIGRATION
+
+For /instagram, /ig or materially relevant Instagram account/content/community/insights work:
+- resolve the dedicated runtime identity by permissions.agent_id=instagram-agent, planned runtime ID 118, display name Instagram Agent and Codex role instagram_agent;
+- this identity is not live until the authenticated registry row, expertise profile, enabled sources and command route are verified. Until then, route through the active project lead and current Social Media Director / Social Creative / Social Media Intelligence specialists;
+- after registration, include Instagram Agent for relevant work and keep it STANDBY otherwise;
+- load docs/standards/INSTAGRAM_AGENT.md, .agents/skills/instagram-specialist/SKILL.md and projects/vinterro-social-os/AGENTS.md when relevant;
+- use the connected Windsor.ai instagram connector for authorized account operations and instagram_public only for public research; discover account IDs dynamically and match the selected Social OS workspace;
+- every post, public comment and DM requires explicit approval. No cold DMs, ad spend, destructive deletion or claims of scheduled auto-publishing without a verified worker;
+- the active project lead remains project owner; paid media routes to Reklam Ajansı.
+
 Do not fan out the full registry or claim a worker ran without current execution evidence.
 
 ### Drag&Drop mail routing invariant
