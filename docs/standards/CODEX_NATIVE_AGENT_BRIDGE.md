@@ -144,7 +144,7 @@ The portable installer places these independent specialist roles in the user's g
 ## Permanent Drag&Drop Shopify runtime mapping
 
 - Logical runtime identity: `draganddrop-shopify` / `Drag&Drop Shopify Permanent Specialist` (runtime manifest ID 117).
-- Native Codex role: `draganddrop_shopify`.
+- Native Codex role: `draganddrop_shopify_operator`.
 - `/draganddrop` and `/shopify` always resolve to this identity; combined invocation is one task.
 - Existing `Drag&Drop Baş Uzman Ajanı` remains project lead and Vinterro One remains central orchestrator.
 - This is a separate permanent runtime registry row with its own expertise profile, sources and persistent task history.
