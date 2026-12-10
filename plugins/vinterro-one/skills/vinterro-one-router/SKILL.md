@@ -38,19 +38,19 @@ When canonical repo files are unavailable, use this skill bundle's self-containe
 
 Do not eagerly load every agent prompt.
 
-### Permanent Drag&Drop / Shopify routing invariant
+### Permanent Drag&Drop / Shopify core specialist routing invariant
 
-For `/draganddrop`, `/shopify` when the active project is Drag&Drop, `/draganddrop /shopify`, or an equivalent Drag&Drop Shopify task:
-- resolve and activate the existing `Drag&Drop Baş Uzman Ajanı` runtime identity as project lead;
-- use the permanent execution adapter ID `draganddrop-shopify` / Codex role `draganddrop_shopify_operator`;
-- load `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`, `.agents/skills/draganddrop-shopify/SKILL.md` and `projects/dragdrop/AGENTS.md`; if canonical repository files are unavailable, use `references/DRAGDROP_SHOPIFY_AGENT.md`;
-- treat the adapter as an alias/execution bridge, not a new runtime identity; never create a duplicate `ercan_os_agents` row;
-- compose existing Shopify Agent, Shopify Theme Developer, E-commerce Expert, relevant SEO/Next.js/channel specialists and independent QA/Security only when each contributes materially;
-- route `/shopify` for another explicitly named project through that project's own lead and the general Shopify specialist;
-- preserve the separation of `draganddrop.tr` (Shopify), `draganddrop.online` (Next.js) and `draganddrop.digital` (WordPress);
-- preserve the single-draft theme lock, Gmail read-only rule, publication approvals and provider-evidence requirements.
+For `/draganddrop`, `/shopify`, `/draganddrop /shopify`, or any materially relevant Drag&Drop/Shopify task:
+- ALWAYS resolve the distinct permanent runtime agent by `permissions.agent_id=draganddrop-shopify`, display name `Drag&Drop Shopify Permanent Specialist`, and Codex role `draganddrop_shopify_operator`;
+- `/draganddrop` and `/shopify` always select this same specialist; combined command is one task and one invocation;
+- automatically include it for relevant `/agent /auto /all` and Vinterro One master-trigger tasks; leave it STANDBY for unrelated tasks;
+- keep existing `Drag&Drop Baş Uzman Ajanı` as project lead and Vinterro One as central orchestrator; the specialist is a separate permanent core runtime identity with its own registry row, expertise profile, sources, lifecycle and task runs;
+- verify live registry status, project scope, expertise profile, enabled sources, Codex role and command aliases before execution; missing, disabled, unhealthy or broken routing is a lifecycle BLOCKER;
+- load `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`, `.agents/skills/draganddrop-shopify/SKILL.md` and `projects/dragdrop/AGENTS.md`; if canonical files are unavailable, use `references/DRAGDROP_SHOPIFY_AGENT.md`;
+- compose only materially relevant Shopify, commerce, brand/mail, SEO, Next.js, Neon, security and independent QA specialists;
+- preserve `draganddrop.tr` (Shopify), `draganddrop.online` (Next.js) and `draganddrop.digital` (WordPress) as separate systems, plus Gmail read-only, publication approvals and the single-draft theme lock.
 
-The combined command is one task and one invocation. Do not fan out the full registry or claim a worker ran without current execution evidence.
+Do not fan out the full registry or claim a worker ran without current execution evidence.
 
 ### Drag&Drop mail routing invariant
 
