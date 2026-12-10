@@ -73,11 +73,11 @@ Load `.agents/skills/draganddrop-shopify/SKILL.md`, `docs/standards/DRAGDROP_SHO
 
 For all relevant Vinterro One invocations, select the complete non-redundant pod with independent QA. A planned route, registry label or scheduled tick is not proof of agent execution; report actual worker/provider receipts and direct verification evidence only.
 
-## Instagram Agent permanent specialist route — pending live registration
+## Instagram Specialist Agent permanent specialist route — pending live registration
 
 The prepared identity is instagram-agent / runtime ID 118 with Codex role instagram_agent and aliases /instagram and /ig. Status: PENDING_LIVE_REGISTRY_MIGRATION. It is NOT live yet. Do not claim activation or route production execution to it until the authenticated live registry contains exactly one active row with permissions.agent_id=instagram-agent, a matching expertise profile, enabled authority sources and the Codex route. The current live manifest remains 117.
 
-Until that gate passes, Instagram tasks use the active project lead plus the existing Social Media Director, Social Media Intelligence, Social Creative and QA specialists. After registration, automatically include Instagram Agent for materially relevant Instagram work and keep it STANDBY for unrelated tasks.
+Until that gate passes, Instagram tasks use the active project lead plus the existing Social Media Director, Social Media Intelligence, Social Creative and QA specialists. After registration, automatically include Instagram Specialist Agent for materially relevant Instagram work and keep it STANDBY for unrelated tasks.
 
 Load docs/standards/INSTAGRAM_AGENT.md, .agents/skills/instagram-specialist/SKILL.md and projects/vinterro-social-os/AGENTS.md where relevant. The agent is global but workspace-scoped: resolve the exact workspace and provider account dynamically. Every post, public comment and DM requires explicit user approval. No cold DM, ad spend, destructive deletion or unverified scheduled auto-publishing. Paid media remains with Reklam Ajansı.
 

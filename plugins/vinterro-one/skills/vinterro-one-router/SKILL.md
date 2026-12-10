@@ -53,9 +53,9 @@ For `/draganddrop`, `/shopify`, `/draganddrop /shopify`, or any materially relev
 ### Permanent Instagram specialist route — PENDING_LIVE_REGISTRY_MIGRATION
 
 For /instagram, /ig or materially relevant Instagram account/content/community/insights work:
-- resolve the dedicated runtime identity by permissions.agent_id=instagram-agent, planned runtime ID 118, display name Instagram Agent and Codex role instagram_agent;
+- resolve the dedicated runtime identity by permissions.agent_id=instagram-agent, planned runtime ID 118, display name Instagram Specialist Agent and Codex role instagram_agent;
 - this identity is not live until the authenticated registry row, expertise profile, enabled sources and command route are verified. Until then, route through the active project lead and current Social Media Director / Social Creative / Social Media Intelligence specialists;
-- after registration, include Instagram Agent for relevant work and keep it STANDBY otherwise;
+- after registration, include Instagram Specialist Agent for relevant work and keep it STANDBY otherwise;
 - load docs/standards/INSTAGRAM_AGENT.md, .agents/skills/instagram-specialist/SKILL.md and projects/vinterro-social-os/AGENTS.md when relevant;
 - use the connected Windsor.ai instagram connector for authorized account operations and instagram_public only for public research; discover account IDs dynamically and match the selected Social OS workspace;
 - every post, public comment and DM requires explicit approval. No cold DMs, ad spend, destructive deletion or claims of scheduled auto-publishing without a verified worker;

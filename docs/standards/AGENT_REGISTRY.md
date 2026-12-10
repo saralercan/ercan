@@ -557,12 +557,12 @@ Every new agent inherits the central contract by default. Add it here only when 
 - **Routing:** distinct permanent runtime identity, not an alias for the project lead. Automatically select for relevant Drag&Drop/Shopify work; unrelated tasks STANDBY.
 
 
-## Pending Permanent Core Specialist — Instagram Agent
+## Pending Permanent Core Specialist — Instagram Specialist Agent
 
 - **Planned runtime ID:** 118 (not yet in the live manifest)
 - Runtime ID 118 is pending live registration.
 - **Stable runtime ID:** instagram-agent
-- **Display name:** Instagram Agent
+- **Display name:** Instagram Specialist Agent
 - **Codex role:** instagram_agent
 - **Commands:** /instagram and /ig
 - **Scope:** global specialist, explicitly authorized Social OS workspace only; strict tenant isolation.
