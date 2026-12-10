@@ -52,7 +52,7 @@ The machine-readable candidate map is `docs/standards/GITHUB_SPECIALIST_MANIFEST
 - Publish only after preview/development-theme verification and with a known rollback point.
 - Shopify-owned order/account/customer notifications remain platform-native unless a custom app/backend workflow materially requires another mail transport.
 - Do not send mail from storefront Liquid/JS. B2B/designer/custom workflow mail belongs in the app/backend/service layer and follows `MAIL_ENGINEERING.md` with idempotency, safe testing and delivery-event handling as relevant.
-- Drag&Drop customer/designer/brand email routes through `@DragDropCustomerService` + `@DragDropMailAgent`; it must load `docs/standards/DRAGDROP_MAIL_AGENT.md` and the locked `docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html` before rendering HTML.
+- Drag&Drop customer/designer/brand email routes through `@DragDropCustomerService` + `@DragDropMailAgent`; load `docs/standards/DRAGDROP_MAIL_AGENT.md` and `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html` for warm brand/partner replies. Keep `DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html` for cold first-touch only; do not substitute the older general mail shell for a warm brand reply.
 - Drag&Drop mail is country/recipient-locale routed: Türkiye→Turkish; verified foreign recipients use their verified local business language by default. English is not the generic foreign fallback when an exact local-language route is available. Multilingual-country/brand cases follow official-site/contact or thread evidence.
 - Every non-Türkiye mail activates the exact-match locale specialist / `@LocalizationEditor` plus independent same-language copy QA; canonical B2B/PANEL CTA styling and exact same-thread/approval/post-send QA rules remain mandatory.
 - Notification-template changes preserve current Shopify variables/localization and are preview/tested before live use.
@@ -84,8 +84,9 @@ Product photos are supplied separately through Google Drive or WeTransfer, with 
 
 Same-thread rule:
 - read the full Gmail thread;
-- show the production draft to the user;
-- require explicit approval before real send;
+- render warm brand/partner replies from `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html`;
+- show the exact recipient, subject and rendered production draft to the user;
+- require explicit approval for the exact message before any test or real send;
 - use the actual inbound Gmail message id as `reply_message_id`;
 - verify SENT, raw From = `Drag&Drop <info@draganddrop.tr>`, BCC empty and thread id integrity.
 

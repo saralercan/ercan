@@ -133,25 +133,31 @@ Any task involving **Drag&Drop customer, designer, brand or partner email**, inc
 
 1. `.agents/skills/dragdrop-mail-agent/SKILL.md`
 2. `docs/standards/DRAGDROP_MAIL_AGENT.md`
-3. `docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html`
-4. `projects/dragdrop/AGENTS.md`
+3. `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html` for warm brand/partner replies and existing-thread correspondence
+4. `docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html` only for legacy/customer-service flows that explicitly require its CTA layout
+5. `projects/dragdrop/AGENTS.md`
 5. `docs/evals/DRAGDROP_MAIL_AGENT_REGRESSION.md` when send/thread QA or regression is material.
 
 Hard rules:
 - locked sender: `Drag&Drop <info@draganddrop.tr>`;
 - existing conversations are replied to in the same Gmail thread using the real inbound Gmail message id as `reply_message_id`;
 - production reply send requires explicit user approval;
+- no Drag&Drop test or production email may be sent until the user explicitly approves that exact recipient and message;
+- for warm brand/partner replies, no personal sender name or personal sign-off is allowed; the corporate Drag&Drop footer is the only signature;
+- the full official catalogue and all variants are imported; brands do not need to prepare a limited selection and may choose activation in their panel;
+- shipping/dispatch costs are borne by the brand unless the user explicitly authorizes a specific exception;
+- validate warm-reply HTML with `scripts/validate_dragdrop_reply_html.py`.
 - post-send verification must confirm SENT, raw From, empty BCC and thread integrity;
 - canonical designer/brand product workbook is `DragDrop_Standart_Urun_Yukleme_Sablonu.xlsx`;
 - product images are requested separately through Google Drive or WeTransfer;
 - never claim arbitrary XML import support when current evidence shows it is unsupported.
 - Türkiye merkezli marka/tasarımcı iletişiminde varsayılan dil Türkçedir; İngilizce ancak muhatap açıkça İngilizce iletişim kuruyorsa veya yabancı muhatap olduğu doğrulanmışsa kullanılır.
 - customer-facing copy must read like a real Drag&Drop agency/customer-service employee: human, concise, context-aware and commercially precise; generic AI phrasing, process theater and template-heavy filler fail QA.
-- the canonical HTML wrapper/footer MUST be rendered from `docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html`; do not rebuild a near-match from memory.
+- warm brand/partner replies MUST be rendered from `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html`; cold first-touch remains on `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html`; do not rebuild either wrapper from memory.
 - all HTML CTA buttons use the locked outlined-badge system: white background, thin `#d7dfd8` border, about 12px radius, small outlined badge/icon area on the left, strong CTA label plus `→` on the right.
 - B2B CTA is `B2B | Kurumsal Siparişler →` linking to `https://www.draganddrop.tr/pages/kurumsal-siparisler`; designer-panel CTA is `PANEL | Tasarımcı Paneli →` linking to `https://draganddrop.online/designer/dashboard`.
 - body copy does not add `Sevgiler, Drag&Drop`; the body flows directly into the locked footer.
-- `bana örnek gönder` means send the exact production candidate to `ercansaral@gmail.com` from `Drag&Drop <info@draganddrop.tr>`, then verify SENT/raw From; it is never approval to send the real customer.
+- `bana örnek gönder` means prepare and show the exact production candidate preview; do not send a test to `ercansaral@gmail.com` or the real customer until the user explicitly approves that exact message. A test-send approval never authorizes a real-customer send.
 
 For a relevant Drag&Drop mail/customer task, the master trigger `tüm ajanları çalıştır` (and equivalents) MUST include Drag&Drop Baş Uzman Ajanı, Drag&Drop Müşteri Temsilcisi Ajanı and Drag&Drop Mail Ajanı in the qualified ACTIVE pod, plus independent MailQA/reviewer for send-sensitive work.
 
@@ -478,6 +484,8 @@ Projects may call the reusable workflows in `.github/workflows/` as a baseline, 
 Vinterro Digital first-touch/outreach MUST use `docs/standards/VINTERRO_OUTREACH_CANONICAL_TEMPLATE.html` as the only outreach shell. This is the locked source for the user-approved reference `ÖRNEK — Vinterro Digital | GERÇEK GÖNDERİDEN ALINAN ŞABLON`. Trigger aliases include `Vinterro outreach ajanını çalıştır`, `vinterro.outreach ajanını çalıştır`, `interro outreach ajanını çalıştır`, and equivalent first-touch requests.
 
 Drag&Drop cold outreach MUST use `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html`, which is the brand adaptation of the same geometry. No agent may choose, infer or rebuild an alternate outreach wrapper. MailQA must fail template drift before send.
+
+Drag&Drop warm replies and existing-thread brand/customer correspondence MUST use `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html` (approved 2026-12-10). It is a separate reply-only shell: 680px, #f5f5f3 outer background, white bordered card, Arial/Helvetica, two #e31b23 dividers and the corporate Drag&Drop footer. No personal sender name/signature is permitted. Replace only the greeting/body slots and run `scripts/validate_dragdrop_reply_html.py`. All Drag&Drop outbound messages require explicit user approval for the exact recipient and message. Import the full official catalogue and variants; do not ask brands to prepare a limited selection; brands may choose activation in their panel. Shipping costs are borne by the brand. Keep Vinterro Digital mail rules and signatures separate.
 
 
 ## Vinterro Digital live first-touch release gate — 2026-10-09

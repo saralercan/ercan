@@ -1,7 +1,7 @@
 # Vinterro Sales Super Agent — Mail Alias Standard
 
 Status: active  
-Version: 2.5 (2026-10-05)
+Version: 2.6 (2026-12-10)
 
 This standard defines the `@MailAgent` user-facing routing contract into the canonical **Vinterro One → Sales · AutoGTM → Vinterro Sales Super Agent** commercial system. It must not create a second prospect, outreach or CRM source of truth.
 
@@ -114,6 +114,25 @@ Historical suppressions are authoritative. The canonical claim table is backfill
 For every new first-touch message, verify current independent sender-account and alias review, trusted Gmail provider/channel permission, current domain authentication, full Gmail and account-level dedupe, and an atomic `public.vinterro_prepare_first_touch(...)` result containing `allowed=true` and a valid `send_attempt_token`. If any prerequisite is absent, unclear or denied, do not invoke Gmail send. Continue qualified research, identity reconciliation and permitted draft/MIME QA; never count a draft as SENT. Respect platform and provider restrictions. The retired historical release-switch convention must not be reintroduced.
 
 After a real send, read Gmail SENT, preserve message ID, thread ID, timestamp and MIME evidence, and finalize the canonical claim/ledger. Never send an inbound reply without separate explicit user approval.
+
+## Brand-specific email identity and template routing — 2026-12-10
+
+The `@MailAgent` alias supports both Vinterro Digital and Drag&Drop. Resolve the brand from the current project, existing Gmail thread, recipient and requested sender before drafting. Never mix sender accounts, brand footers, commercial terms or HTML shells.
+
+### Drag&Drop
+
+- Sender mailbox: `info@draganddrop.tr`.
+- Cold first-touch only: `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html`.
+- Warm replies, existing-thread responses and brand/customer correspondence only: `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html`.
+- The approved reply shell is the user's 2026-12-10 approved 24 October 2026 / 680px HTML design: `#f5f5f3` outer background, white bordered card, Arial/Helvetica, fixed spacing, two thin `#e31b23` dividers, Drag&Drop brand header and corporate footer.
+- The reply shell has no personal sender signature. The only signature is the corporate Drag&Drop footer with `info@draganddrop.tr`, `draganddrop.tr` and the locked service line. Do not add Ercan Saral, Ercan, any other individual name, personal title, phone number or personal contact details.
+- Replace only `{{GREETING_HTML}}` and `{{REPLY_BODY_HTML}}`; never rebuild the wrapper. Validate rendered replies with `scripts/validate_dragdrop_reply_html.py`.
+- For brand onboarding, communicate full official catalogue and variant import; the brand does not need to prepare a preselected assortment. It may choose products for activation in its panel. Never publish products without the required approval.
+- Shipping and dispatch costs are borne by the brand. Do not promise Drag&Drop-funded shipping unless the user explicitly authorizes a specific exception.
+- Every Drag&Drop outbound email — first-touch, follow-up and reply — requires explicit user approval for the exact recipient and message. Agent activation, `/auto` or `/all` is not approval.
+- Read the full existing thread and reply in that same thread using the actual source message id.
+
+The Vinterro Digital sender, template, atomic first-touch claim and live first-touch release gate remain separate and unchanged. The Vinterro Digital-specific release gate must not be applied to Drag&Drop, and Drag&Drop rules must not weaken it.
 
 ## Sender identity
 
