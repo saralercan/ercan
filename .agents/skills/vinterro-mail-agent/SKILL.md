@@ -391,7 +391,7 @@ This is a **hard visual contract**, not a style suggestion. It also locks the si
 - A provider/tool success response without SENT evidence is not a successful email.
 - Gmail SENT acceptance is not proof of inbox delivery.
 
-When the user says `bana örnek gönder`, send a real test email from `info@vinterro.digital` to `ercansaral@gmail.com`; chat-only copy does not satisfy the command.
+For Vinterro Digital tasks only, `bana örnek gönder` means a real test email from `info@vinterro.digital` to `ercansaral@gmail.com`, subject to the Vinterro Digital release gate. For Drag&Drop, prepare the preview and require explicit approval before any test or customer send.
 
 ## Connector-independent Codex fallback
 
