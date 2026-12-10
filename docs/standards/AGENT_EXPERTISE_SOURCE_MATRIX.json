@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-10T20:35:03.618Z",
+  "generated_at": "2026-12-10T20:41:35.664Z",
   "agent_count": 118,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
@@ -13297,7 +13297,7 @@
         "thesis_policy": "Theses are Tier-3 evidence for hypotheses, methods and evaluation design; they do not override Meta documentation or provider state.",
         "copyright_policy": "Store metadata, provenance and concise distilled learning only; do not copy full copyrighted works into prompts or repositories."
       },
-      "behavioral_verification": "PENDING_REPRESENTATIVE_END_TO_END_TEST_AND_INDEPENDENT_QA",
+      "behavioral_verification": "PENDING_REPRESENTATIVE_AUTHORIZED_INSTAGRAM_WORKFLOW_AND_INDEPENDENT_QA",
       "provider_adapter_status": "BLOCKED_UNTIL_SECURE_INTEGRATION_CENTER_CONNECTION",
       "current_connection_snapshot": {
         "account": "vinterro.digital",
@@ -13319,6 +13319,72 @@
         "integration_center_route": "/integrations/instagram",
         "integration_center_route_status": "NOT_VERIFIED",
         "usable_for_account_operations": false
+      },
+      "structural_verification": {
+        "status": "PASS",
+        "verified_at": "2026-12-10T20:41:35.664Z",
+        "workflow_runs": [
+          {
+            "name": "Vinterro Global Codex Installer",
+            "run_id": 48642530533,
+            "run_number": 63,
+            "conclusion": "success"
+          },
+          {
+            "name": "Vinterro One Runtime Expertise",
+            "run_id": 48642530487,
+            "run_number": 205,
+            "conclusion": "success"
+          },
+          {
+            "name": "Vinterro All-Agent Reklam Ajansı Auto Inclusion QA",
+            "run_id": 48642530529,
+            "run_number": 51,
+            "conclusion": "success"
+          },
+          {
+            "name": "Vinterro One Agency Excellence",
+            "run_id": 48642530507,
+            "run_number": 165,
+            "conclusion": "success"
+          },
+          {
+            "name": "Vinterro Outreach End-to-End Static Release QA",
+            "run_id": 48642536440,
+            "run_number": 157,
+            "conclusion": "success"
+          },
+          {
+            "name": "Ercan OS Benchmark Contracts",
+            "run_id": 48642530569,
+            "run_number": 195,
+            "conclusion": "success"
+          },
+          {
+            "name": "Ercan OS GitHub Specialist v3 Doctor",
+            "run_id": 48642530498,
+            "run_number": 236,
+            "conclusion": "success"
+          },
+          {
+            "name": "Outreach Agent Routing QA",
+            "run_id": 48642530619,
+            "run_number": 62,
+            "conclusion": "success"
+          },
+          {
+            "name": "Vinterro Reklam Ajansı Consolidation QA",
+            "run_id": 48642530486,
+            "run_number": 36,
+            "conclusion": "success"
+          },
+          {
+            "name": "Ercan OS Agent Scoreboard",
+            "run_id": 48642530450,
+            "run_number": 299,
+            "conclusion": "success"
+          }
+        ]
       }
     }
   ],
