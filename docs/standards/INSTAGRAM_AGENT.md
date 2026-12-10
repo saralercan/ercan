@@ -36,7 +36,9 @@ A username, profile name or old note is not proof of account ownership. Never re
 
 ### Current connection snapshot — 2026-12-10
 
-A connection named vinterro.digital exists in the Vinterro Digital workspace. The inspected connection is provider=instagram, source_mode=connector_bridge, status=connected and has only instagram_business_manage_messages in its recorded scopes. Its last sync is dated 2026-09-29. It is not attached to the Vinterro Social OS workspace. This snapshot is not proof that the token is currently valid. Re-read the live connection and scopes before any use. This scope does not establish publishing, Insights, comments or ads access. Do not move or reuse the connection across workspaces.
+A connection named vinterro.digital exists in the Vinterro Digital workspace. The inspected connection is provider=instagram, source_mode=connector_bridge, status=connected, has only instagram_business_manage_messages, has no secret_reference and last synced 2026-09-29. It is not attached to Vinterro Social OS. The social_os_connection_secrets table has 0 rows; social_os_content_items, social_os_conversations and social_os_messages each have 0 rows. Therefore the connection is NOT VERIFIED and is not currently usable for account operations despite its connected status. It does not prove publishing, Insights, comments or ads access. Do not move or reuse it across workspaces.
+
+The deployed legacy Edge Function vinterro-instagram-connect is still listed ACTIVE (v8), but its source intentionally returns HTTP 410 and points to /integrations/instagram. Do not call it. The inspected Vinterro One Control Center Edge Function sources (v6/v7) did not contain the /integrations/instagram route, so that route remains NOT_VERIFIED until an authenticated browser smoke test proves it. The current provider adapter status is BLOCKED_UNTIL_SECURE_INTEGRATION_CENTER_CONNECTION. Do not bypass this gate or create an alternate OAuth path.
 
 ## 4. Meta API setup and capability matrix
 
@@ -48,7 +50,7 @@ Instagram API with Facebook Login is for existing Page-linked integrations. It r
 
 Standard Access is generally for app users who own or manage the accounts. Serving accounts belonging to other businesses requires Advanced Access, App Review and Business Verification. Confirm current requirements before client onboarding.
 
-Permissions vary by login flow and endpoint. Examples include instagram_content_publish vs instagram_business_content_publish, instagram_manage_insights vs instagram_business_manage_insights, and instagram_manage_messages vs instagram_business_manage_messages. Never infer access to publishing or Insights from a messaging scope. Resolve the current official permission required for the exact endpoint before action.
+Permissions vary by login flow and endpoint. Meta documentation and app-dashboard catalogs have used variant publishing scope spellings (including instagram_business_content_publish and instagram_business_content_publishing), while Unified Login uses its own scope family. Never hardcode a scope from a changelog, old app or different login flow. Resolve the exact current permission in the endpoint documentation and the selected Meta app dashboard before asking for authorization. Never infer access to publishing, Insights or comments from a messaging scope.
 
 ## 5. Content production and brand quality
 
@@ -76,7 +78,9 @@ Do not hardcode daily publishing quota. Query the official content_publishing_li
 
 Read/triage only within the selected workspace and authorized connection. Draft replies by default. Sending a DM, replying to a comment, hiding/deleting/reporting a comment or changing moderation settings requires explicit approval for the exact conversation/comment and action.
 
-Before a reply, verify the current account permission, conversation owner, message origin/time, applicable response window, webhook state and handoff. Use current Meta messaging documentation. Where returned, inspect is_owner and handoff_reason; wait for messaging_handovers/pass_thread_control when the conversation is owned by another Meta Business Agent. Treat absent optional fields as unknown, not as permission to reply.
+Before a reply, verify the current account permission, conversation owner, message origin/time, applicable response window, webhook state and handoff. Meta no longer supports Instagram Handover Protocol; use Conversation Routing. Where returned, inspect is_owner and optional handoff_reason (purchase_intent, payment_received, human_requested or other). If Meta Business Agent takeover is disabled, an untagged Send API request can fail; wait for the messaging_handovers webhook event containing pass_thread_control before replying. Treat absent optional fields as unknown, not as permission to reply.
+
+The standard window is 24 hours for ordinary entry points. Conversations that start from Click-to-Messenger or Click-to-Direct ads may have up to 7 days, starting from the person's first message after clicking the ad. Do not apply the ad-origin extension to other entry points. Verify the current policy at task time.
 
 Respect the standard messaging window, qualifying click-to-Direct ad extensions and Human Agent exception only as documented at task time. Escalate refunds, payment disputes, legal/safety issues, personal-data requests, human-requested support and uncertain product/stock/price claims.
 
@@ -113,14 +117,29 @@ VERIFIED requires current account/permission evidence, official source reference
 
 ## 12. Official authority sources
 
-- Instagram Platform overview: https://developers.facebook.com/documentation/instagram-platform/overview
-- Instagram API with Unified Login: https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login
-- Instagram API with Instagram Login: https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login
-- Content Publishing: https://developers.facebook.com/documentation/instagram-platform/content-publishing
-- Insights: https://developers.facebook.com/documentation/instagram-platform/insights
-- Instagram Messaging: https://developers.facebook.com/documentation/business-messaging/instagram-messaging
-- Instagram Messaging changelog: https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog
-- Instagram Webhooks: https://developers.facebook.com/documentation/instagram-platform/webhooks
-- Graph API rate limiting: https://developers.facebook.com/documentation/graph-api/overview/rate-limiting/
-- Instagram for Business: https://business.instagram.com/blog
+- Instagram Business Asset Management: https://developers.facebook.com/docs/business-management-apis/business-asset-management/guides/instagram-accounts
+- Graph API v27.0 Changelog: https://developers.facebook.com/docs/graph-api/changelog/v27.0
+- Meta App Review Introduction: https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction/
 - Instagram Creators: https://creators.instagram.com/
+- Instagram for Business blog: https://business.instagram.com/blog
+- Instagram Platform insights: https://developers.facebook.com/documentation/instagram-platform/insights
+- Meta Insights API Overview: https://developers.facebook.com/docs/insights/overview
+- Instagram Messaging: https://developers.facebook.com/documentation/business-messaging/instagram-messaging
+- Instagram Messaging API changelog: https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog
+- Instagram API with Instagram Login: https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login
+- Instagram API with Unified Login: https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login
+- Instagram Platform Changelog: https://developers.facebook.com/docs/instagram/platform/instagram-api/changelog/
+- Instagram Platform overview: https://developers.facebook.com/documentation/instagram-platform/overview
+- Instagram Content Publishing: https://developers.facebook.com/documentation/instagram-platform/content-publishing
+- Graph API platform rate limits: https://developers.facebook.com/documentation/graph-api/overview/rate-limiting/
+- Instagram Webhooks Reference: https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/
+- Webhooks for Instagram: https://developers.facebook.com/documentation/graph-api/webhooks/getting-started/webhooks-for-instagram
+
+
+## 13. Current Integration Center blocker — 2026-12-10
+
+The old vinterro-instagram-connect Edge Function is still deployed as ACTIVE v8 but its source returns HTTP 410 with a deprecation message and a /integrations/instagram pointer. Do not call it. The inspected Vinterro One Control Center Edge Function sources v6 and v7 did not contain that route; /integrations/instagram is therefore NOT_VERIFIED until an authenticated browser smoke test succeeds.
+
+The only inspected Instagram connection is vinterro.digital in the Vinterro Digital workspace. It has source_mode connector_bridge, status connected, only instagram_business_manage_messages, secret_reference=null and last_synced_at=2026-09-29. social_os_connection_secrets has 0 rows; social_os_content_items, social_os_conversations and social_os_messages each have 0 rows. The connection is not attached to the Vinterro Social OS workspace and is not usable for account operations until a secure Integration Center OAuth flow, server-side secret reference, workspace binding and required scopes are verified.
+
+Current provider adapter status: BLOCKED_UNTIL_SECURE_INTEGRATION_CENTER_CONNECTION. Continue safe planning, copy, creative briefs and draft-only work. Do not attempt to revive the 410 function, bypass OAuth, move the connection, publish, read Insights, moderate comments or send DMs. Behavioral mastery remains pending a representative authorized end-to-end test and independent QA.
