@@ -49,6 +49,7 @@ These are **mandatory dispatch/planning obligations**, not proof of nine concurr
 - `@UpstreamIntelligence` — GitHub/open-source discovery specialist; broad discovery, dedupe and candidate qualification → `docs/standards/UPSTREAM_INTELLIGENCE.md` + `.agents/skills/upstream-intelligence-scan/SKILL.md`.
 - GitHub Specialist Expansion v3 stable identities for web/app/social/SEO/Meta/branding are registered in `docs/standards/AGENT_REGISTRY.md` and governed by `docs/standards/GITHUB_SPECIALIST_EXPANSION_V3.md`.
 - `@DragDrop` — Shopify/e-commerce project agent → `projects/dragdrop/AGENTS.md`.
+- `@DragDropShopify` / `draganddrop-shopify` — permanent Drag&Drop Shopify execution adapter → `.agents/skills/draganddrop-shopify/SKILL.md` + `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`; maps to the existing `@DragDrop` runtime owner, not a new runtime identity.
 - `@VinterroDigital` — agency/brand/web/social project agent → `projects/vinterro-digital/AGENTS.md`.
 - `@SalesIntelligence` / `Sales Intelligence Agent` / `Satış İstihbarat Ajanı` — Vinterro Digital company/prospect intelligence, public-business enrichment, missing/broken website opportunity audit, account-level dedupe, qualification/scoring and outreach-ready evidence handoff → `docs/standards/VINTERRO_SALES_INTELLIGENCE_AGENT.md` + `.agents/skills/sales-intelligence-discovery/SKILL.md`.
 - `@AyvalıkVibes` — editorial/local/social/WordPress project agent → `projects/ayvalik-vibes/AGENTS.md`.
@@ -58,6 +59,15 @@ These are **mandatory dispatch/planning obligations**, not proof of nine concurr
 
 Future specialist agents inherit this contract automatically. Stable routing identities and inheritance are recorded in `docs/standards/AGENT_REGISTRY.md`.
 
+## Permanent Drag&Drop / Shopify command route
+
+**MANDATORY:** `/draganddrop` always routes through the `draganddrop_shopify_operator` Codex adapter and the existing `@DragDrop` project lead. `/shopify` routes to the same adapter when the active project is Drag&Drop; for another explicitly named Shopify project, preserve that project's lead and use the general Shopify specialist. `/draganddrop /shopify` is one task and one adapter invocation, never duplicate work.
+
+The canonical adapter ID is `draganddrop-shopify`. It is an execution/routing alias, **not a new Vinterro One runtime identity**. The existing `Drag&Drop Baş Uzman Ajanı` remains the sole project lead. Coordinate existing `Shopify Agent`, `Shopify Theme Developer`, `E-commerce Expert Agent`, relevant SEO/Next.js/channel specialists and independent QA/Security agents only when they have distinct material contributions. Do not add a duplicate runtime registry row.
+
+The route must load `.agents/skills/draganddrop-shopify/SKILL.md`, `docs/standards/DRAGDROP_SHOPIFY_AGENT.md` and `projects/dragdrop/AGENTS.md`. Preserve the project boundary: `draganddrop.tr` is Shopify, `draganddrop.online` is a separate Next.js application, and `draganddrop.digital` is a separate WordPress site. Preserve the existing single-draft theme lock and all project-specific approval gates.
+
+For all relevant Vinterro One invocations, select the complete non-redundant pod with independent QA. A planned route, registry label or scheduled tick is not proof of agent execution; report actual worker/provider receipts and direct verification evidence only.
 
 ## Mandatory Vinterro One supervision mesh
 
