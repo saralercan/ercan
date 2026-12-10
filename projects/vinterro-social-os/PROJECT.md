@@ -17,7 +17,7 @@ Instagram-specific operations route through the permanent Vinterro One runtime s
 
 ## Integration caveat — snapshot 2026-12-10
 
-The inspected live database contained a vinterro.digital Instagram connection in the Vinterro Digital workspace with only instagram_business_manage_messages. It was not attached to the Vinterro Social OS workspace. The last recorded sync was 2026-09-29. Treat this as a stale diagnostic snapshot; re-read current connection state, scopes, token validity and workspace ownership before any operation. Do not move or reuse it across workspaces.
+The inspected live database contained a vinterro.digital Instagram connection in the Vinterro Digital workspace with only instagram_business_manage_messages, no secret_reference and last sync 2026-09-29. It was not attached to Vinterro Social OS. social_os_connection_secrets has 0 rows and Social OS content/conversation/message tables are empty. The legacy vinterro-instagram-connect Edge Function is ACTIVE v8 but returns HTTP 410; the /integrations/instagram route is NOT_VERIFIED in inspected Control Center Edge Function sources. Treat the connection as unusable for account operations until secure Integration Center OAuth, secret reference, Social OS workspace binding and required scopes are verified. Do not call the 410 function, bypass OAuth or move/reuse the connection across workspaces.
 
 ## Operating rules
 
