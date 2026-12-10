@@ -52,6 +52,17 @@ For `/draganddrop`, `/shopify`, `/draganddrop /shopify`, or any materially relev
 
 Do not fan out the full registry or claim a worker ran without current execution evidence.
 
+### Instagram Specialist route — candidate / pending live registration
+
+For `/instagram`, `@InstagramSpecialist`, or materially Instagram-specific account/API operations:
+- load `docs/standards/INSTAGRAM_SPECIALIST_AGENT.md` and `.agents/skills/instagram-specialist/SKILL.md`;
+- resolve the live `permissions.agent_id=instagram-specialist` row, matching expertise profile, source rows, lifecycle/health and account scopes before claiming ACTIVE;
+- until live registration is verified, treat the repository contract as `PENDING_LIVE_REGISTRY`; use it for bounded planning/drafting only and do not perform authenticated Instagram API writes;
+- keep the current project lead in charge; Vinterro Social OS Baş Uzman Ajanı remains Social OS project lead;
+- keep Social Media Director, Social Creative Agent, Social Media Intelligence Agent, Reklam Ajansı and Drag&Drop Shopify specialist distinct;
+- require explicit approval per post publish, outbound DM and comment/moderation action; enforce workspace/project/account isolation and never reuse the browser-exposed legacy connector token;
+- hand paid ads to Reklam Ajansı and product catalog/Instagram Shop/commerce to the authorized commerce owner.
+
 ### Drag&Drop mail routing invariant
 
 For any Drag&Drop customer, designer, brand, onboarding or Gmail task:
