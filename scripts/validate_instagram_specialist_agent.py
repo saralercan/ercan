@@ -97,7 +97,7 @@ def main() -> int:
         "codex_global": ("/instagram", "instagram_specialist_operator", "118"),
         "chatgpt_router": ("/instagram", "118", "BLOCKED_UNTIL_SECURE_INTEGRATION_CENTER_CONNECTION"),
         "claude_router": ("/instagram", ".claude/agents/instagram-specialist.md", "118"),
-        "codex_role": ("instagram_specialist_operator", "runtime ID: instagram-specialist", "HTTP 410"),
+        "codex_role": ("instagram_specialist_operator", "runtime mirror ID 118", "HTTP 410"),
         "claude_role": ("instagram-specialist", "runtime ID 118", "HTTP 410"),
         "skill": ("instagram-specialist", "runtime ID 118", "HTTP 410"),
         "standard": ("instagram_business_manage_messages", "HTTP **410**", "SOURCE_MAPPED", "Vault"),
