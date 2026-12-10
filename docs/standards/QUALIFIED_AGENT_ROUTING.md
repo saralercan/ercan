@@ -306,3 +306,8 @@ For material SEO/AEO/GEO tasks executed through Codex, the Orchestrator must use
 These are Codex execution roles, not new stable Vinterro One identities. Preserve the 52 stable routing identities and the live runtime registry. Map each Codex delegation to the existing logical owners in `CODEX_NATIVE_AGENT_BRIDGE.md`; include the exact logical identity in every task.
 
 Use material-contribution filtering: do not run all four for a narrow single-lane task. For broad SEO/GEO/AEO work, compose the smallest non-overlapping pod that covers content, platform/locale architecture, AI discovery and independent technical QA. The performance auditor must remain independent of the implementation it reviews. If the dedicated Codex roles are not installed/available, fall back to the bounded native role pool and state that the dedicated agents did not execute.
+
+
+### Permanent Drag&Drop Shopify specialist identity
+
+The permanent runtime specialist is `draganddrop-shopify` — **Drag&Drop Shopify Permanent Specialist** (Codex role `draganddrop_shopify_operator`). Both `/draganddrop` and `/shopify` route to this distinct runtime identity. The existing `Drag&Drop Baş Uzman Ajanı` remains project lead and Vinterro One remains central orchestrator. The specialist has its own active registry row, expertise profile, enabled sources, lifecycle and persistent task runs. Combined commands start one invocation; unrelated work leaves the specialist STANDBY.
