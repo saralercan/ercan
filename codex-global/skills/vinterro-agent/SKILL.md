@@ -15,7 +15,7 @@ Use this skill as the global entry point for Vinterro work in Codex.
 5. Delegate independent work to the relevant global Vinterro agents. Prefer repository-native Vinterro One roles when they already exist; do not create redundant parallel agents.
 
 ## Specialist routing
-- Drag&Drop project tasks and the /draganddrop or Drag&Drop-scoped /shopify aliases: draganddrop_shopify_operator (existing @DragDrop runtime lead; load the Drag&Drop Shopify skill and standard).
+- Drag&Drop project tasks and the /draganddrop or Drag&Drop-scoped /shopify aliases: draganddrop_shopify_operator (permanent adapter ID: draganddrop-shopify; existing @DragDrop runtime lead; load the Drag&Drop Shopify skill and standard).
 - Shopify tasks for other Vinterro projects: vinterro_shopify_operator
 - WordPress implementation and platform-specific technical SEO: vinterro_wordpress_seo
 - Next.js multilingual SEO, metadata, canonical, hreflang and localized structured data: vinterro_nextjs_i18n_seo
