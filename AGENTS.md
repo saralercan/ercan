@@ -485,3 +485,8 @@ Drag&Drop cold outreach MUST use `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEM
 ## Vinterro Digital live first-touch release gate — 2026-10-09
 
 The live Vinterro One source is `public.vinterro_sales_super_agent_state.health.outreach_first_touch_release_gate` for id `primary`. For Vinterro Digital prospect cold first-touch, an explicit verified `OPEN` value is required **before** any Gmail send, even when a direct Gmail connector/tool is technically able to send. Missing/unreadable/unknown/`BLOCKED` means **do not send**, including example first-touch sends. User requests such as “devam”, “tüm ajanları çalıştır” or “gönder” never bypass this incident release gate. Research, review and non-sending QA can continue. When OPEN, all per-account historical Gmail dedupe, `vinterro_prepare_first_touch` token and SENT finalization are additionally required. Only independent MailQA and verified Gmail–Supabase reconciliation permit the gate owner to reopen. This Vinterro-specific gate is not a statement about Drag&Drop's separately governed sending account.
+
+
+## Codex + Claude dual-agent workflow
+
+For material engineering work across connected projects, follow `docs/standards/CODEX_CLAUDE_DUAL_AGENT_WORKFLOW.md`. Codex is the default implementation owner; Claude Code performs an independent, preferably read-only review of the exact same commit/diff. The review must not be described as executed unless Claude actually ran. Reconcile findings, apply fixes through the implementation owner, and rerun tests before any release gate. This workflow does not authorize production deployment, external messages, spending, data mutation, or bypass any project-specific policy.

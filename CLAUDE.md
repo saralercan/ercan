@@ -35,3 +35,8 @@ Sales intelligence, prospect discovery/enrichment, Vinterro Keşif-to-sales scan
 Finance routes to `Finance Expert Agent`. Cross-platform commerce routes to `E-commerce Expert Agent` plus only the platform/CRO/analytics/SEO/finance specialists materially required.
 
 Preserve Ercan OS safety, scope, current-source, policy/Human Approval and verification gates. Provider-specific Claude behavior never overrides the shared agent contract.
+
+
+## Codex + Claude dual-agent workflow
+
+For material engineering work across connected projects, follow `docs/standards/CODEX_CLAUDE_DUAL_AGENT_WORKFLOW.md`. Codex is the default implementation owner; Claude Code performs an independent, preferably read-only review of the exact same commit/diff. The review must not be described as executed unless Claude actually ran. Reconcile findings, apply fixes through the implementation owner, and rerun tests before any release gate. This workflow does not authorize production deployment, external messages, spending, data mutation, or bypass any project-specific policy.
