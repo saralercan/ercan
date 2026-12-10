@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-10T18:48:59.047Z",
+  "generated_at": "2026-12-10T19:09:30.725Z",
   "source_of_truth": "Vinterro One live ercan_os_agents registry",
   "runtime_agent_count": 117,
   "activation_contract": {
@@ -5440,8 +5440,8 @@
     {
       "id": 117,
       "agent_key": "draganddrop-shopify",
-      "name": "Drag&Drop Shopify Uzman Ajanı",
-      "role": "shopify_project_specialist",
+      "name": "Drag&Drop Shopify Permanent Specialist",
+      "role": "dragdrop_shopify_specialist",
       "family": "project_specialist",
       "status": "active",
       "version": "1.0.0",
@@ -5452,45 +5452,77 @@
         "github_research",
         "knowledge",
         "shopify",
-        "gmail_read",
+        "gmail",
         "files",
+        "seo",
+        "analytics",
+        "commerce",
+        "nextjs",
+        "neon",
         "project_orchestration"
       ],
       "permissions": {
         "scope": "single_project",
+        "agent_id": "draganddrop-shopify",
         "project_id": "e6069100-5385-403d-9963-78f6c0fba997",
-        "read": true,
-        "research": true,
-        "catalog_writes": "policy_governed",
-        "publication": "verified_brand_rights_plus_independent_QA_plus_user_task_authorization",
-        "gmail_read_only": true,
-        "mail_send": false,
-        "mail_delete": false,
-        "product_delete": false,
-        "existing_price_change": false,
-        "existing_inventory_change": false,
-        "new_product_initial_inventory": 10
+        "gtin_source": "manufacturer_or_verified_GS1_license_only",
+        "gmail_access": "read_only",
+        "internal_sku": "allowed_unique_internal_identifier",
+        "internal_sku_format": "DD-2TW-{ShopifyVariantID}",
+        "runtime_class": "permanent_core_specialist",
+        "can_send_email": false,
+        "command_aliases": [
+          "/draganddrop",
+          "/shopify"
+        ],
+        "product_publish": "explicit_user_authorization_and_verified_brand_rights",
+        "can_delete_email": false,
+        "internal_barcode": {
+          "type": "Code128",
+          "storage": "draganddrop.internal_barcode metafield only",
+          "external_gtin_mapping": false
+        },
+        "can_archive_email": false,
+        "codex_native_agent": "draganddrop_shopify_operator",
+        "new_product_status": "DRAFT",
+        "production_actions": "policy_governed",
+        "destructive_actions": "separate_approval_required",
+        "theme_write_allowlist": {
+          "role": "UNPUBLISHED",
+          "theme_id": "198480756902",
+          "theme_name": "DD Kurumsal Siparisler Fotograflar 2026-10-12"
+        },
+        "primary_specialist_for": [
+          "Drag&Drop",
+          "Shopify"
+        ],
+        "theme_create_or_publish": false,
+        "new_product_initial_quantity": 10,
+        "central_orchestrator_authority": false,
+        "existing_price_or_stock_change": "approval_required",
+        "new_product_inventory_tracking": true
       },
       "handoffs": [
         "Drag&Drop Baş Uzman Ajanı",
         "Shopify Agent",
         "Shopify Theme Developer",
         "E-commerce Expert Agent",
-        "SEO/GEO Agent",
-        "SEO Meta & Schema Agent",
-        "Next.js + Supabase Engineer",
-        "Brand Systems Agent",
         "Drag&Drop Müşteri Temsilcisi Ajanı",
         "Drag&Drop Mail Ajanı",
+        "Drag&Drop Outreach Ajanı",
+        "SEO/GEO Agent",
+        "Next.js Specialist",
+        "Neon Database Specialist",
+        "Agent Lifecycle Agent",
         "QA Agent",
-        "QA Auditor",
+        "Browser QA",
         "Vinterro One Security Director",
         "Security Auditor"
       ],
       "limits": {
         "max_steps": 18,
         "max_retries": 3,
-        "max_cost_usd": 1
+        "max_cost_usd": 3
       },
       "activation": "jit",
       "default_state": "STANDBY",
@@ -5504,8 +5536,9 @@
         "openai": true
       },
       "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json",
-      "expertise_state": "STRUCTURALLY_READY",
-      "expertise_verified_at": null
+      "expertise_state": "SOURCE_MAPPED",
+      "expertise_verified_at": null,
+      "runtime_uuid": "d85cded8-4456-41bf-8569-2b29df352307"
     }
   ],
   "product_name": "Vinterro One",
@@ -5524,9 +5557,9 @@
     "verification": "authenticated Vinterro One Supabase registry",
     "last_verified_at": "2026-12-10",
     "live_count": 117,
-    "note": "117th permanent project-scoped runtime identity added: Drag&Drop Shopify Uzman Ajanı (agent_key draganddrop-shopify). The separate 52 stable routing identities remain unchanged. Provider execution remains subject to the existing independent no-charge release gate.",
+    "note": "117 active runtime identities and 117 expertise profiles verified against live Supabase registry; Drag&Drop Shopify Permanent Specialist is runtime UUID d85cded8-4456-41bf-8569-2b29df352307 with stable agent_key draganddrop-shopify.",
     "planned_source_change": "PR to activate only after Supabase live atomic migration",
-    "expected_active_count": 113,
+    "expected_active_count": 117,
     "expected_canonical_advertising_agent": "Reklam Ajansı",
     "previous_verified_live_count": 116,
     "canonical_advertising_agent_version": "2.2.0",
