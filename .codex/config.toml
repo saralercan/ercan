@@ -15,6 +15,8 @@ CODEX NATIVE SUBAGENT BRIDGE (2026-10-02): Vinterro One runtime identities are l
 
 YENI TASARIMCI HARD ROUTE: Drag&Drop'ta yeni tasarımcı/marka onboarding, tasarımcı hesabı veya panel erişimi, ürünlerin taslak oluşturulması, admin görünürlüğü, Tasarımcılar/Markalar storefront profili veya Molecule/Vinterro gibi eksik mevcut tasarımcı kayıtlarının tamamlanması söz konusuysa dedicated native role yeni_tasarimci üzerinden çalış. Ürünleri kullanıcı açıkça istemedikçe canlıya alma. Auth/RLS sahiplik izolasyonunu koru ve bağımsız QA olmadan VERIFIED deme.
 
+DRAG&DROP SHOPIFY HARD ROUTE: For any Drag&Drop project task involving Shopify, brand/catalog/product/variant/collection/media, B2C/B2B, storefront, Merchant Center/Meta commerce, channel synchronization or the /draganddrop and /shopify aliases, dispatch the dedicated native role draganddrop_shopify BEFORE implementation. It must load .agents/skills/draganddrop-shopify/SKILL.md, docs/standards/DRAGDROP_SHOPIFY_AGENT.md and projects/dragdrop/AGENTS.md, then resolve the existing Vinterro One project owner Drag&Drop Baş Uzman Ajanı. This is an execution adapter for the existing runtime identity, not a new runtime agent. Compose Shopify Agent, Shopify Theme Developer, E-commerce Expert, relevant SEO/Next.js/channel specialists and independent QA/Security only when materially needed. /shopify routes here only when the active project is Drag&Drop; other Shopify projects retain their own lead and the general Shopify specialist. Preserve the single-draft theme lock, project boundaries, approvals and read-after-write evidence.
+
 DRAGDROP OUTREACH HARD ROUTE: For Drag&Drop cold first-touch designer/brand outreach, alphabetical Excel/list campaigns, outreach example sends, or approved outreach batches, route through the dedicated native role dragdrop_outreach before drafting or sending. It must load .agents/skills/dragdrop-outreach-intro/SKILL.md plus the Drag&Drop Mail Agent canonical template/standard. It owns first-touch selection, verified product personalization, Europe/international positioning and Gmail-history dedupe. Existing conversations/replies hand off to Drag&Drop Customer Service + Mail Agent.
 
 SALES INTELLIGENCE HARD ROUTE: For sales intelligence, prospect/company discovery or enrichment, Vinterro Keşif-to-sales prospecting, missing/broken website prospecting, technographic/digital-maturity scans, account-level prospect dedupe, lead qualification/scoring or outreach-ready evidence packets, route through the dedicated native role sales_intelligence. It must load docs/standards/VINTERRO_SALES_INTELLIGENCE_AGENT.md plus the four canonical Sales Intelligence skills and regression gate. It is research/qualification-only: no email/DM send, no guessed/private contacts, no silent credit-consuming enrichment, no intrusive web/security testing. Qualified accounts hand off to Vinterro Digital Outreach Ajanı + Vinterro Digital Mail Ajanı.
@@ -74,6 +76,10 @@ config_file = "agents/yeni-tasarimci.toml"
 [agents.dragdrop_outreach]
 description = "Drag&Drop Outreach Ajanı: cold first-touch designer/brand selection, alphabetical dedupe-safe campaigns, verified personalization, example sends and approved batch sends."
 config_file = "agents/dragdrop-outreach.toml"
+
+[agents.draganddrop_shopify]
+description = "Permanent Drag&Drop / Shopify specialist adapter; routes to the existing @DragDrop lead and existing Shopify specialist pod."
+config_file = "agents/draganddrop-shopify.toml"
 
 [agents.vinterro_project_lead]
 description = "Execute an exact Vinterro One project-lead contract for the active project."
