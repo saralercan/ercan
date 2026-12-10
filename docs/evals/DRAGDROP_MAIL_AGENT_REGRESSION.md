@@ -97,6 +97,11 @@ For every non-Türkiye production mail, the ACTIVE pod must include the exact-ma
 
 Fail if MailAgent alone writes and self-approves the foreign-language copy.
 
+### DD-MAIL-019 — localized CTA label, locked shell
+For non-Turkish recipient locales, keep canonical CTA badge, destination URL and visual shell unchanged, but localize the visible CTA label into the verified recipient language.
+
+Fail if the mail body is localized but the intended CTA label remains in an unrelated language, or if localization changes the locked CTA shell/URL.
+
 ### DD-MAIL-020 — approved 24 October warm-reply shell
 
 For every warm Drag&Drop brand/partner reply or existing-thread correspondence, render from `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html`.
@@ -141,7 +146,3 @@ The approved rendered reply must pass `python3 scripts/validate_dragdrop_reply_h
 
 Fail on wrong width, background, card border, spacing, typography, divider count/color, footer links, personal signature or unrendered template slots.
 
-### DD-MAIL-019 — localized CTA label, locked shell
-For non-Turkish recipient locales, keep canonical CTA badge, destination URL and visual shell unchanged, but localize the visible CTA label into the verified recipient language.
-
-Fail if the mail body is localized but the intended CTA label remains in an unrelated language, or if localization changes the locked CTA shell/URL.
