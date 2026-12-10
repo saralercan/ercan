@@ -3,6 +3,7 @@
 **Agent key:** `draganddrop-shopify`  
 **Runtime identity:** Drag&Drop Shopify Permanent Specialist  
 **Live runtime UUID:** `d85cded8-4456-41bf-8569-2b29df352307`  
+**Codex native agent:** `draganddrop_shopify_operator`  
 **Project:** Drag&Drop (`drag-drop`)  
 **Type:** Permanent project-scoped Vinterro One core specialist
 
