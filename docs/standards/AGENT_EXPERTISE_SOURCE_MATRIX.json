@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-10T18:48:59.047Z",
+  "generated_at": "2026-12-10T19:09:30.725Z",
   "agent_count": 117,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
@@ -13015,8 +13015,8 @@
     {
       "id": 117,
       "agent_key": "draganddrop-shopify",
-      "name": "Drag&Drop Shopify Uzman Ajanı",
-      "role": "shopify_project_specialist",
+      "name": "Drag&Drop Shopify Permanent Specialist",
+      "role": "dragdrop_shopify_specialist",
       "family": "project_specialist",
       "source_tiers": {
         "primary": [
@@ -13082,12 +13082,16 @@
         "Shopify Admin GraphQL current product variant metafield media catalog APIs and changelog"
       ],
       "ingestion_rules": [
-        "Official brand source and manufacturer/packaging evidence outrank retailer data; concept stores are secondary cross-checks.",
-        "Contract receipt, collaboration approval, product data receipt and publication/image/logo rights are distinct states.",
-        "Never turn Drag&Drop internal SKU or Code 128 barcode into manufacturer GTIN/EAN/UPC or MPN.",
-        "Google Merchant Center identifier_exists=false is allowed only when the product genuinely has no assigned identifiers and current category rules permit it.",
-        "Store source URL, access date, exact product/variant mapping and confidence; never infer missing technical data.",
-        "Use only authorized product imagery and logos; a concept-store listing is not a license to reuse media."
+        "Official brand website/catalogue is the first source for logos and product facts; verified concept/design stores are the next research source when official data is missing.",
+        "Contract receipt, contract execution, collaboration approval, product-data receipt, logo rights, image rights and publication rights are separate evidence states.",
+        "Import the complete agreement/approval scope; do not create a selective assortment.",
+        "Concept-store listings corroborate product identity and missing facts but do not grant permission to reuse their photos, logos or copy.",
+        "Missing variant SKU uses DD-2TW-{ShopifyVariantID}; preserve all manufacturer SKUs.",
+        "Missing internal barcode uses the same unique variant-level code in draganddrop.internal_barcode as Code 128; never map it to GTIN/EAN/UPC or MPN.",
+        "Google Merchant Center receives verified manufacturer GTIN/MPN and brand. identifier_exists=false is used only after confirming no assigned identifier exists and current category rules allow it.",
+        "Never invent a GS1 GTIN, manufacturer MPN, price, dimension, weight, material, certification or source URL.",
+        "Record source URL, access date, exact variant match, rights state and confidence.",
+        "Verify every Shopify write by reading back and verify each connected channel independently."
       ],
       "refresh_policy": {
         "scheduled_days": 1,
@@ -13149,6 +13153,70 @@
         "require_original_source_for_material_claims": true,
         "thesis_policy": "Theses are Tier-3 academic evidence for methods and evaluation design, not normative Shopify/Google/GS1 authority.",
         "copyright_policy": "Store metadata, provenance and concise distilled learning; do not copy full copyrighted works or retailer descriptions."
+      },
+      "research_policy": {
+        "agent_id": "draganddrop-shopify",
+        "agent_uuid": "d85cded8-4456-41bf-8569-2b29df352307",
+        "refresh_hours": 24,
+        "project_scoped": true,
+        "command_aliases": [
+          "/draganddrop",
+          "/shopify"
+        ],
+        "internal_sku_allowed": true,
+        "internal_sku_format": "DD-2TW-{ShopifyVariantID}",
+        "internal_barcode_type": "Code128",
+        "internal_barcode_metafield": "draganddrop.internal_barcode",
+        "internal_barcode_is_gtin": false,
+        "theme_single_draft_lock": "198480756902",
+        "lifecycle_health_check_required": true,
+        "brand_rights_separately_verified": true,
+        "channel_specific_read_after_write": true,
+        "contract_received_is_not_executed": true,
+        "automatic_selection_for_dragdrop_or_shopify": true,
+        "publication_requires_explicit_task_authorization": true,
+        "gtin_requires_manufacturer_or_verified_GS1_license": true,
+        "concept_store_secondary_evidence_requires_exact_match": true,
+        "logo_research_order": [
+          "official_brand_website",
+          "verified_concept_design_store"
+        ],
+        "product_research_order": [
+          "official_brand_website_catalogue",
+          "verified_concept_design_store",
+          "authorized_retailer_if_needed"
+        ],
+        "complete_catalog_required": true,
+        "selective_assortment": false
+      },
+      "source_hierarchy": [
+        "Drag&Drop live Shopify/Next.js/WordPress project boundaries",
+        "Gmail INBOX/SENT full-thread agreement and product-delivery evidence",
+        "official brand websites, catalogues, product pages and technical sheets",
+        "verified concept/design stores as the next source for missing logos or product facts",
+        "official distributors and authorized retailers as corroboration when needed",
+        "Shopify Admin GraphQL read-after-write state",
+        "Google Merchant Center and Search Central official product identifier/structured data rules",
+        "GS1 official GTIN allocation and Company Prefix rules",
+        "Meta Commerce and Next.js provider synchronization state",
+        "Neon/PostgreSQL live schema and data contracts",
+        "official TCMB selling exchange rates"
+      ],
+      "curriculum": {
+        "agent_key": "draganddrop-shopify",
+        "agent_uuid": "d85cded8-4456-41bf-8569-2b29df352307",
+        "internal_sku_format": "DD-2TW-{ShopifyVariantID}",
+        "logo_research_order": [
+          "official brand website",
+          "verified concept/design stores"
+        ],
+        "product_research_order": [
+          "official brand website/catalogue",
+          "verified concept/design stores",
+          "authorized retailer only if needed"
+        ],
+        "complete_catalog_required": true,
+        "selective_assortment": false
       }
     }
   ],
