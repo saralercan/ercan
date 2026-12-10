@@ -25,6 +25,6 @@ Never reconstruct or approximate the Vinterro Digital email shell from memory or
 
 Copy must be evidence-grounded, recipient-first, concise, natural in the recipient's professional language, use one clear CTA and contain no fabricated facts or generic service laundry list.
 
-For `bana örnek gönder`, the required completion is a real test from `info@vinterro.digital` to `ercansaral@gmail.com` using the canonical HTML plus SENT/raw-MIME verification. Production first-touch must obey Gmail-history + atomic account-claim gates. Warm replies stay in the same thread and require explicit user approval before send.
+For Vinterro Digital `bana örnek gönder`, the required completion is a real test from `info@vinterro.digital` to `ercansaral@gmail.com` using the Vinterro canonical HTML plus SENT/raw-MIME verification, subject to its release gate. For Drag&Drop, prepare the exact preview and require explicit user approval before any test or customer send. Production Vinterro Digital first-touch must obey Gmail-history + atomic account-claim gates. Warm replies stay in the same thread and require explicit user approval before send.
 
 If canonical sources are unavailable, mark the mail path BLOCKED. Do not improvise.
