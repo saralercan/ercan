@@ -35,6 +35,19 @@ Compare the full eligible-brand inventory with the live Brands page. For missing
 4. Add the brand and logo, linking to the correct brand collection, only when identity and display rights are verified.
 5. Preserve the equal-size/round-logo system and original aspect ratio; never redraw, distort or AI-generate logos.
 
+
+## B2B brand directory — canonical target
+
+The public-facing B2B brand directory is Shopify page `/pages/b2b-markalar` (page ID `gid://shopify/Page/705076986022`, handle `b2b-markalar`, template suffix `b2b-markalar`). Its source files are:
+- `templates/page.b2b-markalar.json`
+- `sections/dd-b2b-brand-directory.liquid`
+- `snippets/dd-b2b-brand-source.liquid`
+- `assets/dd-b2b-brand-sync-20261030.js`
+
+Do not confuse this page with `/pages/tasarimcilar`; that is a separate designer directory. Never use its designer-card count as the B2B brand count. The B2B directory is dynamic and combines vendor sources, a static listed-brand array, extra brand records and a logo registry. Re-read all sources before every comparison; do not assume the static array is the complete directory.
+
+Observed on 2026-12-10 in the authorized unpublished-theme inspection: 130 static listed names, 14 extra brand records, 34 base logo-registry keys plus 6 additional logo assignments, and 3 extra-brand records with explicit logo URLs. These are a dated baseline, not a permanent total. A missing logo means an authentic brand asset is absent; generated monograms/wordmarks are not official logos.
+
 ## Full catalog and product research
 
 Import every product and variant in the agreement/approval scope; do not create a selective assortment. The brand may choose its own selection later.
