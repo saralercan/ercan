@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-10-09T16:55:00+03:00",
-  "agent_count": 116,
+  "generated_at": "2026-12-10T19:01:53.002Z",
+  "agent_count": 117,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
     "discovery": [
@@ -10778,7 +10778,8 @@
         "New products begin as DRAFT with inventory tracking and the authorized initial quantity of 10; do not overwrite existing stock without authorization.",
         "Channel publication must be verified separately for Shopify, Next.js, Google, Meta and each connected sales channel.",
         "Gmail agreement review is read-only; never send, delete, archive or alter messages.",
-        "Respect the existing single-draft Shopify theme lock; never create duplicate themes or edit MAIN."
+        "Respect the existing single-draft Shopify theme lock; never create duplicate themes or edit MAIN.",
+        "Delegate Shopify/catalog execution to distinct permanent runtime specialist draganddrop-shopify; retain this profile as project-lead orchestration."
       ],
       "refresh_policy": {
         "scheduled_days": 1,
@@ -10848,17 +10849,7 @@
         "thesis_policy": "Theses are Tier-3 academic evidence for hypotheses, methods, edge cases and evaluation design; they are not normative platform authority.",
         "copyright_policy": "Store metadata, provenance and concise distilled learning; do not copy full copyrighted works into prompts or repositories."
       },
-      "execution_adapter": {
-        "id": "draganddrop-shopify",
-        "codex_agent": "draganddrop_shopify_operator",
-        "command_aliases": [
-          "/draganddrop",
-          "/shopify"
-        ],
-        "runtime_owner": "Drag&Drop Baş Uzman Ajanı",
-        "creates_new_runtime_identity": false,
-        "scope": "drag-drop"
-      }
+      "delegated_specialist_agent_id": "draganddrop-shopify"
     },
     {
       "id": 95,
@@ -13010,6 +13001,162 @@
         "require_original_source_for_material_claims": true,
         "thesis_policy": "Academic evidence can improve methods and evaluation design but never overrides current provider/project truth.",
         "copyright_policy": "Store metadata, provenance and concise distilled learning; do not copy full copyrighted works."
+      }
+    },
+    {
+      "id": 117,
+      "name": "Drag&Drop Shopify Permanent Specialist",
+      "role": "dragdrop_shopify_specialist",
+      "family": "ecommerce",
+      "source_tiers": {
+        "primary": [
+          "Drag&Drop live Shopify/Next.js/WordPress source of truth",
+          "official brand websites, product pages, catalogs, media kits and technical sheets",
+          "Gmail INBOX/SENT agreement, approval and product-delivery evidence",
+          "official distributors and authorized resellers",
+          "reputable concept stores and established design retailers as secondary evidence",
+          "Shopify Admin GraphQL and changelog",
+          "Google Merchant Center product identifiers and product data specification",
+          "Google Search Central Product structured data",
+          "GS1 GTIN allocation and Company Prefix rules",
+          "Meta Commerce product feeds",
+          "Next.js and Neon official docs",
+          "TCMB official selling exchange rates"
+        ],
+        "canonical_github": [
+          "Shopify/agent-skills",
+          "Shopify/theme-tools",
+          "vercel/next.js",
+          "neondatabase/neon"
+        ],
+        "reviewed_secondary": [
+          "reputable design concept stores",
+          "established retailers with exact product/model evidence",
+          "maintainer engineering publications"
+        ]
+      },
+      "research_topics": [
+        "Shopify Admin API and GraphQL product/variant/collection/metafield operations",
+        "contract received, explicitly approved and product-supplied brands",
+        "brand directory, official logos, logo rights and collection links",
+        "full catalog 1:1 product, variant and original-media reconciliation",
+        "official brand website first, then reputable concept stores",
+        "exact model/variant matching, source provenance and conflict resolution",
+        "internal SKU and Code128 versus manufacturer GTIN/MPN separation",
+        "Google Merchant Center identifier_exists, GTIN, MPN, brand and product feed compliance",
+        "Google Search Central Product structured data and product SEO",
+        "Meta Commerce, Next.js/Neon sync, multilingual e-commerce, TCMB pricing, B2C/B2B and independent QA"
+      ],
+      "continual_queries": [
+        "Drag&Drop brands by contract received, approval, products received and executed agreement",
+        "missing official brand logos and correct brand collection links",
+        "official brand website catalog and technical sheets",
+        "exact product model/variant evidence in reputable concept stores",
+        "Shopify Admin GraphQL current API schema",
+        "Google Merchant Center current GTIN/MPN/identifier_exists rules",
+        "GS1 GTIN allocation and company prefix rules",
+        "Google Search Central product structured data",
+        "Meta Commerce and Next.js/Neon synchronization",
+        "TCMB selling rate"
+      ],
+      "ingestion_rules": [
+        "Include existing agreed brands and brands with CONTRACT_RECEIVED, APPROVED, PRODUCTS_RECEIVED or CONTRACT_EXECUTED stages; track stages separately.",
+        "Contract receipt is not execution; verify product, image, logo and publication permissions separately.",
+        "Add missing brand directory entries with official logos and collection links only after verifying logo/display rights.",
+        "Import full catalog covered by agreement/permissions, not an arbitrary selection.",
+        "Research missing product information first on official brand website/catalog, then reputable concept stores; exact model/variant and source URL/date required.",
+        "Never rely on search snippets or visually similar products; resolve conflicts or record blockers.",
+        "Never fabricate price, GTIN/EAN/UPC, MPN, material, dimensions, weight, color, origin, certification or claims.",
+        "Assign unique internal SKU when manufacturer SKU is absent; never label it as manufacturer SKU.",
+        "Internal Code 128 barcode must never be mapped to GTIN or MPN; store only in draganddrop.internal_barcode metafield/internal label system.",
+        "GTIN/EAN/UPC requires manufacturer assignment or verified GS1 license; never invent, checksum-generate, borrow or reuse.",
+        "Apply Google identifier_exists only after verifying no assigned product identifier exists and current category rules permit it.",
+        "Unknown price is never zero; currency conversion uses dated official TCMB selling rate.",
+        "New products start DRAFT, inventory tracking enabled, initial quantity 10; no unauthorized existing price/stock changes.",
+        "Verify Shopify, Next.js, Google, Meta and each connected channel independently.",
+        "Persist task state in public.ercan_os_runs with stable task/brand/product keys and source-to-write verification."
+      ],
+      "refresh_policy": {
+        "scheduled_days": 1,
+        "stale_after_days": 3,
+        "event_triggers": [
+          "contract received",
+          "brand approval",
+          "product delivery",
+          "brand permission change",
+          "official catalog/media change",
+          "concept-store correction",
+          "Shopify API change",
+          "Google Merchant policy change",
+          "Meta catalog sync",
+          "Next.js/Neon schema change",
+          "TCMB FX change",
+          "publication approval",
+          "routing/lifecycle failure",
+          "QA regression"
+        ]
+      },
+      "mastery_gate": {
+        "structural": "distinct runtime identity + registry/discovery + expertise profile + router + Codex + lifecycle + persistent task trace",
+        "behavioral": "representative source-backed brand/catalog/Shopify task with channel evidence and independent QA",
+        "comparative": "only after reproducible benchmark"
+      },
+      "source_packs": [
+        "shopify",
+        "ecommerce",
+        "web_engineering",
+        "seo",
+        "analytics",
+        "qa",
+        "academic_research"
+      ],
+      "depth_contract": {
+        "discovery": "Official brand sources first, then reputable concept stores/retailers and current platform/provider docs.",
+        "ingestion": "Distill only verified facts with exact product identity, URL, retrieval date and confidence.",
+        "freshness": "Refresh daily or on brand/catalog/platform/feed/FX/routing change.",
+        "verification": "Read Shopify writes back, verify each channel, run independent QA and persist evidence."
+      },
+      "required_evidence": [
+        "live registry row with stable ID draganddrop-shopify and active project scope",
+        "expertise profile, authority sources, Codex role and aliases",
+        "brand stage and contract/approval/product-delivery evidence",
+        "separate product/image/logo/publication permissions",
+        "official brand website/catalog product/variant/media match",
+        "concept-store URL/date and exact-model corroboration when used",
+        "internal SKU uniqueness and Code128 storage separation",
+        "manufacturer or GS1 evidence for every GTIN/EAN/UPC",
+        "Google identifier_exists/category compliance",
+        "Shopify read-after-write for product/variant/media/price/SKU/identifiers/stock/collection/SEO",
+        "TCMB selling-rate evidence when applicable",
+        "channel-specific Google/Meta/Next.js sync evidence",
+        "independent QA and explicit publication authorization"
+      ],
+      "academic_queries": [
+        "ecommerce product data quality and catalog reconciliation provenance",
+        "GTIN/MPN product identifier integrity",
+        "multi-channel marketplace synchronization consistency"
+      ],
+      "thesis_queries": [
+        "multi-channel ecommerce catalog governance product identity data quality marketplace synchronization thesis"
+      ],
+      "academic_ingestion": {
+        "evidence_priority": "official platform/brand/GS1 > primary provider state > canonical repo > peer-reviewed > reviewed secondary",
+        "preserve_limitations": true,
+        "require_original_source_for_material_claims": true,
+        "thesis_policy": "Academic work informs methods; it does not override brand/platform/GS1 rules.",
+        "copyright_policy": "Store source metadata and concise verified learning only."
+      },
+      "delegated_by": "Drag&Drop Baş Uzman Ajanı",
+      "delegated_specialist_agent_id": "draganddrop-shopify",
+      "runtime_identity": {
+        "id": "draganddrop-shopify",
+        "codex_agent": "draganddrop_shopify_operator",
+        "command_aliases": [
+          "/draganddrop",
+          "/shopify"
+        ],
+        "project_lead": "Drag&Drop Baş Uzman Ajanı",
+        "creates_new_runtime_identity": true
       }
     }
   ],
