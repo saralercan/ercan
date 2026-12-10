@@ -36,14 +36,16 @@ BEGIN
   ELSE
     UPDATE public.ercan_os_agents
     SET project_id = NULL, name = v_agent->>'name', role = v_agent->>'role',
-        status = v_agent->>'status', version = v_agent->>'version',
+        status = CASE WHEN public.ercan_os_agents.status='inactive' THEN public.ercan_os_agents.status ELSE v_agent->>'status' END,
+        version = v_agent->>'version',
         health = (v_agent->>'health')::numeric, instructions = v_agent->>'instructions',
         tools = v_agent->'tools', permissions = v_agent->'permissions',
         handoffs = v_agent->'handoffs', max_steps = (v_agent->>'max_steps')::integer,
         max_retries = (v_agent->>'max_retries')::integer,
         max_cost_usd = (v_agent->>'max_cost_usd')::numeric,
         expertise_profile = v_agent->'expertise_profile',
-        expertise_state = 'SOURCE_MAPPED', expertise_verified_at = NULL
+        expertise_state = CASE WHEN public.ercan_os_agents.expertise_state IN ('STRUCTURALLY_READY','VERIFIED','MASTERED') THEN public.ercan_os_agents.expertise_state ELSE 'SOURCE_MAPPED' END,
+        expertise_verified_at = CASE WHEN public.ercan_os_agents.expertise_state IN ('STRUCTURALLY_READY','VERIFIED','MASTERED') THEN public.ercan_os_agents.expertise_verified_at ELSE NULL END
     WHERE id = v_agent_id;
   END IF;
 
@@ -59,7 +61,9 @@ BEGIN
     agent_name=EXCLUDED.agent_name, research_mode=EXCLUDED.research_mode,
     research_policy=EXCLUDED.research_policy, source_hierarchy=EXCLUDED.source_hierarchy,
     curriculum=EXCLUDED.curriculum, min_independent_sources=EXCLUDED.min_independent_sources,
-    refresh_hours=EXCLUDED.refresh_hours, status=EXCLUDED.status, updated_at=now();
+    refresh_hours=EXCLUDED.refresh_hours,
+    status=CASE WHEN public.ercan_os_agent_expertise_profiles.status='inactive' THEN 'inactive' ELSE EXCLUDED.status END,
+    updated_at=now();
 
   FOR v_source IN SELECT value FROM jsonb_array_elements(v_sources)
   LOOP
@@ -75,7 +79,7 @@ BEGIN
     ON CONFLICT (organization_id, agent_id, source_uri) DO UPDATE SET
       topic=EXCLUDED.topic, source_name=EXCLUDED.source_name, source_kind=EXCLUDED.source_kind,
       authority_tier=EXCLUDED.authority_tier, freshness_days=EXCLUDED.freshness_days,
-      enabled=true, last_verified_at=now(), metadata=EXCLUDED.metadata, updated_at=now();
+      enabled=public.ercan_os_agent_sources.enabled, last_verified_at=now(), metadata=EXCLUDED.metadata, updated_at=now();
   END LOOP;
 
   FOR v_case IN SELECT value FROM jsonb_array_elements(v_cases)
@@ -83,7 +87,8 @@ BEGIN
     INSERT INTO public.ercan_os_eval_cases (organization_id, name, category, input, expected, enabled)
     VALUES (v_org_id, v_case->>'name', v_case->>'category', v_case->'input', v_case->'expected', true)
     ON CONFLICT (organization_id, name) DO UPDATE SET
-      category=EXCLUDED.category, input=EXCLUDED.input, expected=EXCLUDED.expected, enabled=true;
+      category=EXCLUDED.category, input=EXCLUDED.input, expected=EXCLUDED.expected,
+      enabled=public.ercan_os_eval_cases.enabled;
   END LOOP;
 
   INSERT INTO public.vinterro_agent_mastery_audit (
@@ -99,7 +104,8 @@ BEGIN
   )
   ON CONFLICT (agent_id) DO UPDATE SET
     organization_id=EXCLUDED.organization_id, profile_version=EXCLUDED.profile_version,
-    structural_status=EXCLUDED.structural_status,
+    structural_status=CASE WHEN public.vinterro_agent_mastery_audit.structural_status IN ('PASS','VERIFIED','STRUCTURALLY_READY')
+      THEN public.vinterro_agent_mastery_audit.structural_status ELSE EXCLUDED.structural_status END,
     behavioral_status=CASE WHEN public.vinterro_agent_mastery_audit.behavioral_status='PASS'
       THEN 'PASS' ELSE EXCLUDED.behavioral_status END,
     source_freshness_status=EXCLUDED.source_freshness_status,
@@ -107,8 +113,9 @@ BEGIN
     checks=public.vinterro_agent_mastery_audit.checks || EXCLUDED.checks;
 
   UPDATE public.ercan_os_agents
-  SET handoffs=CASE WHEN COALESCE(handoffs,'[]'::jsonb) @> '["Instagram Agent"]'::jsonb
-      THEN COALESCE(handoffs,'[]'::jsonb)
+  SET handoffs=CASE
+      WHEN position('[INSTAGRAM_AGENT_HANDOFF_V1]' in COALESCE(instructions,''))>0 THEN COALESCE(handoffs,'[]'::jsonb)
+      WHEN COALESCE(handoffs,'[]'::jsonb) @> '["Instagram Agent"]'::jsonb THEN COALESCE(handoffs,'[]'::jsonb)
       ELSE COALESCE(handoffs,'[]'::jsonb) || '["Instagram Agent"]'::jsonb END,
       instructions=CASE WHEN position('[INSTAGRAM_AGENT_HANDOFF_V1]' in COALESCE(instructions,''))>0
       THEN instructions ELSE COALESCE(instructions,'') ||
@@ -117,8 +124,9 @@ BEGIN
     AND name IN ('Vinterro Social OS Baş Uzman Ajanı','Vinterro Digital Baş Uzman Ajanı');
 
   UPDATE public.ercan_os_agents
-  SET handoffs=CASE WHEN COALESCE(handoffs,'[]'::jsonb) @> '["Instagram Agent"]'::jsonb
-      THEN COALESCE(handoffs,'[]'::jsonb)
+  SET handoffs=CASE
+      WHEN position('[INSTAGRAM_AGENT_LIFECYCLE_MONITOR_V1]' in COALESCE(instructions,''))>0 THEN COALESCE(handoffs,'[]'::jsonb)
+      WHEN COALESCE(handoffs,'[]'::jsonb) @> '["Instagram Agent"]'::jsonb THEN COALESCE(handoffs,'[]'::jsonb)
       ELSE COALESCE(handoffs,'[]'::jsonb) || '["Instagram Agent"]'::jsonb END,
       instructions=CASE WHEN position('[INSTAGRAM_AGENT_LIFECYCLE_MONITOR_V1]' in COALESCE(instructions,''))>0
       THEN instructions ELSE COALESCE(instructions,'') ||

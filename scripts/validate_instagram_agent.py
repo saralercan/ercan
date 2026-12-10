@@ -71,10 +71,10 @@ def main() -> int:
     checks = {
         "AGENTS.md": ["instagram-agent", "/instagram", "/ig", "PENDING_LIVE_REGISTRY_MIGRATION"],
         "docs/standards/AGENT_REGISTRY.md": ["Instagram Agent", "runtime ID 118", "PENDING_LIVE_REGISTRY_MIGRATION"],
-        "docs/standards/INSTAGRAM_AGENT.md": ["no verified future-time scheduled-publishing worker", "explicit user approval", "workspace"],
+        "docs/standards/INSTAGRAM_AGENT.md": ["does not expose a future-time scheduled-publishing action", "explicit user approval", "workspace"],
         ".agents/skills/instagram-specialist/SKILL.md": ["get_connectors", "get_fields", "explicit user approval"],
         "projects/vinterro-social-os/AGENTS.md": ["Vinterro Social OS Baş Uzman Ajanı", "workspace", "vinterro.digital"],
-        "plugins/vinterro-one/skills/vinterro-one-router/SKILL.md": ["instagram-agent", "pending live registration"],
+        "plugins/vinterro-one/skills/vinterro-one-router/SKILL.md": ["instagram-agent", "PENDING_LIVE_REGISTRY_MIGRATION"],
         "codex-global/skills/vinterro-agent/SKILL.md": ["instagram_agent", "pending live registration"],
     }
     for path, needles in checks.items():
