@@ -35,7 +35,7 @@ This route applies whenever the conversation, recipient, thread or requested sen
 - Read the full Gmail thread first and preserve the existing thread using the actual source message id.
 - For Drag&Drop correspondence, every outbound message — first-touch, follow-up or reply — requires the user's explicit approval of the specific recipient and message. `/agent`, `/auto`, `/all` or a request to prepare a reply is not send approval.
 - The approved Drag&Drop reply footer is corporate-only: Drag&Drop, DESIGN MARKETPLACE, `info@draganddrop.tr`, `draganddrop.tr`, and the locked service line. Never add an individual sender name, personal sign-off, title, phone number or personal contact details.
-- For brand onboarding, explain that the full official catalogue and all variants are imported; do not ask the brand to prepare a limited product selection. The brand may decide in its panel which products it wants activated. No product goes live without the required publication approval.
+- For brand onboarding, explain that the full official catalogue and all variants are imported as non-public drafts; do not ask the brand to prepare a limited product selection. The brand decides in its panel which products it wants activated. No product goes live without written publication approval. The Drag&Drop cold first-touch template must not use selected-product, selected-collection or curated-selection wording.
 - State that shipping and dispatch costs are borne by the brand. Do not promise that Drag&Drop pays shipping or absorbs freight costs unless the user explicitly authorizes a documented exception.
 - Do not mix Vinterro Digital signatures, links, first-touch release gates or templates into Drag&Drop mail.
 
