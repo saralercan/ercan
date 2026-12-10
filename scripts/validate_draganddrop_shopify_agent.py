@@ -84,7 +84,7 @@ def main() -> int:
         (registry, "| 117 | Drag&Drop Shopify Permanent Specialist |", "registry row 117"),
         (project, "separate permanent Vinterro One runtime identity", "project runtime identity"),
         (project, "draganddrop_shopify_operator", "project Codex identity"),
-        (standard, "official website first", "logo/product source priority"),
+        (standard, "official brand website first", "logo/product source priority"),
         (standard, "verified concept/design stores", "concept-store fallback"),
         (standard, "DD-2TW-{ShopifyVariantID}", "internal SKU format"),
         (standard, "draganddrop.internal_barcode", "internal barcode metafield"),
