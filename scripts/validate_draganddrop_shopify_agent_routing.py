@@ -85,6 +85,20 @@ def main():
     req(pm.get("runtime_agent_count")==117,"plugin manifest count mismatch",fail)
     plugin_hits=[a for a in pm.get("agents",[]) if isinstance(a.get("permissions"),dict) and a.get("permissions",{}).get("agent_id")==AGENT_ID]
     req(len(plugin_hits)==1,"plugin manifest must contain exactly one specialist",fail)
+    control=read("supabase/functions/ercan-os-api/index.ts",fail)
+    for needle in (
+        "const MASTER_TRIGGER = /(?:\\/agent\\s+\\/auto\\s+\\/all\\b",
+        "const DRAGDROP_SHOPIFY_AGENT_UUID = 'd85cded8-4456-41bf-8569-2b29df352307'",
+        "const DRAGDROP_SHOPIFY_COMMAND = /(?:^|\\s)\\/(?:draganddrop|shopify)",
+        "const explicitDragDropShopifyCommand = DRAGDROP_SHOPIFY_COMMAND.test(task)",
+        "dragdrop-shopify-project-specialist",
+        "route_blocked: routeBlocked",
+        "agents: ['Reklam Ajansı','Analytics & Attribution Agent','Security & License Agent','Creative QA & Brand Consistency Agent']",
+        "'no-fixed-agent-cap'",
+    ):
+        req(needle in control,f"live control-plane route missing {needle}",fail)
+    req(control.count("if (routing.route_blocked)") == 2,
+        "both resolve_specialists and start_ai_run must fail closed on missing Drag&Drop Shopify identity",fail)
     wf=read(".github/workflows/vinterro-global-codex-install.yml",fail)
     req("scripts/validate_draganddrop_shopify_agent_routing.py" in wf,"workflow validator not referenced",fail)
     req("python3 scripts/validate_draganddrop_shopify_agent_routing.py" in wf,"workflow validator not executed",fail)
