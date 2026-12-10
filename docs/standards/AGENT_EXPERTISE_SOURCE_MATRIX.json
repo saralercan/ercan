@@ -13217,7 +13217,23 @@
         ],
         "complete_catalog_required": true,
         "selective_assortment": false
-      }
+      },
+      "handoffs": [
+        "Drag&Drop Baş Uzman Ajanı",
+        "Shopify Agent",
+        "Shopify Theme Developer",
+        "E-commerce Expert Agent",
+        "Drag&Drop Müşteri Temsilcisi Ajanı",
+        "Drag&Drop Mail Ajanı",
+        "Drag&Drop Outreach Ajanı",
+        "SEO/GEO Agent",
+        "Next.js + Supabase Engineer",
+        "Agent Lifecycle Agent",
+        "QA Agent",
+        "Browser QA",
+        "Vinterro One Security Director",
+        "Security Auditor"
+      ]
     }
   ],
   "source_pack_catalog": {
