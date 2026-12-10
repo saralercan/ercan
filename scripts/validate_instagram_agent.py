@@ -88,7 +88,7 @@ def main() -> int:
     require("begin;" in sql and "commit;" in sql, "migration must be transactional", failures)
     require("on conflict" in sql, "migration must be idempotent", failures)
     require("instagram-agent" in sql, "migration stable ID missing", failures)
-    require(not any(re.search(rf"\\b(?:insert\\s+into|update|delete\\s+from)\\s+{re.escape(table)}\\b", sql) for table in ("public.social_os_connections", "public.social_os_connection_secrets")), "migration must not mutate live connections or secrets", failures)
+    require(not any(re.search(rf"\b(?:insert\s+into|update|delete\s+from)\s+{re.escape(table)}\b", sql) for table in ("public.social_os_connections", "public.social_os_connection_secrets")), "migration must not mutate live connections or secrets", failures)
     require("delete from" not in sql and "instagram_delete_media" not in sql, "migration must not perform destructive operations", failures)
 
     workflow = read(".github/workflows/agency-excellence.yml", failures)
