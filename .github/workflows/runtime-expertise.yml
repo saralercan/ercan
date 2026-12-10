@@ -35,6 +35,11 @@ on:
       - 'docs/standards/CODEX_NATIVE_AGENT_BRIDGE.md'
       - '.codex/agents/**'
       - 'scripts/validate_vinterro_chatgpt_runtime.py'
+      - 'scripts/validate_draganddrop_shopify_agent.py'
+      - 'docs/evals/DRAGDROP_SHOPIFY_AGENT_REGRESSION.md'
+      - 'codex-global/agents/draganddrop-shopify.toml'
+      - 'scripts/install-vinterro-global-codex.mjs'
+      - 'scripts/install-vinterro-global-codex.test.mjs'
       - 'docs/research/ACADEMIC_SOURCE_CATALOG_2026-09-29.md'
       - 'docs/standards/ACADEMIC_RESEARCH_SOURCE_PACK.md'
       - '.github/workflows/runtime-expertise.yml'
@@ -85,3 +90,7 @@ jobs:
         run: python3 scripts/validate_codex_native_agent_bridge.py
       - name: Validate ChatGPT Vinterro One runtime
         run: python3 scripts/validate_vinterro_chatgpt_runtime.py
+      - name: Validate permanent Drag&Drop Shopify specialist
+        run: python3 scripts/validate_draganddrop_shopify_agent.py
+      - name: Test managed global Codex agent installation
+        run: node --test scripts/install-vinterro-global-codex.test.mjs

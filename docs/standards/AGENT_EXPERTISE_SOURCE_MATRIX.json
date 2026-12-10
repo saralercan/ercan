@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-10-09T16:55:00+03:00",
-  "agent_count": 116,
+  "generated_at": "2026-12-10T19:09:30.725Z",
+  "agent_count": 117,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
     "discovery": [
@@ -13011,6 +13011,213 @@
         "thesis_policy": "Academic evidence can improve methods and evaluation design but never overrides current provider/project truth.",
         "copyright_policy": "Store metadata, provenance and concise distilled learning; do not copy full copyrighted works."
       }
+    },
+    {
+      "id": 117,
+      "agent_key": "draganddrop-shopify",
+      "name": "Drag&Drop Shopify Permanent Specialist",
+      "role": "dragdrop_shopify_specialist",
+      "family": "project_specialist",
+      "source_tiers": {
+        "primary": [
+          "https://shopify.dev/docs",
+          "https://shopify.dev/changelog",
+          "https://shopify.dev/docs/api/admin-graphql/latest",
+          "https://shopify.dev/docs/storefronts/themes/architecture",
+          "https://shopify.dev/docs/storefronts/themes/best-practices",
+          "https://support.google.com/merchants/answer/7052112",
+          "https://support.google.com/merchants/answer/160161",
+          "https://support.google.com/merchants/answer/6324478",
+          "https://support.google.com/merchants/answer/12158126",
+          "https://developers.google.com/search/docs/appearance/structured-data/product",
+          "https://schema.org/Product",
+          "https://www.gs1tr.org/view/menu/goster.php?Guid=5bd61776-6969-11ed-b754-288023aba07e",
+          "https://www.gs1tr.org/view/icerik/goster.php?Guid=0c547dcd-6980-11ed-b754-288023aba07e",
+          "https://support.gs1.org/support/solutions/articles/43000734283-what-is-a-global-trade-item-number-gtin-",
+          "https://support.gs1.org/support/solutions/articles/43000734118-how-do-i-get-buy-a-gs1-gtin-barcode-",
+          "https://www.draganddrop.tr/"
+        ],
+        "canonical_github": [
+          "Shopify/cli",
+          "Shopify/theme-tools",
+          "Shopify/agent-skills",
+          "Shopify/Shopify-AI-Toolkit",
+          "Shopify/dawn",
+          "schemaorg/schemaorg",
+          "GoogleChrome/lighthouse",
+          "vercel/next.js"
+        ],
+        "reviewed_secondary": [
+          "https://shopify.engineering/",
+          "https://web.dev/",
+          "https://developer.mozilla.org/",
+          "https://www.w3.org/WAI/"
+        ]
+      },
+      "research_topics": [
+        "Drag&Drop brand agreement, collaboration approval and product/image/logo/publication-rights evidence",
+        "complete brand inventory across Gmail INBOX/SENT and Shopify brand page",
+        "official brand logo discovery, concept/design store fallback and logo-use rights",
+        "complete official product catalog and variant reconciliation without selective assortment",
+        "official brand product-site research followed by concept/design retailer cross-check",
+        "Shopify Admin GraphQL product, variant, collection, metafield and metaobject operations",
+        "Drag&Drop variant SKU format DD-2TW-{ShopifyVariantID} and deduplication",
+        "Code 128 internal barcode generation and draganddrop.internal_barcode metafield storage",
+        "manufacturer GTIN/EAN/UPC verification versus internal SKU/barcode separation",
+        "GS1 company prefix, GTIN allocation, check digits and brand-owner responsibility",
+        "Google Merchant Center GTIN, MPN, brand and identifier_exists requirements",
+        "Product structured data, Schema.org, Google Search and Bing product discovery",
+        "Shopify product media, image rights, alt text and responsive image handling",
+        "SEO/GEO/AEO for product, brand, category, collection and multilingual pages",
+        "Google Merchant Center and Shopping diagnostics and feed consistency",
+        "Meta Commerce and Instagram Shop catalog synchronization",
+        "draganddrop.online Next.js catalog sync and Neon/PostgreSQL consistency",
+        "B2C/B2B catalogs, pricing, inventory and international markets",
+        "Shopify theme safety, locked unpublished theme, Theme Check and storefront QA",
+        "read-after-write, idempotency, task ledger, independent QA and release gates"
+      ],
+      "continual_queries": [
+        "Drag&Drop Shopify catalog brand rights product import and channel synchronization current project state",
+        "Google Merchant Center GTIN MPN brand identifier_exists GS1 product data current official requirements",
+        "Shopify Admin GraphQL current product variant metafield media catalog APIs and changelog"
+      ],
+      "ingestion_rules": [
+        "Official brand website/catalogue is the first source for logos and product facts; verified concept/design stores are the next research source when official data is missing.",
+        "Contract receipt, contract execution, collaboration approval, product-data receipt, logo rights, image rights and publication rights are separate evidence states.",
+        "Import the complete agreement/approval scope; do not create a selective assortment.",
+        "Concept-store listings corroborate product identity and missing facts but do not grant permission to reuse their photos, logos or copy.",
+        "Missing variant SKU uses DD-2TW-{ShopifyVariantID}; preserve all manufacturer SKUs.",
+        "Missing internal barcode uses the same unique variant-level code in draganddrop.internal_barcode as Code 128; never map it to GTIN/EAN/UPC or MPN.",
+        "Google Merchant Center receives verified manufacturer GTIN/MPN and brand. identifier_exists=false is used only after confirming no assigned identifier exists and current category rules allow it.",
+        "Never invent a GS1 GTIN, manufacturer MPN, price, dimension, weight, material, certification or source URL.",
+        "Record source URL, access date, exact variant match, rights state and confidence.",
+        "Verify every Shopify write by reading back and verify each connected channel independently."
+      ],
+      "refresh_policy": {
+        "scheduled_days": 1,
+        "stale_after_days": 3,
+        "event_triggers": [
+          "every material Drag&Drop Shopify task",
+          "brand contract or product-approval email",
+          "official brand catalog/site change",
+          "Shopify API/changelog/deprecation",
+          "Google Merchant Center identifier/feed policy change",
+          "GS1 allocation-rule change",
+          "channel synchronization failure",
+          "user correction"
+        ]
+      },
+      "mastery_gate": {
+        "structural": "live Drag&Drop project map, brand-rights model, SKU/internal barcode contract, Google identifier rules and official source map present",
+        "behavioral": "complete a representative brand/catalog import and prove exact routing, read-after-write and independent QA",
+        "comparative": "only after reproducible benchmark against a relevant Shopify/catalog baseline"
+      },
+      "source_packs": [
+        "shopify",
+        "ecommerce",
+        "seo",
+        "analytics",
+        "design",
+        "qa",
+        "security",
+        "agent_runtime",
+        "research",
+        "academic_research"
+      ],
+      "depth_contract": {
+        "discovery": "Search current project records, official brand sites, Shopify/Google/GS1 primary documentation, canonical repositories and reputable concept/design retailers until marginal value drops.",
+        "ingestion": "Distill only verified facts into product fields, source provenance, decision rules and tests; do not copy raw retailer copy or unlicensed media.",
+        "freshness": "Re-check volatile Shopify, Google Merchant Center, GS1 and brand product facts at task time and on material change events.",
+        "verification": "Trust completion only after direct Shopify read-after-write, channel-specific evidence and independent QA; otherwise report PARTIAL/BLOCKED."
+      },
+      "required_evidence": [
+        "Gmail INBOX/SENT evidence for contract receipt, approval and supplied catalog",
+        "separate evidence for logo, image and publication rights",
+        "official brand website/catalog URL for product identity and specifications",
+        "secondary concept/design store corroboration when official data is unavailable",
+        "variant-level SKU/internal barcode and manufacturer GTIN separation",
+        "Shopify Admin GraphQL read-after-write evidence",
+        "independent QA and provider-specific channel publication/sync evidence"
+      ],
+      "academic_queries": [
+        "e-commerce product information quality entity resolution catalog matching search retrieval empirical evaluation peer reviewed",
+        "product identifiers GS1 GTIN product data quality Merchant Center structured data search discoverability research"
+      ],
+      "thesis_queries": [
+        "e-commerce product catalog matching product information quality thesis dissertation",
+        "product identification GTIN GS1 barcode product data interoperability thesis dissertation"
+      ],
+      "academic_ingestion": {
+        "evidence_priority": "official platform/brand/standards > canonical implementation > peer-reviewed/thesis > preprint/working paper > retailer/community discovery",
+        "preserve_limitations": true,
+        "require_original_source_for_material_claims": true,
+        "thesis_policy": "Theses are Tier-3 academic evidence for methods and evaluation design, not normative Shopify/Google/GS1 authority.",
+        "copyright_policy": "Store metadata, provenance and concise distilled learning; do not copy full copyrighted works or retailer descriptions."
+      },
+      "research_policy": {
+        "agent_id": "draganddrop-shopify",
+        "agent_uuid": "d85cded8-4456-41bf-8569-2b29df352307",
+        "refresh_hours": 24,
+        "project_scoped": true,
+        "command_aliases": [
+          "/draganddrop",
+          "/shopify"
+        ],
+        "internal_sku_allowed": true,
+        "internal_sku_format": "DD-2TW-{ShopifyVariantID}",
+        "internal_barcode_type": "Code128",
+        "internal_barcode_metafield": "draganddrop.internal_barcode",
+        "internal_barcode_is_gtin": false,
+        "theme_single_draft_lock": "198480756902",
+        "lifecycle_health_check_required": true,
+        "brand_rights_separately_verified": true,
+        "channel_specific_read_after_write": true,
+        "contract_received_is_not_executed": true,
+        "automatic_selection_for_dragdrop_or_shopify": true,
+        "publication_requires_explicit_task_authorization": true,
+        "gtin_requires_manufacturer_or_verified_GS1_license": true,
+        "concept_store_secondary_evidence_requires_exact_match": true,
+        "logo_research_order": [
+          "official_brand_website",
+          "verified_concept_design_store"
+        ],
+        "product_research_order": [
+          "official_brand_website_catalogue",
+          "verified_concept_design_store",
+          "authorized_retailer_if_needed"
+        ],
+        "complete_catalog_required": true,
+        "selective_assortment": false
+      },
+      "source_hierarchy": [
+        "Drag&Drop live Shopify/Next.js/WordPress project boundaries",
+        "Gmail INBOX/SENT full-thread agreement and product-delivery evidence",
+        "official brand websites, catalogues, product pages and technical sheets",
+        "verified concept/design stores as the next source for missing logos or product facts",
+        "official distributors and authorized retailers as corroboration when needed",
+        "Shopify Admin GraphQL read-after-write state",
+        "Google Merchant Center and Search Central official product identifier/structured data rules",
+        "GS1 official GTIN allocation and Company Prefix rules",
+        "Meta Commerce and Next.js provider synchronization state",
+        "Neon/PostgreSQL live schema and data contracts",
+        "official TCMB selling exchange rates"
+      ],
+      "curriculum": {
+        "agent_key": "draganddrop-shopify",
+        "agent_uuid": "d85cded8-4456-41bf-8569-2b29df352307",
+        "internal_sku_format": "DD-2TW-{ShopifyVariantID}",
+        "logo_research_order": [
+          "official brand website",
+          "verified concept/design stores"
+        ],
+        "product_research_order": [
+          "official brand website/catalogue",
+          "verified concept/design stores",
+          "authorized retailer only if needed"
+        ],
+        "complete_catalog_required": true,
+        "selective_assortment": false
+      }
     }
   ],
   "source_pack_catalog": {
@@ -13426,7 +13633,7 @@
     }
   },
   "coverage_contract": {
-    "profiles": 116,
+    "profiles": 117,
     "every_profile_requires": [
       "source_packs",
       "source_tiers.primary",
@@ -13446,9 +13653,9 @@
   },
   "live_registry_sync": {
     "table": "public.ercan_os_agent_expertise_profiles",
-    "verified_live_count": 116,
-    "verified_at": "2026-10-08",
-    "verification": "authenticated Vinterro One Supabase registry; agents and expertise profiles verified 116/116"
+    "verified_live_count": 117,
+    "verified_at": "2026-12-10",
+    "verification": "authenticated Vinterro One Supabase registry; agents and expertise profiles verified 117/117"
   },
   "academic_evidence": {
     "enabled": true,

@@ -43,13 +43,14 @@ SHOPIFY_REQUIRED_PRIMARY = {
 # Known synchronized production floor from the authenticated live registry.
 # This is a regression floor for the repo mirror, not a fixed routing total:
 # the live runtime may grow beyond it.
-LIVE_MIRROR_BASELINE_COUNT = 112
+LIVE_MIRROR_BASELINE_COUNT = 117
 LIVE_MIRROR_REQUIRED_NAMES = {
     "Ayvalık Reklam Baş Uzman Ajanı",
     "Ayvalık Vibes Baş Uzman Ajanı",
     "Çiçek Sahaf Baş Uzman Ajanı",
     "Cotti Cotti Baş Uzman Ajanı",
     "Drag&Drop Baş Uzman Ajanı",
+    "Drag&Drop Shopify Permanent Specialist",
     "Dükkan Ayvalık Baş Uzman Ajanı",
     "FORMÉ Baş Uzman Ajanı",
     "Go Ayvalık Baş Uzman Ajanı",

@@ -40,17 +40,15 @@ Do not eagerly load every agent prompt.
 
 ### Permanent Drag&Drop / Shopify routing invariant
 
-For `/draganddrop`, `/shopify` when the active project is Drag&Drop, `/draganddrop /shopify`, or an equivalent Drag&Drop Shopify task:
-- resolve and activate the existing `Drag&Drop Baş Uzman Ajanı` runtime identity as project lead;
-- use the permanent execution adapter ID `draganddrop-shopify` / Codex role `draganddrop_shopify_operator`;
+For explicit `/draganddrop` or `/shopify` commands, `/draganddrop /shopify`, or a materially relevant Drag&Drop Shopify task:
+- route to the separate permanent runtime identity `draganddrop-shopify` (UUID `d85cded8-4456-41bf-8569-2b29df352307`; Codex `draganddrop_shopify_operator`);
+- keep Vinterro One as central orchestrator and the existing `Drag&Drop Baş Uzman Ajanı` as project lead;
+- combined commands create one task and one specialist instance; never duplicate the runtime agent;
+- automatically include this specialist for natural Drag&Drop project tasks and `/agent /auto /all` when Drag&Drop/Shopify is materially in scope;
 - load `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`, `.agents/skills/draganddrop-shopify/SKILL.md` and `projects/dragdrop/AGENTS.md`; if canonical repository files are unavailable, use `references/DRAGDROP_SHOPIFY_AGENT.md`;
-- treat the adapter as an alias/execution bridge, not a new runtime identity; never create a duplicate `ercan_os_agents` row;
-- compose existing Shopify Agent, Shopify Theme Developer, E-commerce Expert, relevant SEO/Next.js/channel specialists and independent QA/Security only when each contributes materially;
-- route `/shopify` for another explicitly named project through that project's own lead and the general Shopify specialist;
-- preserve the separation of `draganddrop.tr` (Shopify), `draganddrop.online` (Next.js) and `draganddrop.digital` (WordPress);
-- preserve the single-draft theme lock, Gmail read-only rule, publication approvals and provider-evidence requirements.
-
-The combined command is one task and one invocation. Do not fan out the full registry or claim a worker ran without current execution evidence.
+- fail closed if the live registry row, expertise profile, Codex config or route is missing/inactive;
+- compose only materially relevant Shopify, commerce, SEO, Next.js, mail, security and independent QA specialists;
+- preserve `draganddrop.tr` (Shopify), `draganddrop.online` (Next.js) and `draganddrop.digital` (WordPress) as separate project surfaces.
 
 ### Drag&Drop mail routing invariant
 

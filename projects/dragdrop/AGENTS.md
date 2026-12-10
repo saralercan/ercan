@@ -12,20 +12,24 @@ Inherit repository root `AGENTS.md`, `docs/standards/AGENT_ENGINEERING.md`, `PLA
 Load `docs/standards/DRAGDROP_SINGLE_DRAFT_THEME.md` before **every Shopify theme edit**. Target solely **DD Kurumsal Siparisler Fotograflar 2026-10-12**, theme `198480756902`, role `UNPUBLISHED`. No theme clone, duplicate, QA copy, development theme creation, publication, live-theme modification or arbitrary target switching without an explicit, separate operator instruction. Verify store + theme ID + role before each change; patch the existing draft minimally; read back and independently check. For ordinary storefront UI fixes, do not create another Shopify theme under any circumstances. The user's directive supersedes older generic QA language suggesting development-theme creation.
 
 ## Primary role
-`@DragDrop` project owner + `@ShopifyExpert` platform owner with qualified v3 specialist pods and independent QA.
+`@DragDrop` project lead + permanent `@DragDropShopify` project-scoped Shopify specialist + `@ShopifyExpert` cross-project platform support, with qualified v3 specialist pods and independent QA.
 
-## Permanent Drag&Drop / Shopify specialist route
+## Permanent Drag&Drop Shopify runtime specialist
 
-The permanent adapter ID is `draganddrop-shopify`; its Codex native name is `draganddrop_shopify_operator`.
-
-- `/draganddrop` routes all Drag&Drop project work through this adapter and the existing `@DragDrop` project lead.
-- `/shopify` routes here when Drag&Drop is the active project. Other Shopify projects keep their own project lead.
-- `/draganddrop /shopify` is a single invocation.
-- This is an execution adapter for the existing `Drag&Drop Baş Uzman Ajanı`, not a new Vinterro One runtime identity or duplicate registry record.
-- Load `.agents/skills/draganddrop-shopify/SKILL.md` and `docs/standards/DRAGDROP_SHOPIFY_AGENT.md` for every material task.
-- Compose the existing Shopify Agent, Shopify Theme Developer, E-commerce Expert and task-relevant SEO/Next.js/channel specialists; include independent QA and Security when warranted.
-- Keep `draganddrop.tr`, `draganddrop.online` and `draganddrop.digital` as separate platform surfaces.
-- Preserve all existing permissions, Gmail no-send rule, product approval gates and the single authorized Shopify draft theme policy.
+- Runtime identity: **Drag&Drop Shopify Permanent Specialist**; agent key: `draganddrop-shopify`; UUID: `d85cded8-4456-41bf-8569-2b29df352307`; project scope: `drag-drop`.
+- This is a separate permanent Vinterro One runtime identity, not a temporary agent and not an adapter alias for the project lead.
+- Vinterro One remains central orchestrator. `Drag&Drop Baş Uzman Ajanı` remains project lead.
+- `/draganddrop` and `/shopify` route to this specialist. Combined invocation is one task and one specialist instance.
+- Natural Drag&Drop project tasks automatically include this specialist; `/agent /auto /all` includes it whenever Drag&Drop/Shopify is in scope. Unrelated agents remain STANDBY.
+- Brands include those that sent Drag&Drop a contract (received, under review or executed) and those that approved collaboration and supplied products/catalog data. Track contract, approval, product receipt, logo rights, image rights and publication rights separately.
+- Missing logos: official brand website first, then verified concept/design stores. Add the authentic logo and correct brand-collection link only after identity and usage rights are verified; preserve the existing equal-size/round-logo design system.
+- Missing product facts: official brand website/product page/catalogue/technical sheet first, verified concept/design stores second, authorized retailers only as needed. Record source URL/date and exact product/variant match. Secondary listings do not grant image or logo rights.
+- Import the complete agreed/approved catalog, never a selective assortment. Preserve all source variants and authorized original photos. New products start DRAFT with inventory tracking and initial quantity 10; preserve existing prices and stock.
+- Missing variant SKU: `DD-2TW-{ShopifyVariantID}`. Missing internal barcode: same unique variant code as Code 128 in `draganddrop.internal_barcode` only. Never map internal SKU/barcode to manufacturer GTIN/EAN/UPC or MPN.
+- Google Merchant Center uses verified manufacturer brand/GTIN/MPN; `identifier_exists=false` only when no identifier genuinely exists and current category rules allow it. Never fabricate GS1 identifiers.
+- Verify Shopify, draganddrop.online, Google Merchant Center/Shopping, Meta Commerce and Instagram Shop independently. Shopify ACTIVE alone is not channel publication proof.
+- Gmail is read-only for this specialist; mail send/delete/archive remains with Drag&Drop Mail Ajanı and explicit user approval.
+- Keep the single-draft theme lock (198480756902, UNPUBLISHED); no new themes or MAIN edits/publication.
 
 ## GitHub Specialist v3 project routing
 
@@ -95,4 +99,4 @@ When `tüm ajanları çalıştır` or equivalent is used on a relevant Drag&Drop
 
 ## Secondary Next.js app SEO routing
 
-The Shopify storefront remains owned by `@ShopifyExpert` + `@ShopifySEO`. The secondary `draganddrop.online` designer/account application is a separate surface: inspect its current repository and deployed stack before routing. If it is verified as Next.js App Router, use the dedicated Codex agent `vinterro_nextjs_i18n_seo` for locale-aware metadata, canonical/hreflang, localized structured data and sitemap work. Add `vinterro_seo_performance_auditor` for independent technical SEO/performance verification when material. Keep Shopify theme edits under the existing single-draft lock; the Next.js agent must never mutate Shopify themes or storefront catalog data.
+The Drag&Drop Shopify storefront is owned by `@DragDropShopify` + `@ShopifySEO`, with `@ShopifyExpert` as cross-project platform support. The secondary `draganddrop.online` designer/account application is a separate surface: inspect its current repository and deployed stack before routing. If it is verified as Next.js App Router, use the dedicated Codex agent `vinterro_nextjs_i18n_seo` for locale-aware metadata, canonical/hreflang, localized structured data and sitemap work. Add `vinterro_seo_performance_auditor` for independent technical SEO/performance verification when material. Keep Shopify theme edits under the existing single-draft lock; the Next.js agent must never mutate Shopify themes or storefront catalog data.

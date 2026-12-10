@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, stat } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -20,13 +20,25 @@ export async function installVinterroCodex({ home = homedir(), sourceRoot = repo
   }
 
   for (const file of (await readdir(sourceAgents)).filter((name) => name.endsWith(".toml")).sort()) {
+    const source = path.join(sourceAgents, file);
     const destination = path.join(targetAgents, file);
-    let exists = false;
-    try { await stat(destination); exists = true; }
+    const sourceContent = await readFile(source, "utf8");
+    let existingContent = null;
+    try { existingContent = await readFile(destination, "utf8"); }
     catch (error) { if (error.code !== "ENOENT") throw error; }
-    if (exists) results.push({ path: destination, status: "skipped-existing" });
-    else {
-      if (!dryRun) await cp(path.join(sourceAgents, file), destination);
+
+    if (existingContent !== null) {
+      const managedDragDropAgent = file === "draganddrop-shopify.toml"
+        && existingContent.includes("draganddrop-shopify")
+        && existingContent.includes("Vinterro One");
+      if (managedDragDropAgent && existingContent !== sourceContent) {
+        if (!dryRun) await writeFile(destination, sourceContent, "utf8");
+        results.push({ path: destination, status: dryRun ? "would-update-managed" : "updated-managed" });
+      } else {
+        results.push({ path: destination, status: existingContent === sourceContent ? "already-current" : "skipped-existing" });
+      }
+    } else {
+      if (!dryRun) await cp(source, destination);
       results.push({ path: destination, status: dryRun ? "would-install" : "installed" });
     }
   }
