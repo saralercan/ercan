@@ -14,7 +14,7 @@ Load in this order:
 6. `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html` — mandatory for warm brand/partner replies and all existing-thread correspondence
 7. `docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html` — use only for legacy/customer-service flows that explicitly require its CTA layout; never use it instead of the approved warm-reply shell
 8. `docs/standards/MAIL_ENGINEERING.md`
-8. this task's Gmail thread and current Drag&Drop evidence
+9. this task's Gmail thread and current Drag&Drop evidence
 
 ## Runtime aliases
 
