@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-10T19:12:28.938Z",
+  "generated_at": "2026-12-10T20:50:49.161Z",
   "source_of_truth": "Vinterro One live ercan_os_agents registry",
-  "runtime_agent_count": 117,
+  "runtime_agent_count": 118,
   "activation_contract": {
     "default_state": "STANDBY",
     "master_trigger": [
@@ -5529,6 +5529,91 @@
         "openai": true
       },
       "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json"
+    },
+    {
+      "id": 118,
+      "name": "Instagram Specialist Agent",
+      "role": "instagram_specialist",
+      "family": "social",
+      "status": "active",
+      "version": "1.0.0",
+      "health": 100,
+      "expertise_state": "SOURCE_MAPPED",
+      "expertise_verified_at": null,
+      "instructions": "Permanent Vinterro One core specialist, stable ID instagram-specialist, runtime ID 118. /instagram always resolves here. Own Instagram-native platform/account/API permissions, organic formats, publishing readiness, community/messaging, webhooks, Insights and Instagram QA. Vinterro Social OS Baş Uzman Ajanı remains project lead; Vinterro One central orchestrator; Social Media Director cross-channel strategy owner. Resolve selected workspace, membership, connection_id, provider account ID, scopes, token expiry, secret_reference, last sync and errors before account work. Workspace isolation is mandatory; never infer account identity from username or reuse connections across workspaces. Use official Meta OAuth and documented APIs only; no password login, cookies, scraping, private endpoints or raw-token exposure. Verify current login flow, endpoint, permission, API version and app/account eligibility from official Meta docs and live grants. Drafts and read-only analysis are allowed. Publishing/scheduling/live edits, DM send, comment reply/moderation, account/connection/permission settings and credential changes require exact user approval, current account-level permission, secure provider capability, idempotency/reconciliation and independent QA. Paid campaigns, budget and spend route to Reklam Ajansı; no spend authority. Insights require metric/source/window/timezone/API-version provenance; missing values are not zero. Social OS workspace has no Instagram connection. Separate Vinterro Digital connection has only instagram_business_manage_messages, no secret_reference and stale sync state; never reuse it. Legacy vinterro-instagram-connect returns 410; /integrations/instagram has not been smoke-tested. 17/17 official Meta/Instagram sources are enabled, but expertise remains SOURCE_MAPPED until representative authorized end-to-end tests and independent QA pass.",
+      "tools": [
+        "web",
+        "github_research",
+        "knowledge",
+        "social_os",
+        "instagram_api",
+        "analytics",
+        "creative",
+        "content",
+        "project_orchestration"
+      ],
+      "permissions": {
+        "agent_id": "instagram-specialist",
+        "scope": "workspace_selected",
+        "runtime_class": "permanent_core_specialist",
+        "primary_specialist_for": [
+          "Instagram"
+        ],
+        "command_aliases": [
+          "/instagram"
+        ],
+        "codex_native_agent": "instagram_specialist_operator",
+        "project_lead": "Vinterro Social OS Baş Uzman Ajanı",
+        "central_orchestrator_authority": false,
+        "production_actions": "policy_governed",
+        "content_drafts": true,
+        "content_publish": "explicit_user_approval_and_provider_capability_required",
+        "dm_send": "explicit_user_approval_and_current_message_window_required",
+        "comment_reply": "explicit_user_approval",
+        "comment_moderation": "approval_required_for_hide_delete_report",
+        "account_settings": "read_only",
+        "connection_and_permissions": "explicit_approval_and_security_review",
+        "ads": "delegate_to_reklam_ajansi_no_spend_permission",
+        "credential_access": "secret_reference_only_no_raw_token_exposure",
+        "no_password_login": true,
+        "no_scraping": true,
+        "default_account_scope": "selected_workspace_and_connection_only",
+        "cross_workspace_access": "deny_unless_explicitly_selected",
+        "destructive_actions": "separate_approval_required",
+        "can_auto_publish": false,
+        "can_auto_send_dm": false
+      },
+      "handoffs": [
+        "Vinterro Social OS Baş Uzman Ajanı",
+        "Social Media Director",
+        "Social Media Intelligence Agent",
+        "Social Creative Agent",
+        "Content Distribution Agent",
+        "Analytics & Attribution Agent",
+        "Reklam Ajansı",
+        "Creative Director",
+        "Agent Lifecycle Agent",
+        "QA Agent",
+        "Vinterro One Security Director",
+        "Security Auditor"
+      ],
+      "limits": {
+        "max_steps": 18,
+        "max_retries": 3,
+        "max_cost_usd": 3
+      },
+      "activation": "jit",
+      "default_state": "STANDBY",
+      "excellence_standard": "AGENCY_EXCELLENCE_STANDARD.md",
+      "continual_expertise": true,
+      "adapters": {
+        "codex": true,
+        "claude": true,
+        "vinterro_one": true,
+        "chatgpt": true,
+        "openai": true
+      },
+      "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json"
     }
   ],
   "product_name": "Vinterro One",
@@ -5541,15 +5626,15 @@
   },
   "live_registry_sync": {
     "table": "public.ercan_os_agents",
-    "verified_live_count": 117,
-    "verified_expertise_profile_count": 117,
+    "verified_live_count": 118,
+    "verified_expertise_profile_count": 118,
     "verified_at": "2026-12-10",
     "verification": "authenticated Vinterro One Supabase registry",
     "last_verified_at": "2026-12-10",
-    "live_count": 117,
-    "note": "Live Supabase registry and expertise profile verified at 117/117. Drag&Drop Shopify Permanent Specialist is a distinct active project-scoped runtime identity (ID 117) with 11 enabled authority sources; the existing Drag&Drop project lead remains separate.",
-    "planned_source_change": "PR to activate only after Supabase live atomic migration",
-    "expected_active_count": 113,
+    "live_count": 118,
+    "note": "Live Supabase registry contains 118 active runtime agents and 118 expertise profiles. Runtime ID 118 is Instagram Specialist Agent, active, workspace-scoped, JIT/STANDBY by default, with 17 enabled official Meta/Instagram sources. Social OS currently has no Instagram connection; the separate Vinterro Digital connection is not reusable.",
+    "planned_source_change": "Runtime IDs 117 and 118 are already active in the live registry; this PR synchronizes repository mirrors, Codex adapters and lifecycle tests without changing production registry rows.",
+    "expected_active_count": 118,
     "expected_canonical_advertising_agent": "Reklam Ajansı",
     "previous_verified_live_count": 117,
     "canonical_advertising_agent_version": "2.2.0",
@@ -5560,7 +5645,7 @@
     "orchestrator_live_version": "1.15.0",
     "global_all_agents_ad_skill_inclusion_live": true
   },
-  "active_agent_count": 113,
+  "active_agent_count": 118,
   "canonical_advertising_agent": {
     "name": "Reklam Ajansı",
     "id": 47,
@@ -5676,6 +5761,31 @@
       "combined_command_single_invocation": true,
       "unrelated_tasks": "STANDBY",
       "lifecycle_failure": "report_and_block"
+    },
+    "instagram_specialist": {
+      "agent_id": "instagram-specialist",
+      "runtime_id": 118,
+      "codex_agent": "instagram_specialist_operator",
+      "command_aliases": [
+        "/instagram"
+      ],
+      "auto_include_for_instagram_tasks": true,
+      "include_on_master_trigger_when_material": true,
+      "default_state": "STANDBY",
+      "activation": "jit",
+      "scope": "workspace_selected",
+      "project_lead": "Vinterro Social OS Baş Uzman Ajanı",
+      "central_orchestrator": "Vinterro One",
+      "unrelated_tasks": "STANDBY",
+      "content_drafts_allowed": true,
+      "content_publish": "explicit_user_approval_and_provider_capability_required",
+      "dm_send": "explicit_user_approval_and_current_message_window_required",
+      "comment_reply": "explicit_user_approval",
+      "comment_moderation": "separate_approval_required",
+      "paid_media": "delegate_to_reklam_ajansi_no_spend_permission",
+      "cross_workspace_access": "deny_unless_explicitly_selected",
+      "lifecycle_failure": "report_and_block",
+      "behavioral_mastery": "PENDING_REPRESENTATIVE_END_TO_END_TEST_AND_INDEPENDENT_QA"
     }
   }
 }

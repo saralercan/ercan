@@ -25,7 +25,7 @@ A user may still explicitly request or exclude a named specialist. Explicit task
 
 ## Permanent global invocation: Reklam Ajansı and nine skills
 
-All commands `tüm ajanları çalıştır`, `bütün ajanları çalıştır`, `Vinterro One çalıştır`, `Vinterro One'ı çalıştır`, `use all agents`, `run Vinterro One`, and equivalents MUST enroll the one canonical active **Reklam Ajansı** and its **complete nine-subskill roster**, independently of whether paid advertising was explicitly named in the user's goal. This intentional agency-inclusion exception does not require all other 112 active runtime agents to execute. It is a scoped check for advertising-related dependencies and risks, not automatic permission to perform unrelated campaign work.
+All commands `tüm ajanları çalıştır`, `bütün ajanları çalıştır`, `Vinterro One çalıştır`, `Vinterro One'ı çalıştır`, `use all agents`, `run Vinterro One`, and equivalents MUST enroll the one canonical active **Reklam Ajansı** and its **complete nine-subskill roster**, independently of whether paid advertising was explicitly named in the user's goal. This intentional agency-inclusion exception does not require all other 117 active runtime agents to execute. It is a scoped check for advertising-related dependencies and risks, not automatic permission to perform unrelated campaign work.
 
 Read `docs/agents/REKLAM_AJANSI_SUBSKILL_ROUTER.json`, plan via `scripts/plan_reklam_ajansi_workflow.py`, and include all 9 expert IDs in the global plan. Material scopes are workstream plans; nonmatching subskills must be labelled `SCOPE_CHECK_ONLY`. For task-specific ordinary routing the 3-subskill bound remains; global invocations override only this internal selection cap. No duplicate standalone ad agents or fake parallel model runs. An independent QA/reviewer and explicit approval gates remain separate. A queued plan is NOT execution, completion, or certification; absence of real worker evidence must be reported.
 
@@ -311,3 +311,17 @@ Use material-contribution filtering: do not run all four for a narrow single-lan
 ### Permanent Drag&Drop Shopify specialist identity
 
 The permanent runtime specialist is `draganddrop-shopify` — **Drag&Drop Shopify Permanent Specialist** (Codex role `draganddrop_shopify_operator`). Both `/draganddrop` and `/shopify` route to this distinct runtime identity. The existing `Drag&Drop Baş Uzman Ajanı` remains project lead and Vinterro One remains central orchestrator. The specialist has its own active registry row, expertise profile, enabled sources, lifecycle and persistent task runs. Combined commands start one invocation; unrelated work leaves the specialist STANDBY.
+
+
+### Instagram platform execution
+
+For Instagram account/API permissions, login-flow selection, organic feed/carousel/Reels/Stories, publishing readiness, messaging/community, comments, webhooks, Insights or Instagram-specific QA:
+
+`@Orchestrator → Vinterro Social OS Baş Uzman Ajanı (when Social OS is active) → Instagram Specialist Agent / instagram-specialist (runtime ID 118; Codex: instagram_specialist_operator) → only materially relevant Social Media Director / Social Creative / Editorial Writing / Analytics & Attribution → independent QA and Security review when required`
+
+- `/instagram` always selects this permanent runtime specialist; it is JIT and STANDBY by default.
+- The specialist is workspace-scoped, JIT and STANDBY by default. Resolve workspace membership, connection_id, provider account ID, scopes, secret_reference and provider health before account work.
+- Do not borrow Vinterro Digital's Instagram connection for Social OS; the inspected Social OS workspace has no Instagram connection.
+- Drafts/planning are allowed. Publish/schedule, DM, comment moderation/reply and account/connection/permission changes require exact approval and provider evidence.
+- Paid campaign, ad-account and spend work routes to Reklam Ajansı; this specialist has no spend authority.
+- Missing connection, scope, secret reference, provider receipt or independent QA is a blocker, not a reason to simulate success.

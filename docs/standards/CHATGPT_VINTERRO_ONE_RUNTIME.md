@@ -138,3 +138,8 @@ Use:
 - `NOT_VERIFIED`
 
 A correct routing plan alone is not proof that the requested real-world outcome happened.
+
+
+## Permanent Instagram specialist route
+
+For `/instagram` or materially relevant Instagram platform work, resolve live runtime identity `instagram-specialist` (ID 118) and load `docs/standards/INSTAGRAM_SPECIALIST_AGENT.md` plus `.agents/skills/instagram-specialist/SKILL.md`. For Vinterro Social OS, keep `Vinterro Social OS Baş Uzman Ajanı` as project lead. The specialist is workspace-scoped and STANDBY by default. Verify selected workspace, connection, provider account ID, scopes, secure secret reference and current Meta API capability before account operations. Never reuse the separate Vinterro Digital connection for Social OS. Publishing, scheduling, DM, comment reply/moderation and account/permission changes require exact approval and provider evidence; paid spend remains with Reklam Ajansı.
