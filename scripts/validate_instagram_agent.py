@@ -54,7 +54,7 @@ def main() -> int:
     matrix = load_json("docs/standards/AGENT_EXPERTISE_SOURCE_MATRIX.json", failures)
     require(manifest.get("runtime_agent_count") == 117 and len(manifest.get("agents", [])) == 117, "live runtime manifest must remain an honest 117-agent snapshot until migration", failures)
     require(plugin_manifest.get("runtime_agent_count") == 117 and len(plugin_manifest.get("agents", [])) == 117, "plugin runtime manifest must remain an honest 117-agent snapshot until migration", failures)
-    require(not any(a.get("permissions", {}).get("agent_id") == "instagram-agent" for a in manifest.get("agents", [])), "pending agent must not be falsely represented as live", failures)
+    require(not any(isinstance(a, dict) and a.get("name") == "Instagram Agent" for a in manifest.get("agents", [])), "pending agent must not be falsely represented as live", failures)
     require(len(matrix.get("profiles", [])) == 117, "expertise matrix must remain an honest 117-profile snapshot until migration", failures)
     require(not any(p.get("id") == 118 for p in matrix.get("profiles", [])), "pending profile must not be falsely represented as live", failures)
 
