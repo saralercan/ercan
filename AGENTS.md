@@ -48,8 +48,8 @@ These are **mandatory dispatch/planning obligations**, not proof of nine concurr
 - `@Orchestrator` — manager/control plane; owns routing, task state, final synthesis and completion decision.
 - `@UpstreamIntelligence` — GitHub/open-source discovery specialist; broad discovery, dedupe and candidate qualification → `docs/standards/UPSTREAM_INTELLIGENCE.md` + `.agents/skills/upstream-intelligence-scan/SKILL.md`.
 - GitHub Specialist Expansion v3 stable identities for web/app/social/SEO/Meta/branding are registered in `docs/standards/AGENT_REGISTRY.md` and governed by `docs/standards/GITHUB_SPECIALIST_EXPANSION_V3.md`.
-- `@DragDrop` — Shopify/e-commerce project agent → `projects/dragdrop/AGENTS.md`.
-- `@DragDropShopify` / `draganddrop-shopify` — permanent Drag&Drop Shopify execution adapter → `.agents/skills/draganddrop-shopify/SKILL.md` + `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`; maps to the existing `@DragDrop` runtime owner, not a new runtime identity.
+- `@DragDrop` — Drag&Drop project lead and final project owner → `projects/dragdrop/AGENTS.md`.
+- `@DragDropShopify` / `draganddrop-shopify` — distinct permanent Vinterro One core specialist (runtime ID 117) for Drag&Drop/Shopify → `.agents/skills/draganddrop-shopify/SKILL.md` + `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`.
 - `@VinterroDigital` — agency/brand/web/social project agent → `projects/vinterro-digital/AGENTS.md`.
 - `@SalesIntelligence` / `Sales Intelligence Agent` / `Satış İstihbarat Ajanı` — Vinterro Digital company/prospect intelligence, public-business enrichment, missing/broken website opportunity audit, account-level dedupe, qualification/scoring and outreach-ready evidence handoff → `docs/standards/VINTERRO_SALES_INTELLIGENCE_AGENT.md` + `.agents/skills/sales-intelligence-discovery/SKILL.md`.
 - `@AyvalıkVibes` — editorial/local/social/WordPress project agent → `projects/ayvalik-vibes/AGENTS.md`.
@@ -61,11 +61,13 @@ Future specialist agents inherit this contract automatically. Stable routing ide
 
 ## Permanent Drag&Drop / Shopify command route
 
-**MANDATORY:** `/draganddrop` always routes through the `draganddrop_shopify_operator` Codex adapter and the existing `@DragDrop` project lead. `/shopify` routes to the same adapter when the active project is Drag&Drop; for another explicitly named Shopify project, preserve that project's lead and use the general Shopify specialist. `/draganddrop /shopify` is one task and one adapter invocation, never duplicate work.
+**MANDATORY:** `/draganddrop` and `/shopify` always resolve to the distinct permanent Vinterro One runtime agent `draganddrop-shopify` / `Drag&Drop Shopify Permanent Specialist` (Codex role `draganddrop_shopify_operator`). The combined command is one task and one agent invocation.
 
-The canonical adapter ID is `draganddrop-shopify`. It is an execution/routing alias, **not a new Vinterro One runtime identity**. The existing `Drag&Drop Baş Uzman Ajanı` remains the sole project lead. Coordinate existing `Shopify Agent`, `Shopify Theme Developer`, `E-commerce Expert Agent`, relevant SEO/Next.js/channel specialists and independent QA/Security agents only when they have distinct material contributions. Do not add a duplicate runtime registry row.
+The existing `Drag&Drop Baş Uzman Ajanı` remains project lead; Vinterro One remains central orchestrator. The specialist has its own registry row, expertise profile, sources, lifecycle and persistent task history. It is not an alias for the project lead and does not inherit central orchestration authority.
 
-The route must load `.agents/skills/draganddrop-shopify/SKILL.md`, `docs/standards/DRAGDROP_SHOPIFY_AGENT.md` and `projects/dragdrop/AGENTS.md`. Preserve the project boundary: `draganddrop.tr` is Shopify, `draganddrop.online` is a separate Next.js application, and `draganddrop.digital` is a separate WordPress site. Preserve the existing single-draft theme lock and all project-specific approval gates.
+Automatically include this specialist for materially relevant Drag&Drop/Shopify tasks, including `/agent /auto /all`; unrelated tasks leave it STANDBY. Verify its active live registry row, profile, sources, Codex role and command routes before execution. Missing/disabled/broken state is a lifecycle BLOCKER.
+
+Load `.agents/skills/draganddrop-shopify/SKILL.md`, `docs/standards/DRAGDROP_SHOPIFY_AGENT.md` and `projects/dragdrop/AGENTS.md`. Coordinate only materially relevant Shopify, commerce, brand/mail, SEO, Next.js, Neon, security and independent QA specialists. Keep `draganddrop.tr` (Shopify), `draganddrop.online` (Next.js) and `draganddrop.digital` (WordPress) separate. Preserve Gmail read-only, publication approvals and the single-draft theme lock.
 
 For all relevant Vinterro One invocations, select the complete non-redundant pod with independent QA. A planned route, registry label or scheduled tick is not proof of agent execution; report actual worker/provider receipts and direct verification evidence only.
 
@@ -133,31 +135,25 @@ Any task involving **Drag&Drop customer, designer, brand or partner email**, inc
 
 1. `.agents/skills/dragdrop-mail-agent/SKILL.md`
 2. `docs/standards/DRAGDROP_MAIL_AGENT.md`
-3. `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html` for warm brand/partner replies and existing-thread correspondence
-4. `docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html` only for legacy/customer-service flows that explicitly require its CTA layout
-5. `projects/dragdrop/AGENTS.md`
+3. `docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html`
+4. `projects/dragdrop/AGENTS.md`
 5. `docs/evals/DRAGDROP_MAIL_AGENT_REGRESSION.md` when send/thread QA or regression is material.
 
 Hard rules:
 - locked sender: `Drag&Drop <info@draganddrop.tr>`;
 - existing conversations are replied to in the same Gmail thread using the real inbound Gmail message id as `reply_message_id`;
 - production reply send requires explicit user approval;
-- no Drag&Drop test or production email may be sent until the user explicitly approves that exact recipient and message;
-- for warm brand/partner replies, no personal sender name or personal sign-off is allowed; the corporate Drag&Drop footer is the only signature;
-- the full official catalogue and all variants are imported; brands do not need to prepare a limited selection and may choose activation in their panel;
-- shipping/dispatch costs are borne by the brand unless the user explicitly authorizes a specific exception;
-- validate warm-reply HTML with `scripts/validate_dragdrop_reply_html.py`.
 - post-send verification must confirm SENT, raw From, empty BCC and thread integrity;
 - canonical designer/brand product workbook is `DragDrop_Standart_Urun_Yukleme_Sablonu.xlsx`;
 - product images are requested separately through Google Drive or WeTransfer;
 - never claim arbitrary XML import support when current evidence shows it is unsupported.
 - Türkiye merkezli marka/tasarımcı iletişiminde varsayılan dil Türkçedir; İngilizce ancak muhatap açıkça İngilizce iletişim kuruyorsa veya yabancı muhatap olduğu doğrulanmışsa kullanılır.
 - customer-facing copy must read like a real Drag&Drop agency/customer-service employee: human, concise, context-aware and commercially precise; generic AI phrasing, process theater and template-heavy filler fail QA.
-- warm brand/partner replies MUST be rendered from `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html`; cold first-touch remains on `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html`; do not rebuild either wrapper from memory.
+- the canonical HTML wrapper/footer MUST be rendered from `docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html`; do not rebuild a near-match from memory.
 - all HTML CTA buttons use the locked outlined-badge system: white background, thin `#d7dfd8` border, about 12px radius, small outlined badge/icon area on the left, strong CTA label plus `→` on the right.
 - B2B CTA is `B2B | Kurumsal Siparişler →` linking to `https://www.draganddrop.tr/pages/kurumsal-siparisler`; designer-panel CTA is `PANEL | Tasarımcı Paneli →` linking to `https://draganddrop.online/designer/dashboard`.
 - body copy does not add `Sevgiler, Drag&Drop`; the body flows directly into the locked footer.
-- `bana örnek gönder` means prepare and show the exact production candidate preview; do not send a test to `ercansaral@gmail.com` or the real customer until the user explicitly approves that exact message. A test-send approval never authorizes a real-customer send.
+- `bana örnek gönder` means send the exact production candidate to `ercansaral@gmail.com` from `Drag&Drop <info@draganddrop.tr>`, then verify SENT/raw From; it is never approval to send the real customer.
 
 For a relevant Drag&Drop mail/customer task, the master trigger `tüm ajanları çalıştır` (and equivalents) MUST include Drag&Drop Baş Uzman Ajanı, Drag&Drop Müşteri Temsilcisi Ajanı and Drag&Drop Mail Ajanı in the qualified ACTIVE pod, plus independent MailQA/reviewer for send-sensitive work.
 
@@ -484,8 +480,6 @@ Projects may call the reusable workflows in `.github/workflows/` as a baseline, 
 Vinterro Digital first-touch/outreach MUST use `docs/standards/VINTERRO_OUTREACH_CANONICAL_TEMPLATE.html` as the only outreach shell. This is the locked source for the user-approved reference `ÖRNEK — Vinterro Digital | GERÇEK GÖNDERİDEN ALINAN ŞABLON`. Trigger aliases include `Vinterro outreach ajanını çalıştır`, `vinterro.outreach ajanını çalıştır`, `interro outreach ajanını çalıştır`, and equivalent first-touch requests.
 
 Drag&Drop cold outreach MUST use `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html`, which is the brand adaptation of the same geometry. No agent may choose, infer or rebuild an alternate outreach wrapper. MailQA must fail template drift before send.
-
-Drag&Drop warm replies and existing-thread brand/customer correspondence MUST use `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html` (approved 2026-12-10). It is a separate reply-only shell: 680px, #f5f5f3 outer background, white bordered card, Arial/Helvetica, two #e31b23 dividers and the corporate Drag&Drop footer. No personal sender name/signature is permitted. Replace only the greeting/body slots and run `scripts/validate_dragdrop_reply_html.py`. All Drag&Drop outbound messages require explicit user approval for the exact recipient and message. Import the full official catalogue and variants; do not ask brands to prepare a limited selection; brands may choose activation in their panel. Shipping costs are borne by the brand. Keep Vinterro Digital mail rules and signatures separate.
 
 
 ## Vinterro Digital live first-touch release gate — 2026-10-09
