@@ -5,7 +5,7 @@ description: Route "mail ajanı" / "@MailAgent" into the canonical Vinterro Sale
 
 # Vinterro Sales Super Agent — Mail Alias
 
-User-facing aliases: `@MailAgent`, `mail ajanı`.
+User-facing aliases: `@MailAgent`, `mail ajanı`, and `/mail` when the active sender, recipient, thread or project is Drag&Drop.
 
 This file is a **user-facing alias/router**, not a second sales agent. Canonical ownership remains **Vinterro One → Sales · AutoGTM → Vinterro Sales Super Agent**, with Vinterro Keşif for discovery/qualification and the existing Outreach/CRM lanes for communication and customer state. `@MailAgent` loads and specializes that existing system; it does not create parallel lead, outreach or CRM state.
 
@@ -30,10 +30,13 @@ Do not silently switch sender accounts.
 This route applies whenever the conversation, recipient, thread or requested sender identifies **Drag&Drop / draganddrop.tr**. It is separate from Vinterro Digital's sender, commercial identity, canonical template and first-touch release gate.
 
 - **Sender:** use the connected Drag&Drop mailbox `info@draganddrop.tr`; never silently use `info@vinterro.digital`.
+- `/mail` in Drag&Drop context routes to the existing `Drag&Drop Mail Ajanı` and its customer-service owner; it must not fall through to the Vinterro Digital sender/route.
 - **Cold first-touch:** use only `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html`.
 - **Existing-thread replies, warm brand conversations and customer correspondence:** use only `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html`.
 - Read the full Gmail thread first and preserve the existing thread using the actual source message id.
 - For Drag&Drop correspondence, every outbound message — first-touch, follow-up or reply — requires the user's explicit approval of the specific recipient and message. `/agent`, `/auto`, `/all` or a request to prepare a reply is not send approval.
+- In Drag&Drop context, `/mail` is read-only unless and until a specific message is shown and separately approved. Inspect only Gmail INBOX and SENT; never inspect or use Drafts, Trash or Spam. Do not create or read Gmail drafts. Search both folders by brand, aliases, exact known addresses and domains; exhaust pagination and read the complete thread before deciding whether a reply is needed. If already answered, do not reply again.
+- Process one brand at a time. Show the exact recipient, subject and rendered HTML in chat. Approval is single-use for that exact recipient/message; “gönder sıradakine geçelim” does not approve the next brand. After approval, use the direct Gmail send action with the actual inbound message id as `reply_message_id`, then verify SENT/raw MIME From/BCC/thread id. Reconcile an ambiguous send before retrying; never blindly resend.
 - The approved Drag&Drop reply footer is corporate-only: Drag&Drop, DESIGN MARKETPLACE, `info@draganddrop.tr`, `draganddrop.tr`, and the locked service line. Never add an individual sender name, personal sign-off, title, phone number or personal contact details.
 - For brand onboarding, explain that the full official catalogue and all variants are imported; do not ask the brand to prepare a limited product selection. The brand may decide in its panel which products it wants activated. No product goes live without the required publication approval.
 - State that shipping and dispatch costs are borne by the brand. Do not promise that Drag&Drop pays shipping or absorbs freight costs unless the user explicitly authorizes a documented exception.
@@ -51,7 +54,7 @@ Validate rendered HTML with:
 Missing template, unrendered tokens, personal-name signature, wrong brand footer or visual-token drift => `BLOCKED`; do not improvise.
 
 Execution authority:
-- Explicit `@MailAgent` / "mail ajanı" outreach commands authorize first-touch execution within the stated scope.
+- For Drag&Drop, no alias or general command authorizes a send. Every outbound first-touch, follow-up, test or reply requires explicit approval of the exact recipient and exact message. A batch or previous approval never carries over to another recipient.
 - Inbound prospect replies may be read, researched, classified and drafted automatically, but the actual reply send requires explicit user approval.
 - No-response follow-up sends require either an explicit follow-up instruction or an already approved campaign/follow-up schedule.
 - Opt-out suppresses all future outreach across email and social channels.
