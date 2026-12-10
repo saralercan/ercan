@@ -56,3 +56,11 @@ These are acceptance definitions, not claimed behavioral passes. A structural va
 ## Evidence required for behavioral PASS
 
 Retain task/run ID, selected runtime UUIDs, source URLs, rights states, product/variant IDs, before/after values, provider receipts, channel evidence, independent reviewer and final release-gate state.
+
+## B2B brand directory and theme-lock regression
+
+33. The canonical brand directory is Shopify `/pages/b2b-markalar`, page ID `gid://shopify/Page/705076986022`, template suffix `b2b-markalar`.
+34. `/pages/tasarimcilar` is a separate designer directory; its record/logo count must never be reported as the B2B brand directory count.
+35. The B2B directory source files are `templates/page.b2b-markalar.json`, `sections/dd-b2b-brand-directory.liquid`, `snippets/dd-b2b-brand-source.liquid` and `assets/dd-b2b-brand-sync-20261030.js`.
+36. Reconcile vendor sources, static listed brands, extra brand records and logo registry; re-read them before each run and do not assume the static array is the complete directory.
+37. If locked theme ID `198480756902` is absent, fail closed. Do not write to MAIN `200652587174` or UNPUBLISHED `200279326886` without explicit user authorization and an updated canonical theme lock.
