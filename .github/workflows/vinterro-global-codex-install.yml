@@ -22,6 +22,15 @@ on:
       - "plugins/vinterro-one/skills/vinterro-one-router/references/DRAGDROP_SHOPIFY_AGENT.md"
       - ".codex/config.toml"
       - ".codex/agents/draganddrop-shopify.toml"
+      - ".agents/skills/instagram-specialist/**"
+      - "docs/standards/INSTAGRAM_SPECIALIST_AGENT.md"
+      - "projects/vinterro-social-os/**"
+      - "docs/standards/VINTERRO_PROJECT_REGISTRY.json"
+      - "docs/standards/CHATGPT_VINTERRO_ONE_RUNTIME.md"
+      - "plugins/vinterro-one/skills/vinterro-one-router/SKILL.md"
+      - "plugins/vinterro-one/skills/vinterro-one-router/references/INSTAGRAM_SPECIALIST_AGENT.md"
+      - ".codex/agents/instagram-specialist.toml"
+      - "scripts/validate_instagram_specialist_agent_routing.py"
       - "scripts/validate_draganddrop_shopify_agent_routing.py"
       - "scripts/install-vinterro-global-codex.mjs"
       - "scripts/install-vinterro-global-codex.test.mjs"
@@ -54,6 +63,15 @@ on:
       - "plugins/vinterro-one/skills/vinterro-one-router/references/DRAGDROP_SHOPIFY_AGENT.md"
       - ".codex/config.toml"
       - ".codex/agents/draganddrop-shopify.toml"
+      - ".agents/skills/instagram-specialist/**"
+      - "docs/standards/INSTAGRAM_SPECIALIST_AGENT.md"
+      - "projects/vinterro-social-os/**"
+      - "docs/standards/VINTERRO_PROJECT_REGISTRY.json"
+      - "docs/standards/CHATGPT_VINTERRO_ONE_RUNTIME.md"
+      - "plugins/vinterro-one/skills/vinterro-one-router/SKILL.md"
+      - "plugins/vinterro-one/skills/vinterro-one-router/references/INSTAGRAM_SPECIALIST_AGENT.md"
+      - ".codex/agents/instagram-specialist.toml"
+      - "scripts/validate_instagram_specialist_agent_routing.py"
       - "scripts/validate_draganddrop_shopify_agent_routing.py"
       - "scripts/install-vinterro-global-codex.mjs"
       - "scripts/install-vinterro-global-codex.test.mjs"
@@ -80,3 +98,5 @@ jobs:
         run: python3 scripts/validate_vinterro_seo_agent_routing.py
       - name: Validate permanent Drag&Drop Shopify routing
         run: python3 scripts/validate_draganddrop_shopify_agent_routing.py
+      - name: Validate permanent Instagram specialist routing
+        run: python3 scripts/validate_instagram_specialist_agent_routing.py

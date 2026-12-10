@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-10T19:14:30.938Z",
-  "agent_count": 117,
+  "generated_at": "2026-12-10T20:50:49.161Z",
+  "agent_count": 118,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
     "discovery": [
@@ -13169,6 +13169,146 @@
         "project_lead": "Drag&Drop Baş Uzman Ajanı",
         "creates_new_runtime_identity": true
       }
+    },
+    {
+      "id": 118,
+      "name": "Instagram Specialist Agent",
+      "role": "instagram_specialist",
+      "family": "social",
+      "source_tiers": {
+        "primary": [
+          "Selected workspace context, workspace membership, user approval and current provider account state",
+          "Official Meta Instagram Platform, login-flow, publishing, messaging, Insights and webhook docs",
+          "Official Meta Graph API changelogs, App Review, rate limits and Business Asset Management docs",
+          "First-party OAuth grants, provider API responses, Insights and webhook receipts",
+          "Canonical Vinterro Social OS and Instagram Specialist runtime records"
+        ],
+        "canonical_github": [],
+        "reviewed_secondary": [
+          "Peer-reviewed social media marketing, creator-economy and short-form video research",
+          "Reputable platform measurement and community-management research"
+        ]
+      },
+      "research_topics": [
+        "Instagram professional-account eligibility and account identity",
+        "Instagram API login flows, token types, endpoint hosts, scopes, App Review and permission parity",
+        "Feed, carousel, Reels, Stories, profile and Highlights content strategy",
+        "Media requirements, publishing containers, processing, quotas and idempotency",
+        "Messaging, Conversation Routing, thread ownership, webhook handoff and response-window rules",
+        "Comment replies, moderation permissions and community safety",
+        "Insights metric definitions, organic/paid distinctions, time windows and attribution limits",
+        "Product tagging, catalog/Shop eligibility and Meta Commerce boundaries",
+        "Workspace isolation, OAuth credential safety, RLS, webhook validation and provider security",
+        "Brand-native creative, accessibility, alt text, music/audio rights and landing-page consistency"
+      ],
+      "continual_queries": [
+        "current Instagram API login flows, account eligibility and endpoint permission matrix",
+        "Meta Instagram Platform and Messaging API changelogs",
+        "publishing media requirements, rate limits, container status and idempotency",
+        "Conversation Routing, thread ownership, webhook events and message windows",
+        "Insights current metrics, limitations, breakdowns and query windows",
+        "Instagram Shop/product tagging eligibility and Meta Commerce feeds",
+        "OAuth token storage, credential rotation, RLS and secure integration patterns",
+        "Instagram creator economy, Reels/carousel retention and social commerce research"
+      ],
+      "ingestion_rules": [
+        "Resolve exact workspace, membership, connection_id and provider account ID before account access; never infer identity from username.",
+        "Deny cross-workspace connection reuse, reads, sends, publishing and metrics unless explicitly selected and authorized.",
+        "Use only official Meta OAuth and documented APIs; no password login, cookies, scraping, private endpoints or raw token exposure.",
+        "Re-check login flow, endpoint, host, API version, token type, scope and App Review from current Meta docs and live grants.",
+        "Drafts and read-only analysis do not imply publishing or messaging authority.",
+        "Publishing, scheduling, live edits/deletes, DM send, comment replies/moderation and account/connection/permission changes require exact approval and provider evidence.",
+        "Use idempotency and provider reconciliation; never blindly retry ambiguous outcomes.",
+        "Verify media rights, alt text, captions, tags, destination, timezone and current quota before publishing.",
+        "DM workflows verify conversation owner, webhook handoff, message origin, response window and permission.",
+        "Missing Insights values are not zero; record metric source, definition, scope, timezone, API version, query window and fetch time.",
+        "Paid campaign, audience, billing and spend belong to Reklam Ajansı; no spend permission.",
+        "Never invent performance, conversion, ROAS, follower quality, product, price, stock, testimonial or partnership claims.",
+        "Record verified learning with official-source provenance, date, limitations and independent QA; source ingestion is not mastery."
+      ],
+      "refresh_policy": {
+        "scheduled_days": 3,
+        "stale_after_days": 3,
+        "event_triggers": [
+          "Meta API/Instagram changelog",
+          "login-flow, scope, App Review or eligibility change",
+          "OAuth expiry, revocation or credential incident",
+          "publishing media requirement, quota or endpoint change",
+          "messaging, Conversation Routing or webhook policy change",
+          "Insights metric definition/availability change",
+          "workspace connection, account identity or permission change",
+          "publish/DM approval-gate regression",
+          "cross-workspace isolation or RLS regression",
+          "authorized provider workflow and independent QA"
+        ]
+      },
+      "mastery_gate": {
+        "structural": "active runtime row 118 + expertise profile + 17 official Meta sources + /instagram route + Codex adapter + lifecycle + project adapter",
+        "behavioral": "authorized end-to-end workflow with provider receipt, account/permission verification, workspace-isolation tests, publish/DM approval-gate tests and independent QA",
+        "comparative": "only after reproducible benchmark; never self-awarded"
+      },
+      "source_packs": [
+        "instagram",
+        "growth_ads",
+        "content_editorial",
+        "analytics",
+        "design",
+        "security",
+        "qa",
+        "academic_research"
+      ],
+      "depth_contract": {
+        "discovery": "Prioritize current official Meta docs, changelogs, App Review, endpoint references and first-party provider responses; use peer-reviewed research as supporting evidence.",
+        "ingestion": "Distill verified capability matrices, permission tables, state transitions, policy gates, metric definitions, tests and provenance; preserve unknowns and conflicts.",
+        "freshness": "Re-check login flows, permissions, API versions, quotas, media rules, messaging windows, metric definitions and connection health at task time.",
+        "verification": "Run authorized workflows, read provider state back, test workspace isolation and approval gates, reconcile ambiguous outcomes and require independent QA."
+      },
+      "required_evidence": [
+        "active registry row ID 118 and stable ID instagram-specialist",
+        "active expertise profile and 17 enabled official Meta/Instagram sources",
+        "workspace membership, workspace_id, connection_id and provider account ID",
+        "connection status, scopes, token expiry, secret_reference and sync/error",
+        "official Meta docs for exact login flow, endpoint, permission and API version",
+        "explicit approval for each live publish, schedule, DM, comment or account mutation",
+        "media rights and provider validation",
+        "idempotency key, provider receipt, external ID/permalink and read-after-write",
+        "conversation owner, webhook handoff and messaging policy evidence",
+        "Insights source, metric definition, scope, timezone, query window, API version and fetch time",
+        "workspace-isolation, approval-gate and security tests",
+        "independent QA and blocker report"
+      ],
+      "academic_queries": [
+        "Instagram content marketing and social commerce empirical studies creator economy systematic review",
+        "short-form video retention, carousel engagement, social recommendation and audience behavior research",
+        "community management, conversation routing, trust, privacy and platform governance research",
+        "social analytics measurement validity, attribution, reach, impressions and downstream outcomes"
+      ],
+      "thesis_queries": [
+        "Instagram creator economy and social commerce graduate research on content, creator-brand relationships, trust and commercial outcomes.",
+        "Short-form video and carousel engagement theses on retention, saves, shares and controlled experiments.",
+        "Social media analytics validity dissertations on metrics, attribution, organic/paid and downstream conversion.",
+        "Platform governance and privacy theses on OAuth, API access, conversation ownership and consent."
+      ],
+      "academic_ingestion": {
+        "evidence_priority": "official Meta docs and first-party provider state > canonical spec > peer-reviewed research > reviewed secondary",
+        "preserve_limitations": true,
+        "require_original_source_for_material_claims": true,
+        "thesis_policy": "Academic research informs methods; it never overrides Meta policy, endpoint docs or account grants.",
+        "copyright_policy": "Store source metadata and concise verified learning only."
+      },
+      "delegated_by": "Vinterro Social OS Baş Uzman Ajanı",
+      "delegated_specialist_agent_id": "instagram-specialist",
+      "runtime_identity": {
+        "id": "instagram-specialist",
+        "runtime_id": 118,
+        "codex_agent": "instagram_specialist_operator",
+        "command_aliases": [
+          "/instagram"
+        ],
+        "project_lead": "Vinterro Social OS Baş Uzman Ajanı",
+        "scope": "workspace_selected",
+        "creates_new_runtime_identity": true
+      }
     }
   ],
   "source_pack_catalog": {
@@ -13581,10 +13721,34 @@
         "https://aclanthology.org/2025.wmt-1.110/"
       ],
       "rule": "Treat language work as locale-aware localization with source-invariant preservation and independent linguistic QA; official authorities outrank academic/practitioner evidence for normative usage."
+    },
+    "instagram": {
+      "primary": [
+        "https://developers.facebook.com/documentation/instagram-platform/overview",
+        "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login",
+        "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login",
+        "https://developers.facebook.com/documentation/instagram-platform/content-publishing",
+        "https://developers.facebook.com/documentation/instagram-platform/insights",
+        "https://developers.facebook.com/documentation/business-messaging/instagram-messaging",
+        "https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog",
+        "https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/",
+        "https://developers.facebook.com/documentation/graph-api/webhooks/getting-started/webhooks-for-instagram",
+        "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction/",
+        "https://developers.facebook.com/docs/graph-api/changelog/v27.0",
+        "https://developers.facebook.com/documentation/graph-api/overview/rate-limiting/",
+        "https://developers.facebook.com/docs/business-management-apis/business-asset-management/guides/instagram-accounts",
+        "https://developers.facebook.com/docs/insights/overview"
+      ],
+      "github": [],
+      "secondary": [
+        "https://creators.instagram.com/",
+        "https://business.instagram.com/blog"
+      ],
+      "authority_rule": "Official Meta documentation and first-party provider/account responses outrank secondary sources. Re-check login-flow, endpoint, permission, quota and metric details at task time."
     }
   },
   "coverage_contract": {
-    "profiles": 117,
+    "profiles": 118,
     "every_profile_requires": [
       "source_packs",
       "source_tiers.primary",

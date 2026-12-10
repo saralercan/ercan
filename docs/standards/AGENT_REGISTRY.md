@@ -2,11 +2,15 @@
 
 All listed agents inherit root `AGENTS.md`, `AGENCY_EXCELLENCE_STANDARD.md`, `AGENT_CONTINUAL_EXPERTISE_ENGINE.md`, their per-agent profile in `AGENT_EXPERTISE_SOURCE_MATRIX.json`, `AGENT_ENGINEERING.md`, task-relevant domain standards and their project adapter under `projects/`. Stable/JIT specialists inherit the principal-level craft, source, verification and delivery bar through their stable owners. This registry defines routing focus, not separate constitutions.
 
-## Drag&Drop Shopify execution adapter alias
+## Permanent Drag&Drop Shopify specialist
 
-`draganddrop-shopify` / Codex `draganddrop_shopify_operator` is a permanent execution adapter for the existing `Drag&Drop Baş Uzman Ajanı` project-lead identity. It owns the `/draganddrop` and Drag&Drop-scoped `/shopify` command aliases, but it is **not** an additional runtime agent and must not increase the runtime identity count. The existing Shopify Agent, Shopify Theme Developer and E-commerce Expert remain distinct specialist handoffs.
+`draganddrop-shopify` / Codex `draganddrop_shopify_operator` is the distinct permanent runtime specialist (ID 117) for `/draganddrop` and Drag&Drop-scoped `/shopify`. It is separate from `Drag&Drop Baş Uzman Ajanı`, which remains project lead.
 
-## Live runtime mirror additions — 90–116
+## Permanent Instagram specialist
+
+`instagram-specialist` / Codex `instagram_specialist_operator` is the distinct permanent runtime specialist (ID 118) for `/instagram`. It is workspace-scoped and owns Instagram-native platform/API, account permissions, organic publishing readiness, community/messaging, webhooks and Insights. For Vinterro Social OS, `Vinterro Social OS Baş Uzman Ajanı` remains project lead. Paid media remains with Reklam Ajansı.
+
+## Live runtime mirror additions — 90–118
 
 These are **production runtime identities** mirrored from the authenticated Vinterro One `ercan_os_agents` registry. They do not change the separate 52 stable routing-identity architecture. Runtime numbering here follows the canonical mirror order; the live total remains dynamic and may grow beyond 103.
 
@@ -39,12 +43,14 @@ These are **production runtime identities** mirrored from the authenticated Vint
 | 114 | Vinterro Digital Outreach Ajanı | Canonical Vinterro Digital first-touch orchestration, account-level dedupe, verified prospect context, locale routing and MailAgent handoff. |
 | 115 | Vinterro Digital Mail Ajanı | Canonical Vinterro Digital Gmail execution, locked template/sender, account-claim gate, same-thread reply integrity and post-send MailQA. |
 | 116 | Sales Intelligence Agent | Vinterro Digital company/prospect intelligence: public-business discovery/enrichment, passive missing/broken website opportunity audit, account dedupe, qualification/scoring and evidence handoff; no send authority. |
+| 117 | Drag&Drop Shopify Permanent Specialist | Distinct permanent Drag&Drop/Shopify platform specialist; `/draganddrop` and Drag&Drop-scoped `/shopify`; project lead remains Drag&Drop Baş Uzman Ajanı. |
+| 118 | Instagram Specialist Agent | Global Instagram platform specialist; `/instagram`; workspace-scoped account/API, organic publishing readiness, community/messaging, Insights and platform QA; Social OS project lead remains separate. |
 
 Mirror authority:
 - runtime membership/count: live `public.ercan_os_agents`;
 - expertise membership/count: live `public.ercan_os_agent_expertise_profiles`;
 - repository mirrors: `VINTERRO_RUNTIME_AGENT_MANIFEST.json` and `AGENT_EXPERTISE_SOURCE_MATRIX.json`;
-- repo validation must reject a regression below this synchronized 116-agent floor or loss of any of these 27 identities.
+- repo validation must reject a regression below this synchronized 118-agent floor or loss of any of these 29 identities.
 
 
 ## @Orchestrator

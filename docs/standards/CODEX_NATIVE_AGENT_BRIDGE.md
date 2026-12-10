@@ -22,6 +22,7 @@ Configured in `.codex/config.toml`:
 - `vinterro_orchestrator`
 - `vinterro_project_lead`
 - `draganddrop_shopify` — native execution role for the distinct permanent Vinterro One runtime specialist `draganddrop-shopify`
+- `instagram_specialist` — native execution role for the distinct permanent Vinterro One runtime specialist `instagram-specialist`
 - `vinterro_specialist`
 - `vinterro_researcher`
 - `vinterro_implementer`
@@ -149,3 +150,15 @@ The portable installer places these independent specialist roles in the user's g
 - Existing `Drag&Drop Baş Uzman Ajanı` remains project lead and Vinterro One remains central orchestrator.
 - This is a separate permanent runtime registry row with its own expertise profile, sources and persistent task history.
 - Verify live runtime status, profile, source set and route before work; report missing/disabled/broken state.
+
+
+## Permanent Instagram specialist runtime mapping
+
+- Runtime identity: `instagram-specialist` / `Instagram Specialist Agent` (ID 118).
+- Native Codex role: `instagram_specialist_operator`; command: `/instagram`.
+- Workspace-scoped, JIT and STANDBY by default.
+- For Vinterro Social OS, Vinterro Social OS Baş Uzman Ajanı remains project lead; Vinterro One remains orchestrator.
+- Paid media remains with Reklam Ajansı. Publishing, DM, comment and account mutations require exact approval and provider evidence.
+- Live registry row and 17 official Meta/Instagram sources already exist; this adapter adds no runtime DB row.
+- Social OS has no Instagram connection in the inspected snapshot. Never reuse Vinterro Digital's separate message-only connection. The legacy Edge Function returns 410; Integration Center replacement route is unverified.
+- Codex configuration/source registration is not proof of native execution or behavioral mastery; require provider receipts, workspace-isolation tests, approval-gate tests and independent QA.

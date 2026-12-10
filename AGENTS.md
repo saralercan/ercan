@@ -50,6 +50,7 @@ These are **mandatory dispatch/planning obligations**, not proof of nine concurr
 - GitHub Specialist Expansion v3 stable identities for web/app/social/SEO/Meta/branding are registered in `docs/standards/AGENT_REGISTRY.md` and governed by `docs/standards/GITHUB_SPECIALIST_EXPANSION_V3.md`.
 - `@DragDrop` — Drag&Drop project lead and final project owner → `projects/dragdrop/AGENTS.md`.
 - `@DragDropShopify` / `draganddrop-shopify` — distinct permanent Vinterro One core specialist (runtime ID 117) for Drag&Drop/Shopify → `.agents/skills/draganddrop-shopify/SKILL.md` + `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`.
+- `@InstagramSpecialist` / `instagram-specialist` — distinct permanent Vinterro One Instagram platform specialist (runtime ID 118) → `.agents/skills/instagram-specialist/SKILL.md` + `docs/standards/INSTAGRAM_SPECIALIST_AGENT.md`.
 - `@VinterroDigital` — agency/brand/web/social project agent → `projects/vinterro-digital/AGENTS.md`.
 - `@SalesIntelligence` / `Sales Intelligence Agent` / `Satış İstihbarat Ajanı` — Vinterro Digital company/prospect intelligence, public-business enrichment, missing/broken website opportunity audit, account-level dedupe, qualification/scoring and outreach-ready evidence handoff → `docs/standards/VINTERRO_SALES_INTELLIGENCE_AGENT.md` + `.agents/skills/sales-intelligence-discovery/SKILL.md`.
 - `@AyvalıkVibes` — editorial/local/social/WordPress project agent → `projects/ayvalik-vibes/AGENTS.md`.
@@ -68,6 +69,14 @@ The existing `Drag&Drop Baş Uzman Ajanı` remains project lead; Vinterro One re
 Automatically include this specialist for materially relevant Drag&Drop/Shopify tasks, including `/agent /auto /all`; unrelated tasks leave it STANDBY. Verify its active live registry row, profile, sources, Codex role and command routes before execution. Missing/disabled/broken state is a lifecycle BLOCKER.
 
 Load `.agents/skills/draganddrop-shopify/SKILL.md`, `docs/standards/DRAGDROP_SHOPIFY_AGENT.md` and `projects/dragdrop/AGENTS.md`. Coordinate only materially relevant Shopify, commerce, brand/mail, SEO, Next.js, Neon, security and independent QA specialists. Keep `draganddrop.tr` (Shopify), `draganddrop.online` (Next.js) and `draganddrop.digital` (WordPress) separate. Preserve Gmail read-only, publication approvals and the single-draft theme lock.
+
+## Permanent Instagram platform specialist route
+
+**MANDATORY:** `/instagram` always resolves to runtime agent `instagram-specialist` / `Instagram Specialist Agent` (ID 118; Codex role `instagram_specialist_operator`). It is workspace-scoped and STANDBY by default; it does not replace the Social OS project lead or cross-channel Social Media Director.
+
+For Vinterro Social OS, keep `Vinterro Social OS Baş Uzman Ajanı` as project lead and load `projects/vinterro-social-os/AGENTS.md`, `PROJECT.md`, `docs/standards/INSTAGRAM_SPECIALIST_AGENT.md` and `.agents/skills/instagram-specialist/SKILL.md`. Verify selected workspace, membership, connection ID, provider account ID, scopes, secret reference, token health and current Meta endpoint capability. The inspected Social OS workspace has no Instagram connection; never borrow the separate Vinterro Digital connection.
+
+Drafts and internal planning are allowed. Publishing, scheduling, DM send, comment reply/moderation, account/connection/permission changes and credential operations require exact approval and provider evidence. Paid campaigns and spend remain with Reklam Ajansı. Include independent QA/security review where required.
 
 For all relevant Vinterro One invocations, select the complete non-redundant pod with independent QA. A planned route, registry label or scheduled tick is not proof of agent execution; report actual worker/provider receipts and direct verification evidence only.
 
@@ -230,7 +239,7 @@ For material work, Orchestrator owns task decomposition, bounded delegation cont
    - application email/forms/SMTP/API/newsletters/deliverability: `MAIL_ENGINEERING.md` and relevant mail skills under `.agents/skills/`
    - maps/POI/geocoding/clustering/offline/routing/location UX: `MAP_ENGINEERING.md` and `.agents/skills/map-platform-selection/SKILL.md` when relevant
    - design tokens/Figma/components/Storybook/design-code drift: `DESIGN_SYSTEM_ENGINEERING.md` and relevant design-system/accessibility skills
-   - branding/graphics/social: `BRAND_SOCIAL.md`; add v3 brand/social JIT skills when cross-channel brand runtime, social growth or publishing operations are materially in scope; for art direction, typography/layout, campaign creative or export/preflight also load `DIGITAL_SPECIALIST_AGENTS.md` + `.agents/skills/digital-specialist-agent-pack/SKILL.md`
+   - branding/graphics/social: `BRAND_SOCIAL.md`; add v3 brand/social JIT skills when cross-channel brand runtime, social growth or publishing operations are materially in scope; Instagram-specific API/account/publishing/community/DM/Insights tasks additionally load `INSTAGRAM_SPECIALIST_AGENT.md` + `.agents/skills/instagram-specialist/SKILL.md`; for art direction, typography/layout, campaign creative or export/preflight also load `DIGITAL_SPECIALIST_AGENTS.md` + `.agents/skills/digital-specialist-agent-pack/SKILL.md`
    - YouTube channel strategy/growth/scripts/packaging/analytics/monetization: `YOUTUBE_GROWTH_ENGINE.md` + `.agents/skills/youtube-growth-engine/SKILL.md`; use only the qualified existing social/brand/SEO/analytics identities required by the task
    - X/Twitter/social-post research or viral technical claims: `SOCIAL_RESEARCH.md` and the relevant portable skills under `.agents/skills/`
    - Luma reference-guided image/video generation or editing: `LUMA_CREATIVE_PROVIDER.md` **only when that creative provider capability is actually useful**
