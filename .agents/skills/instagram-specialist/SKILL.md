@@ -76,4 +76,9 @@ Report selected account/workspace, verified permissions, official sources and th
 
 ## Current integration caveat
 
-The 2026-12-10 live snapshot contains a Vinterro Digital connection named vinterro.digital with only instagram_business_manage_messages. It is not a Vinterro Social OS workspace connection and does not prove publish, Insights, comments or ads access. Re-read the live connection before every task; do not reuse it across workspaces.
+The 2026-12-10 live snapshot contains a Vinterro Digital connection named vinterro.digital with only instagram_business_manage_messages, no secret_reference, and last sync 2026-09-29. It is not a Vinterro Social OS workspace connection. social_os_connection_secrets has 0 rows and the Social OS content/conversation/message tables are empty. The legacy vinterro-instagram-connect Edge Function is ACTIVE v8 but returns HTTP 410; the /integrations/instagram route is NOT_VERIFIED in the inspected Control Center function sources. Provider adapter status is BLOCKED_UNTIL_SECURE_INTEGRATION_CENTER_CONNECTION. Re-read live state; do not call the 410 function, bypass OAuth or reuse the connection across workspaces.
+
+
+## Permission-name drift
+
+Meta docs have shown more than one Instagram Login publishing-scope spelling over time. Resolve the exact current scope from the selected endpoint documentation and Meta App Dashboard; never copy a scope name from another login flow or old changelog.
