@@ -13216,7 +13216,27 @@
           "authorized retailer only if needed"
         ],
         "complete_catalog_required": true,
-        "selective_assortment": false
+        "selective_assortment": false,
+        "brand_directory_target": {
+          "page_handle": "b2b-markalar",
+          "page_id": "gid://shopify/Page/705076986022",
+          "template_suffix": "b2b-markalar",
+          "source_files": [
+            "templates/page.b2b-markalar.json",
+            "sections/dd-b2b-brand-directory.liquid",
+            "snippets/dd-b2b-brand-source.liquid",
+            "assets/dd-b2b-brand-sync-20261030.js"
+          ],
+          "separate_designer_page": "/pages/tasarimcilar",
+          "last_observed": "2026-12-10"
+        },
+        "theme_mismatch_fail_closed": {
+          "locked_theme_id": "198480756902",
+          "observed_main_theme_id": "200652587174",
+          "observed_unpublished_theme_id": "200279326886",
+          "requires_explicit_user_authorization": true,
+          "last_observed": "2026-12-10"
+        }
       },
       "handoffs": [
         "Drag&Drop Baş Uzman Ajanı",
