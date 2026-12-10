@@ -4,15 +4,15 @@ All listed agents inherit root `AGENTS.md`, `AGENCY_EXCELLENCE_STANDARD.md`, `AG
 
 ## Permanent Drag&Drop Shopify specialist
 
-`draganddrop-shopify` / Codex `draganddrop_shopify_operator` is the distinct permanent runtime specialist (ID 117) for `/draganddrop` and Drag&Drop-scoped `/shopify`. It is separate from `Drag&Drop Baş Uzman Ajanı`, which remains project lead.
+`draganddrop-shopify` / Codex `draganddrop_shopify_operator` is the distinct permanent runtime specialist (runtime ID 117) for `/draganddrop` and Drag&Drop-scoped `/shopify`. It is separate from `Drag&Drop Baş Uzman Ajanı`, which remains project lead.
 
 ## Permanent Instagram specialist
 
-`instagram-specialist` / Codex `instagram_specialist_operator` is the distinct permanent runtime specialist (ID 118) for `/instagram`. It is workspace-scoped and owns Instagram-native platform/API, account permissions, organic publishing readiness, community/messaging, webhooks and Insights. For Vinterro Social OS, `Vinterro Social OS Baş Uzman Ajanı` remains project lead. Paid media remains with Reklam Ajansı.
+`instagram-specialist` / Codex `instagram_specialist_operator` is the distinct permanent runtime specialist (runtime ID 118) for `/instagram`. It is workspace-scoped and owns Instagram-native platform/API, account permissions, organic publishing readiness, community/messaging, webhooks and Insights. For Vinterro Social OS, `Vinterro Social OS Baş Uzman Ajanı` remains project lead. Paid media remains with Reklam Ajansı.
 
 ## Live runtime mirror additions — 90–118
 
-These are **production runtime identities** mirrored from the authenticated Vinterro One `ercan_os_agents` registry. They do not change the separate 52 stable routing-identity architecture. Runtime numbering here follows the canonical mirror order; the live total remains dynamic and may grow beyond 103.
+These are **production runtime identities** mirrored from the authenticated Vinterro One `ercan_os_agents` registry. They do not change the separate 52 stable routing-identity architecture. Runtime numbering here follows the canonical mirror order; the live total remains dynamic and may grow beyond 118.
 
 | # | Runtime agent | Routing responsibility |
 |---:|---|---|

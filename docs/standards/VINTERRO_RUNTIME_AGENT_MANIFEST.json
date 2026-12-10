@@ -5608,7 +5608,7 @@
       "continual_expertise": true,
       "adapters": {
         "codex": true,
-        "claude": false,
+        "claude": true,
         "vinterro_one": true,
         "chatgpt": true,
         "openai": true

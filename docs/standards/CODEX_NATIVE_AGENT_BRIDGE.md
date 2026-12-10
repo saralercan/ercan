@@ -9,7 +9,7 @@ Scope: Codex CLI / IDE multi-agent execution for every Vinterro One runtime iden
 Vinterro One runtime agents are logical expert contracts stored in the live registry and mirrored in
 `docs/standards/VINTERRO_RUNTIME_AGENT_MANIFEST.json`. Codex native agents are execution threads.
 
-The two concepts are intentionally not one-to-one. Creating 112 simultaneous Codex threads would be wasteful,
+The two concepts are intentionally not one-to-one. Creating 117 simultaneous Codex threads would be wasteful,
 would hit thread/concurrency limits, and would violate the Vinterro One rule that "tüm ajanları çalıştır" means
 all materially relevant specialists rather than literal full-registry fan-out.
 
@@ -91,7 +91,7 @@ The phrase means:
 - include independent QA/reviewer/security/release roles when required;
 - execute that pod through the native Codex role pool in one or more bounded waves.
 
-It never means 112 simultaneous threads.
+It never means 117 simultaneous threads.
 
 ## Truthfulness
 
@@ -154,7 +154,7 @@ The portable installer places these independent specialist roles in the user's g
 
 ## Permanent Instagram specialist runtime mapping
 
-- Runtime identity: `instagram-specialist` / `Instagram Specialist Agent` (ID 118).
+- Runtime identity: `instagram-specialist` / `Instagram Specialist Agent` (runtime ID 118).
 - Native Codex role: `instagram_specialist_operator`; command: `/instagram`.
 - Workspace-scoped, JIT and STANDBY by default.
 - For Vinterro Social OS, Vinterro Social OS Baş Uzman Ajanı remains project lead; Vinterro One remains orchestrator.

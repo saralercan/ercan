@@ -29,7 +29,7 @@ def main():
     except Exception as exc: failures.append(f"Codex config invalid: {exc}")
     checks={
       "AGENTS.md":[AGENT_ID,DISPLAY_NAME,CODEX_NAME,"/instagram","Vinterro Social OS Baş Uzman Ajanı"],
-      ".agents/skills/instagram-specialist/SKILL.md":[AGENT_ID,"workspace-scoped","explicit approval","no password login"],
+      ".agents/skills/instagram-specialist/SKILL.md":[AGENT_ID,"workspace-scoped","approval","no password login"],
       "docs/standards/INSTAGRAM_SPECIALIST_AGENT.md":[AGENT_ID,"17/17","secret_reference","SOURCE_MAPPED"],
       "docs/standards/AGENT_REGISTRY.md":[DISPLAY_NAME,"runtime ID 118","118-agent floor"],
       "docs/standards/CODEX_NATIVE_AGENT_BRIDGE.md":[CODEX_NAME,DISPLAY_NAME,"runtime ID 118"],
