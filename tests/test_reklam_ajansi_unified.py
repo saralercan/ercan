@@ -20,8 +20,8 @@ class ConsolidatedAdvertisingAgency(unittest.TestCase):
         self.assertEqual(len(selected),5)
         self.assertEqual([a["name"] for a in selected if a["status"]=="active"],["Reklam Ajansı"])
         self.assertEqual(len([a for a in selected if a["status"]=="inactive"]),4)
-        self.assertEqual(MAN["active_agent_count"],112)
-        self.assertEqual(MAN["runtime_agent_count"],116)
+        self.assertEqual(MAN["active_agent_count"],113)
+        self.assertEqual(MAN["runtime_agent_count"],117)
         self.assertEqual(MAN["canonical_advertising_agent"]["name"],"Reklam Ajansı")
 
     def test_no_legacy_handoffs_in_active_registry(self):

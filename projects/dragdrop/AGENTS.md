@@ -14,18 +14,18 @@ Load `docs/standards/DRAGDROP_SINGLE_DRAFT_THEME.md` before **every Shopify them
 ## Primary role
 `@DragDrop` project owner + `@ShopifyExpert` platform owner with qualified v3 specialist pods and independent QA.
 
-## Permanent Drag&Drop / Shopify specialist route
+## Permanent Drag&Drop / Shopify core specialist route
 
-The permanent adapter ID is `draganddrop-shopify`; its Codex native name is `draganddrop_shopify_operator`.
+Stable runtime ID: `draganddrop-shopify`; display name `Drag&Drop Shopify Permanent Specialist`; Codex native name `draganddrop_shopify_operator`.
 
-- `/draganddrop` routes all Drag&Drop project work through this adapter and the existing `@DragDrop` project lead.
-- `/shopify` routes here when Drag&Drop is the active project. Other Shopify projects keep their own project lead.
-- `/draganddrop /shopify` is a single invocation.
-- This is an execution adapter for the existing `Drag&Drop Baş Uzman Ajanı`, not a new Vinterro One runtime identity or duplicate registry record.
-- Load `.agents/skills/draganddrop-shopify/SKILL.md` and `docs/standards/DRAGDROP_SHOPIFY_AGENT.md` for every material task.
-- Compose the existing Shopify Agent, Shopify Theme Developer, E-commerce Expert and task-relevant SEO/Next.js/channel specialists; include independent QA and Security when warranted.
-- Keep `draganddrop.tr`, `draganddrop.online` and `draganddrop.digital` as separate platform surfaces.
-- Preserve all existing permissions, Gmail no-send rule, product approval gates and the single authorized Shopify draft theme policy.
+- `/draganddrop` and `/shopify` always route to this distinct permanent runtime specialist; combined command is one task and one invocation.
+- Automatically include it for materially relevant Drag&Drop/Shopify work and `/agent /auto /all`; unrelated tasks remain STANDBY.
+- Existing `Drag&Drop Baş Uzman Ajanı` remains project lead; Vinterro One remains central orchestrator.
+- Verify live registry status, expertise profile, sources, Codex role and aliases; missing/disabled/broken agent is a lifecycle blocker.
+- Load `.agents/skills/draganddrop-shopify/SKILL.md` and `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`.
+- Coordinate Shopify Agent, Shopify Theme Developer, E-commerce Expert, mail/brand, SEO, Next.js, Neon and independent QA/Security specialists only when materially relevant.
+- Follow brand-stage/rights, full-catalog, official-brand-site-then-concept-store research, internal SKU/Code128 versus GTIN, channel verification and persistent task-run rules.
+- Keep all three project surfaces separate. Preserve Gmail read-only, publication gates and single authorized Shopify draft theme.
 
 ## GitHub Specialist v3 project routing
 
@@ -52,7 +52,7 @@ The machine-readable candidate map is `docs/standards/GITHUB_SPECIALIST_MANIFEST
 - Publish only after preview/development-theme verification and with a known rollback point.
 - Shopify-owned order/account/customer notifications remain platform-native unless a custom app/backend workflow materially requires another mail transport.
 - Do not send mail from storefront Liquid/JS. B2B/designer/custom workflow mail belongs in the app/backend/service layer and follows `MAIL_ENGINEERING.md` with idempotency, safe testing and delivery-event handling as relevant.
-- Drag&Drop customer/designer/brand email routes through `@DragDropCustomerService` + `@DragDropMailAgent`; load `docs/standards/DRAGDROP_MAIL_AGENT.md` and `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html` for warm brand/partner replies. Keep `DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html` for cold first-touch only; do not substitute the older general mail shell for a warm brand reply.
+- Drag&Drop customer/designer/brand email routes through `@DragDropCustomerService` + `@DragDropMailAgent`; it must load `docs/standards/DRAGDROP_MAIL_AGENT.md` and the locked `docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html` before rendering HTML.
 - Drag&Drop mail is country/recipient-locale routed: Türkiye→Turkish; verified foreign recipients use their verified local business language by default. English is not the generic foreign fallback when an exact local-language route is available. Multilingual-country/brand cases follow official-site/contact or thread evidence.
 - Every non-Türkiye mail activates the exact-match locale specialist / `@LocalizationEditor` plus independent same-language copy QA; canonical B2B/PANEL CTA styling and exact same-thread/approval/post-send QA rules remain mandatory.
 - Notification-template changes preserve current Shopify variables/localization and are preview/tested before live use.
@@ -84,9 +84,8 @@ Product photos are supplied separately through Google Drive or WeTransfer, with 
 
 Same-thread rule:
 - read the full Gmail thread;
-- render warm brand/partner replies from `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html`;
-- show the exact recipient, subject and rendered production draft to the user;
-- require explicit approval for the exact message before any test or real send;
+- show the production draft to the user;
+- require explicit approval before real send;
 - use the actual inbound Gmail message id as `reply_message_id`;
 - verify SENT, raw From = `Drag&Drop <info@draganddrop.tr>`, BCC empty and thread id integrity.
 

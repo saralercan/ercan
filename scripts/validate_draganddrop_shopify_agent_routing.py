@@ -1,126 +1,99 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-
-import json
-import tomllib
+import json, tomllib
 from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-
-
-def require(condition: bool, message: str, failures: list[str]) -> None:
-    if not condition:
-        failures.append(message)
-
-
-def main() -> int:
-    failures: list[str] = []
-    expected_id = "draganddrop-shopify"
-    codex_name = "draganddrop_shopify_operator"
-    aliases = ["/draganddrop", "/shopify"]
-
-    for relative in (
-        "codex-global/agents/draganddrop-shopify.toml",
-        ".codex/agents/draganddrop-shopify.toml",
-    ):
-        path = ROOT / relative
-        require(path.is_file(), f"missing agent adapter: {relative}", failures)
-        if path.is_file():
+ROOT=Path(__file__).resolve().parents[1]
+AGENT_ID="draganddrop-shopify"
+DISPLAY_NAME="Drag&Drop Shopify Permanent Specialist"
+CODEX_NAME="draganddrop_shopify_operator"
+ALIASES=["/draganddrop","/shopify"]
+def req(ok,msg,fail):
+    if not ok: fail.append(msg)
+def read(path,fail):
+    p=ROOT/path
+    req(p.is_file(),f"missing {path}",fail)
+    return p.read_text(encoding="utf-8") if p.is_file() else ""
+def main():
+    fail=[]
+    for path in ["codex-global/agents/draganddrop-shopify.toml",".codex/agents/draganddrop-shopify.toml"]:
+        raw=read(path,fail)
+        if raw:
             try:
-                parsed = tomllib.loads(path.read_text(encoding="utf-8"))
-                if relative.startswith("codex-global/"):
-                    require(parsed.get("name") == codex_name, f"{relative}: wrong name", failures)
-                    require(len(parsed.get("developer_instructions", "")) > 1000,
-                            f"{relative}: instructions unexpectedly short", failures)
-                else:
-                    require(len(parsed.get("developer_instructions", "")) > 500,
-                            f"{relative}: instructions unexpectedly short", failures)
-            except Exception as exc:
-                failures.append(f"{relative}: invalid TOML: {exc}")
-
-    local_config_path = ROOT / ".codex/config.toml"
-    if local_config_path.is_file():
-        local_config = tomllib.loads(local_config_path.read_text(encoding="utf-8"))
-        role = local_config.get("agents", {}).get("draganddrop_shopify", {})
-        require(role.get("config_file") == "agents/draganddrop-shopify.toml",
-                ".codex/config.toml: missing native draganddrop_shopify route", failures)
-        for alias in aliases:
-            require(alias in local_config.get("developer_instructions", ""),
-                    f".codex/config.toml: missing command route {alias}", failures)
-    else:
-        failures.append("missing .codex/config.toml")
-
-    surfaces = {
-        "AGENTS.md": [expected_id, codex_name, "/draganddrop", "/shopify",
-                      "Drag&Drop Baş Uzman Ajanı", "not a new Vinterro One runtime identity"],
-        "projects/dragdrop/AGENTS.md": [expected_id, codex_name, "DRAGDROP_SINGLE_DRAFT_THEME.md"],
-        ".agents/skills/portable-agent-router/SKILL.md": [expected_id, "/draganddrop", "/shopify"],
-        ".agents/skills/draganddrop-shopify/SKILL.md": [expected_id, codex_name],
-        "docs/standards/DRAGDROP_SHOPIFY_AGENT.md": [expected_id, "198480756902", "draganddrop.online"],
-        "codex-global/agents/vinterro-master.toml": [codex_name, expected_id],
-        "codex-global/skills/vinterro-agent/SKILL.md": [codex_name, expected_id],
-        "plugins/vinterro-one/skills/vinterro-one-router/SKILL.md": [expected_id, codex_name, "/draganddrop", "/shopify", "references/DRAGDROP_SHOPIFY_AGENT.md"],
-        "docs/standards/CODEX_NATIVE_AGENT_BRIDGE.md": ["draganddrop_shopify", "Drag&Drop Baş Uzman Ajanı"],
-        "docs/standards/QUALIFIED_AGENT_ROUTING.md": ["draganddrop_shopify_operator", "Drag&Drop Shopify project"],
-        "codex-global/agents/vinterro-shopify.toml": [codex_name],
+                d=tomllib.loads(raw)
+                req(d.get("name",CODEX_NAME)==CODEX_NAME,f"{path}: Codex name mismatch",fail)
+                req(AGENT_ID in d.get("developer_instructions",""),f"{path}: stable ID missing",fail)
+                req(len(d.get("developer_instructions",""))>900,f"{path}: instructions incomplete",fail)
+            except Exception as e: fail.append(f"{path}: invalid TOML: {e}")
+    cfg=tomllib.loads(read(".codex/config.toml",fail))
+    role=cfg.get("agents",{}).get("draganddrop_shopify",{})
+    req(role.get("config_file")=="agents/draganddrop-shopify.toml","Codex config role missing",fail)
+    for a in ALIASES: req(a in cfg.get("developer_instructions",""),f"Codex route missing {a}",fail)
+    checks={
+      "AGENTS.md":[AGENT_ID,CODEX_NAME,DISPLAY_NAME,"/draganddrop","/shopify"],
+      "projects/dragdrop/AGENTS.md":[AGENT_ID,CODEX_NAME],
+      ".agents/skills/portable-agent-router/SKILL.md":[AGENT_ID,"always route"],
+      ".agents/skills/draganddrop-shopify/SKILL.md":[AGENT_ID,"draganddrop.internal_barcode"],
+      "docs/standards/DRAGDROP_SHOPIFY_AGENT.md":[AGENT_ID,"CONTRACT_RECEIVED","concept stores","Code 128","198480756902"],
+      "docs/standards/AGENT_REGISTRY.md":[AGENT_ID,DISPLAY_NAME],
+      "docs/standards/CODEX_NATIVE_AGENT_BRIDGE.md":[CODEX_NAME,DISPLAY_NAME],
+      "docs/standards/QUALIFIED_AGENT_ROUTING.md":[AGENT_ID,DISPLAY_NAME],
+      "codex-global/agents/vinterro-master.toml":[AGENT_ID,CODEX_NAME],
+      "codex-global/agents/vinterro-shopify.toml":[AGENT_ID],
+      "codex-global/skills/vinterro-agent/SKILL.md":[AGENT_ID,CODEX_NAME],
+      "plugins/vinterro-one/skills/vinterro-one-router/SKILL.md":[AGENT_ID,CODEX_NAME,"references/DRAGDROP_SHOPIFY_AGENT.md"],
+      "plugins/vinterro-one/skills/vinterro-one-router/references/DRAGDROP_SHOPIFY_AGENT.md":[AGENT_ID,"CONTRACT_RECEIVED","Code 128"]
     }
-    for relative, needles in surfaces.items():
-        path = ROOT / relative
-        require(path.is_file(), f"missing routing surface: {relative}", failures)
-        if path.is_file():
-            content = path.read_text(encoding="utf-8")
-            for needle in needles:
-                require(needle in content, f"{relative}: missing {needle!r}", failures)
-
-    manifest_path = ROOT / "docs/standards/VINTERRO_RUNTIME_AGENT_MANIFEST.json"
-    if manifest_path.is_file():
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        agents = manifest.get("agents", [])
-        lead = next((a for a in agents if a.get("name") == "Drag&Drop Baş Uzman Ajanı"), None)
-        require(lead is not None, "runtime manifest: existing Drag&Drop lead missing", failures)
-        require(manifest.get("runtime_agent_count") == len(agents),
-                "runtime manifest: count does not match records", failures)
-        require(not any(a.get("name") in {expected_id, codex_name} for a in agents),
-                "runtime manifest: adapter was incorrectly added as a duplicate runtime identity", failures)
-        if lead:
-            require("[DRAGDROP_SHOPIFY_PERMANENT_ROUTE_V1]" in lead.get("instructions", ""),
-                    "runtime manifest: existing Drag&Drop lead lacks permanent command route", failures)
-            require(lead.get("permissions", {}).get("codex_execution_adapter") == expected_id,
-                    "runtime manifest: existing lead is not bound to the adapter", failures)
-    else:
-        failures.append("missing runtime manifest")
-
-    matrix_path = ROOT / "docs/standards/AGENT_EXPERTISE_SOURCE_MATRIX.json"
-    if matrix_path.is_file():
-        matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
-        profile = next((p for p in matrix.get("profiles", []) if p.get("id") == 94), None)
-        require(profile is not None, "expertise matrix: existing Drag&Drop profile 94 missing", failures)
-        if profile:
-            require(profile.get("execution_adapter", {}).get("id") == expected_id,
-                    "expertise matrix: existing lead not mapped to adapter", failures)
-            require("brand agreement and separate product/image/logo/publication permissions" in profile.get("required_evidence", []),
-                    "expertise matrix: missing brand-permission evidence requirement", failures)
-
-    workflow = ROOT / ".github/workflows/vinterro-global-codex-install.yml"
-    if workflow.is_file():
-        content = workflow.read_text(encoding="utf-8")
-        require("scripts/validate_draganddrop_shopify_agent_routing.py" in content,
-                "workflow: missing Drag&Drop routing validator", failures)
-        require("python3 scripts/validate_draganddrop_shopify_agent_routing.py" in content,
-                "workflow: validator is not executed", failures)
-
-    if failures:
-        print("Drag&Drop Shopify permanent routing: FAIL")
-        for failure in failures:
-            print(f" - {failure}")
+    for path,needles in checks.items():
+        s=read(path,fail)
+        for n in needles: req(n in s,f"{path}: missing {n}",fail)
+    m=json.loads(read("docs/standards/VINTERRO_RUNTIME_AGENT_MANIFEST.json",fail))
+    agents=m.get("agents",[])
+    req(m.get("runtime_agent_count")==117,"runtime manifest count must be 117",fail)
+    req(len(agents)==117,"runtime manifest records must be 117",fail)
+    hits=[a for a in agents if isinstance(a.get("permissions"),dict) and a.get("permissions",{}).get("agent_id")==AGENT_ID]
+    req(len(hits)==1,"exactly one dedicated runtime identity required",fail)
+    if hits:
+        a=hits[0]
+        req(a.get("id")==117,"runtime manifest agent id must be 117",fail)
+        req(a.get("name")==DISPLAY_NAME,"runtime manifest display name mismatch",fail)
+        req(a.get("status")=="active","runtime agent not active",fail)
+        req(a.get("activation")=="jit" and a.get("default_state")=="STANDBY","activation/default state mismatch",fail)
+        req(a.get("permissions",{}).get("command_aliases")==ALIASES,"runtime aliases mismatch",fail)
+        req("Drag&Drop Baş Uzman Ajanı" in a.get("handoffs",[]),"project lead handoff missing",fail)
+    lifecycle=next((a for a in agents if a.get("name")=="Agent Lifecycle Agent"),None)
+    req(lifecycle is not None,"Agent Lifecycle Agent missing",fail)
+    if lifecycle:
+        req(DISPLAY_NAME in lifecycle.get("handoffs",[]),"lifecycle monitor handoff missing",fail)
+        req("[DRAGDROP_SHOPIFY_LIFECYCLE_MONITOR_V1]" in lifecycle.get("instructions",""),"lifecycle monitor contract missing",fail)
+    lead=next((a for a in agents if a.get("name")=="Drag&Drop Baş Uzman Ajanı"),None)
+    req(lead is not None,"project lead missing",fail)
+    if lead:
+        req(DISPLAY_NAME in lead.get("handoffs",[]),"lead handoff missing",fail)
+        req("command_aliases" not in lead.get("permissions",{}),"aliases still attached to project lead",fail)
+    mx=json.loads(read("docs/standards/AGENT_EXPERTISE_SOURCE_MATRIX.json",fail))
+    req(mx.get("agent_count")==117,"expertise matrix count must be 117",fail)
+    p=next((p for p in mx.get("profiles",[]) if p.get("id")==117),None)
+    req(p is not None,"expertise profile 117 missing",fail)
+    if p:
+        req(p.get("name")==DISPLAY_NAME,"expertise profile name mismatch",fail)
+        req("contract received, explicitly approved and product-supplied brands" in p.get("research_topics",[]),"brand-stage scope missing",fail)
+        req("official brand website first, then reputable concept stores" in p.get("research_topics",[]),"research order missing",fail)
+        req("Internal Code 128 barcode must never be mapped to GTIN or MPN; store only in draganddrop.internal_barcode metafield/internal label system." in p.get("ingestion_rules",[]),"barcode policy missing",fail)
+    lp=next((p for p in mx.get("profiles",[]) if p.get("id")==94),None)
+    req(lp is not None and lp.get("delegated_specialist_agent_id")==AGENT_ID,"lead delegation missing",fail)
+    pm=json.loads(read("plugins/vinterro-one/skills/vinterro-one-router/references/VINTERRO_RUNTIME_AGENT_MANIFEST.json",fail))
+    req(pm.get("runtime_agent_count")==117,"plugin manifest count mismatch",fail)
+    plugin_hits=[a for a in pm.get("agents",[]) if isinstance(a.get("permissions"),dict) and a.get("permissions",{}).get("agent_id")==AGENT_ID]
+    req(len(plugin_hits)==1,"plugin manifest must contain exactly one specialist",fail)
+    wf=read(".github/workflows/vinterro-global-codex-install.yml",fail)
+    req("scripts/validate_draganddrop_shopify_agent_routing.py" in wf,"workflow validator not referenced",fail)
+    req("python3 scripts/validate_draganddrop_shopify_agent_routing.py" in wf,"workflow validator not executed",fail)
+    if fail:
+        print("Drag&Drop Shopify permanent core specialist: FAIL")
+        for x in fail: print(" - "+x)
         return 1
-
-    print("Drag&Drop Shopify permanent routing: PASS")
-    print("Command aliases: /draganddrop, /shopify")
-    print("Codex adapter: draganddrop_shopify_operator")
-    print("Existing Vinterro One Drag&Drop runtime identity preserved; no duplicate created.")
+    print("Drag&Drop Shopify permanent core specialist: PASS")
+    print("Runtime ID 117 | /draganddrop + /shopify | active / JIT / STANDBY default")
+    print("Vinterro One central orchestrator and existing project lead preserved.")
     return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+if __name__=="__main__": raise SystemExit(main())
