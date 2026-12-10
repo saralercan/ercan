@@ -95,7 +95,7 @@ def main() -> int:
         if profile:
             require(profile.get("execution_adapter", {}).get("id") == expected_id,
                     "expertise matrix: existing lead not mapped to adapter", failures)
-            require("brand agreement and publication permissions" in profile.get("required_evidence", []),
+            require("brand agreement and separate product/image/logo/publication permissions" in profile.get("required_evidence", []),
                     "expertise matrix: missing brand-permission evidence requirement", failures)
 
     workflow = ROOT / ".github/workflows/vinterro-global-codex-install.yml"
