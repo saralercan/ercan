@@ -1,6 +1,6 @@
 # Drag&Drop Mail & Customer Service Standard
 
-Version: 1.4 (2026-12-10)
+Version: 1.5 (2026-12-10)
 
 This standard governs Drag&Drop designer, brand and customer email operations inside Vinterro One.
 
@@ -21,6 +21,27 @@ Locked production sender:
 `Drag&Drop <info@draganddrop.tr>`
 
 Never send Drag&Drop customer/designer/brand mail from Vinterro Digital or a personal mailbox.
+
+## `/mail` inbox/SENT-only sequential workflow — hard gate (2026-12-10)
+
+This rule applies whenever `/mail`, `@MailAgent`, `mail ajanı`, “mailleri kontrol et”, “gelen/giden kutusuna bak” or “sırayla cevaplayalım” is used while the sender, recipient, thread or project identifies Drag&Drop.
+
+- Route to the existing `Drag&Drop Mail Ajanı` and the existing customer-service owner where needed. Do not create a duplicate mail agent or a parallel communication workflow.
+- Use only the connected Drag&Drop Gmail account `info@draganddrop.tr`. Never silently switch to `info@vinterro.digital` or a personal mailbox.
+- **Read scope is exactly Gmail INBOX and SENT.** Search inbound messages in INBOX and outbound messages in SENT. Do not inspect Drafts, Trash or Spam. Never call `list_drafts`, read a DRAFT-labelled message, `create_draft`, `update_draft` or `send_draft`; never use a draft as evidence that a message was sent or answered. Keep the proposed reply in the chat until approval.
+- A `/mail` command or a request to check, scan, list, continue or prepare messages is read-only. It is not send approval. `/agent`, `/auto`, `/all`, “devam” and “sıradaki” are not send approval either.
+- Search both INBOX and SENT by brand name/aliases, exact known addresses and known domains. Use the user's requested date range; if none is specified, do not silently restrict the search to an arbitrary 3-day or 7-day window. Follow every Gmail `next_page_token` until exhausted. If a page cannot be retrieved, report the exact scope as `PARTIAL`; never call it a complete mailbox audit.
+- Read the **complete** Gmail thread for every relevant candidate. Do not decide from snippets or search-result subjects alone. If the provider marks a thread `truncated=true`, retrieve the remaining messages or report `PARTIAL`. Preserve message id, thread id, timestamp, direction, sender, recipient and subject as evidence.
+- Decide whether a reply is pending from the chronological messages in the actual thread: a relevant inbound message is unanswered only when no later SENT message in that conversation addresses it. A SENT message in an unrelated thread does not automatically answer another question from the same brand. Search the brand's other known addresses/domains and related threads before declaring a duplicate or an unanswered item.
+- If the latest relevant message is already answered, mark it `ANSWERED` and do not prepare or send another reply. Do not repeat a previous answer merely because the brand appears again in a search result.
+- Maintain one ordered queue. Preserve the user's stated order; otherwise process the oldest genuinely unanswered brand message first. Work on **one brand and one reply at a time**. Do not prepare or send a batch of replies. After one message is sent and verified, present the next brand as a new approval decision.
+- For an unanswered message, show the exact recipient, subject, reply context and complete rendered HTML preview using the locked 24 October warm-reply template. Do not create a Gmail draft. Wait for explicit approval of that exact recipient and exact message.
+- Approval is message-specific and single-use. “Gönder” after the immediately displayed reply authorizes only that reply. “Gönder, sıradakine geçelim” authorizes the currently displayed reply only; it does not authorize the next brand. No batch, campaign, prior approval or generic command carries over to another recipient/message.
+- After approval, send directly with the supported Gmail send action, using the actual inbound Gmail message id as `reply_message_id` for an existing thread. Do not use a draft-send path or create a new thread. Keep BCC empty; do not add CC recipients unless the user explicitly approves them.
+- After sending, independently verify the exact message in Gmail SENT, raw MIME `From: Drag&Drop <info@draganddrop.tr>`, empty BCC and the expected thread id. A send-tool success without SENT evidence is `NOT_VERIFIED`; SENT means provider acceptance, not proof of delivery or reading.
+- If the send result is ambiguous, reconcile INBOX/SENT and the original thread before any retry. Never retry blindly or send a second copy because a tool timed out.
+- Report message counts separately from thread counts. State the date range, mailbox folders and pagination coverage. Do not report “all mail checked” unless both folders and all result pages in the stated scope were actually exhausted.
+- Gmail INBOX/SENT evidence is the source of truth. Previous assistant summaries, memory, CRM notes or draft contents may not replace current mailbox/thread evidence.
 
 ## Same-thread reply hard gate
 
@@ -69,7 +90,7 @@ For any cold first-touch designer/brand outreach:
 - dedupe every candidate against Gmail SENT by brand + exact email + domain, plus bounce/opt-out/relationship suppression;
 - when using a source Excel/list alphabetically, skip non-clean rows and continue until the requested number of unique clean recipients is reached.
 
-When the user requests an example, prepare the 24 Ekim 2026 canonical first-touch preview for the user; if external sending is explicitly requested, honor the current provider safety/send gates before attempting any send. Production remains blocked until the user approves the batch/send. Once a specific batch is explicitly approved, per-recipient re-approval is not required unless a material exception changes terms, locale, relationship state or risk.
+When the user requests an example, prepare the 24 Ekim 2026 canonical first-touch preview for the user; if external sending is explicitly requested, honor the current provider safety/send gates before attempting any send. Production remains blocked until the user approves the batch/send. Batch or campaign approval never replaces the per-message gate: every Drag&Drop recipient and exact message must be shown and separately approved before sending. Approval for one recipient never authorizes another recipient.
 
 If the recipient replies or an existing active thread is found, cold-outreach ownership ends and the workflow moves to `Drag&Drop Müşteri Temsilcisi Ajanı` + `Drag&Drop Mail Ajanı` in that same Gmail thread.
 
@@ -133,7 +154,7 @@ The corporate footer is the only signature. The reply body must flow directly in
 
 ### Approval and example-preview rule
 
-For the user's sequential Drag&Drop brand correspondence, show the exact recipient, subject and rendered HTML preview and wait for explicit approval before sending. Preparing a draft, `/agent`, `/auto` or `/all` is not approval. A test email to `ercansaral@gmail.com` also requires explicit approval of that exact test message; a test approval never authorizes sending to the real brand.
+For the user's sequential Drag&Drop brand correspondence, show the exact recipient, subject and rendered HTML preview in chat and wait for explicit approval before sending. Do not create or inspect a Gmail draft. Preparing a reply, `/mail`, `/agent`, `/auto` or `/all` is not approval. Approval applies only to the exact recipient and exact message shown. A test email to `ercansaral@gmail.com` also requires explicit approval of that exact test message; a test approval never authorizes sending to the real brand.
 
 ## Canonical email visual template
 
