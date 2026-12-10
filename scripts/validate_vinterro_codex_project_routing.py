@@ -16,6 +16,7 @@ ROOT_AGENTS = ROOT / "AGENTS.md"
 FALLBACK_AGENTS = ROOT / "projects/_runtime/AGENTS.md"
 FALLBACK_PROJECT = ROOT / "projects/_runtime/PROJECT.md"
 CODEX_NATIVE_BRIDGE = ROOT / "docs/standards/CODEX_NATIVE_AGENT_BRIDGE.md"
+DRAGDROP_CODEX_AGENT = ROOT / ".codex/agents/draganddrop-shopify.toml"
 
 REQUIRED_FILES = (
     PROJECT_REGISTRY,
@@ -28,6 +29,7 @@ REQUIRED_FILES = (
     FALLBACK_AGENTS,
     FALLBACK_PROJECT,
     CODEX_NATIVE_BRIDGE,
+    DRAGDROP_CODEX_AGENT,
 )
 
 
@@ -77,6 +79,14 @@ def main() -> int:
         fail("project canonical_slug values must be present and unique", failures)
 
     agents_by_name = {a.get("name"): a for a in agents if a.get("name")}
+    dragdrop_specialist = next((a for a in agents if a.get("agent_key") == "draganddrop-shopify"), None)
+    if not dragdrop_specialist or dragdrop_specialist.get("name") != "Drag&Drop Shopify Permanent Specialist":
+        fail("permanent Drag&Drop Shopify runtime identity missing from runtime manifest", failures)
+    elif dragdrop_specialist.get("status") != "active" or (dragdrop_specialist.get("adapters") or {}).get("codex") is not True:
+        fail("Drag&Drop Shopify specialist must be active and Codex-enabled", failures)
+    specialist_toml = DRAGDROP_CODEX_AGENT.read_text(encoding="utf-8") if DRAGDROP_CODEX_AGENT.is_file() else ""
+    if 'name = "draganddrop_shopify_operator"' not in specialist_toml or "draganddrop-shopify" not in specialist_toml or "separate permanent Vinterro One runtime identity" not in specialist_toml:
+        fail("Drag&Drop Shopify Codex specialist configuration missing permanent identity contract", failures)
     for project in projects:
         name = project.get("name") or "<unnamed project>"
         lead = project.get("lead_agent")
@@ -143,6 +153,9 @@ def main() -> int:
             fail(f".codex/config.toml missing all-project rule: {needle}", failures)
 
     root_needles = (
+        "Permanent Drag&Drop / Shopify command route",
+        "Vinterro One remains the central orchestrator",
+        "draganddrop-shopify",
         "Dynamic all-project Codex coverage",
         "VINTERRO_PROJECT_REGISTRY.json",
         "projects/_runtime/AGENTS.md",
