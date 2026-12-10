@@ -50,6 +50,7 @@ These are **mandatory dispatch/planning obligations**, not proof of nine concurr
 - GitHub Specialist Expansion v3 stable identities for web/app/social/SEO/Meta/branding are registered in `docs/standards/AGENT_REGISTRY.md` and governed by `docs/standards/GITHUB_SPECIALIST_EXPANSION_V3.md`.
 - `@DragDrop` — Drag&Drop project lead and final project owner → `projects/dragdrop/AGENTS.md`.
 - `@DragDropShopify` / `draganddrop-shopify` — distinct permanent Vinterro One core specialist (runtime ID 117) for Drag&Drop/Shopify → `.agents/skills/draganddrop-shopify/SKILL.md` + `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`.
+- `@InstagramSpecialist` / `instagram-specialist` — dedicated Instagram professional-account operations candidate (`/instagram`), with publishing, DMs, comments, Insights and API security boundaries → `docs/standards/INSTAGRAM_SPECIALIST_AGENT.md` + `.agents/skills/instagram-specialist/SKILL.md`; live registry registration remains pending.
 - `@VinterroDigital` — agency/brand/web/social project agent → `projects/vinterro-digital/AGENTS.md`.
 - `@SalesIntelligence` / `Sales Intelligence Agent` / `Satış İstihbarat Ajanı` — Vinterro Digital company/prospect intelligence, public-business enrichment, missing/broken website opportunity audit, account-level dedupe, qualification/scoring and outreach-ready evidence handoff → `docs/standards/VINTERRO_SALES_INTELLIGENCE_AGENT.md` + `.agents/skills/sales-intelligence-discovery/SKILL.md`.
 - `@AyvalıkVibes` — editorial/local/social/WordPress project agent → `projects/ayvalik-vibes/AGENTS.md`.
@@ -70,6 +71,14 @@ Automatically include this specialist for materially relevant Drag&Drop/Shopify 
 Load `.agents/skills/draganddrop-shopify/SKILL.md`, `docs/standards/DRAGDROP_SHOPIFY_AGENT.md` and `projects/dragdrop/AGENTS.md`. Coordinate only materially relevant Shopify, commerce, brand/mail, SEO, Next.js, Neon, security and independent QA specialists. Keep `draganddrop.tr` (Shopify), `draganddrop.online` (Next.js) and `draganddrop.digital` (WordPress) separate. Preserve Gmail read-only, publication approvals and the single-draft theme lock.
 
 For all relevant Vinterro One invocations, select the complete non-redundant pod with independent QA. A planned route, registry label or scheduled tick is not proof of agent execution; report actual worker/provider receipts and direct verification evidence only.
+
+## Instagram Specialist candidate route
+
+`/instagram` and `@InstagramSpecialist` resolve to the dedicated `instagram-specialist` contract and Codex role `instagram_specialist_operator`. Load `docs/standards/INSTAGRAM_SPECIALIST_AGENT.md` and `.agents/skills/instagram-specialist/SKILL.md`, plus the existing Social OS/social publishing standards when relevant.
+
+The repository specialist is a **registration candidate**, not yet a verified live Vinterro One runtime identity. Before describing it as ACTIVE or using authenticated Instagram account operations, verify the exact `permissions.agent_id=instagram-specialist` row, matching expertise profile, enabled source rows, lifecycle/health and provider scopes in the live registry. Until then, use the repository-local role for bounded planning/drafting only and report live registration as `PENDING_LIVE_REGISTRY`; do not claim live worker execution or perform API writes.
+
+The active project lead remains accountable. For Social OS work, `Vinterro Social OS Baş Uzman Ajanı` remains project lead. Keep Social Media Director, Social Creative Agent, Social Media Intelligence Agent, Reklam Ajansı and Drag&Drop Shopify specialist distinct. Enforce workspace/project/account isolation. Every publish, outbound DM and comment/moderation action requires explicit task-level approval. Paid ads hand off to Reklam Ajansı; product catalog/Instagram Shop/commerce work hands off to the commerce owner. Never reuse the browser-exposed legacy connector token.
 
 ## Mandatory Vinterro One supervision mesh
 
