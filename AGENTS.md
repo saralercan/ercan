@@ -469,6 +469,8 @@ Vinterro Digital first-touch/outreach MUST use `docs/standards/VINTERRO_OUTREACH
 
 Drag&Drop cold outreach MUST use `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html`, which is the brand adaptation of the same geometry. No agent may choose, infer or rebuild an alternate outreach wrapper. MailQA must fail template drift before send.
 
+Drag&Drop warm replies and existing-thread brand/customer correspondence MUST use `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html` (approved 2026-12-10). It is a separate reply-only shell: 680px, #f5f5f3 outer background, white bordered card, Arial/Helvetica, two #e31b23 dividers and the corporate Drag&Drop footer. No personal sender name/signature is permitted. Replace only the greeting/body slots and run `scripts/validate_dragdrop_reply_html.py`. All Drag&Drop outbound messages require explicit user approval for the exact recipient and message. Import the full official catalogue and variants; do not ask brands to prepare a limited selection; brands may choose activation in their panel. Shipping costs are borne by the brand. Keep Vinterro Digital mail rules and signatures separate.
+
 
 ## Vinterro Digital live first-touch release gate — 2026-10-09
 
