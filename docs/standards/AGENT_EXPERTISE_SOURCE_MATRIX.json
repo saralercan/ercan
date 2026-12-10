@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-10T19:01:53.002Z",
+  "generated_at": "2026-12-10T19:11:13.196Z",
   "agent_count": 117,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
@@ -13111,10 +13111,10 @@
         "academic_research"
       ],
       "depth_contract": {
-        "discovery": "Official brand sources first, then reputable concept stores/retailers and current platform/provider docs.",
-        "ingestion": "Distill only verified facts with exact product identity, URL, retrieval date and confidence.",
-        "freshness": "Refresh daily or on brand/catalog/platform/feed/FX/routing change.",
-        "verification": "Read Shopify writes back, verify each channel, run independent QA and persist evidence."
+        "discovery": "Expand research across official brand/platform/GS1 sources, canonical repositories, platform changelogs, peer-reviewed research, conference proceedings, graduate theses and reputable concept-store sources; search for exact product/variant identity.",
+        "ingestion": "Store only verified, task-relevant rules, decision tables, source provenance, confidence and test cases. Preserve disagreements and do not copy protected catalogs or images beyond permission.",
+        "freshness": "Re-check volatile platform policies, product prices, feeds, TCMB rates, source catalogs and routing/lifecycle state at task time and on change events.",
+        "verification": "Read Shopify mutations back, verify each connected channel independently, run deterministic and independent QA, and persist all evidence in public.ercan_os_runs."
       },
       "required_evidence": [
         "live registry row with stable ID draganddrop-shopify and active project scope",
@@ -13132,12 +13132,20 @@
         "independent QA and explicit publication authorization"
       ],
       "academic_queries": [
-        "ecommerce product data quality and catalog reconciliation provenance",
-        "GTIN/MPN product identifier integrity",
-        "multi-channel marketplace synchronization consistency"
+        "ecommerce product information management product data quality attribute completeness taxonomy provenance variant reconciliation systematic literature review empirical evaluation",
+        "GS1 GTIN allocation manufacturer SKU MPN barcode standards product identifier integrity ecommerce product feeds identifier_exists peer reviewed thesis",
+        "omnichannel ecommerce product catalog synchronization Shopify Google Merchant Center Meta Commerce headless marketplace data consistency data lineage",
+        "Schema.org Product ProductGroup variant structured data merchant listings Google Search Central ecommerce SEO empirical evaluation",
+        "brand permission governance marketplace product image logo licensing product media provenance human approval controls",
+        "product matching entity resolution exact model variant concept store retail catalog data enrichment evidence provenance academic research"
       ],
       "thesis_queries": [
-        "multi-channel ecommerce catalog governance product identity data quality marketplace synchronization thesis"
+        "Multi-channel ecommerce product information management and product data quality: systematic literature review, attribute completeness, taxonomy alignment, source provenance, variant reconciliation and empirical validation across Shopify and marketplace catalogs; master's thesis or doctoral dissertation.",
+        "Product identifier integrity in digital commerce: GS1 GTIN allocation, manufacturer SKU and MPN provenance, barcode standards, product feed compliance, identifier_exists semantics and the risks of fabricated identifiers; peer-reviewed research and graduate theses.",
+        "Omnichannel product data synchronization and consistency: comparative study of Shopify, Google Merchant Center, Meta Commerce and headless Next.js marketplace feeds, read-after-write verification, data lineage and error recovery; dissertation and conference research.",
+        "Product structured data and search visibility for ecommerce: Schema.org Product, ProductGroup, variant structured data, merchant listings, Google Search Central validation, entity identity and measurable search performance; graduate thesis and empirical studies.",
+        "Brand governance and permission-aware marketplace catalog operations: agreement states, product/image/logo licensing, product media provenance, catalog completeness and human approval controls in multi-vendor ecommerce; academic dissertation.",
+        "Information retrieval and product matching for retailer/concept-store catalog enrichment: exact model and variant entity resolution, evidence provenance, conflict detection and multi-source attribute extraction; master's thesis and peer-reviewed research."
       ],
       "academic_ingestion": {
         "evidence_priority": "official platform/brand/GS1 > primary provider state > canonical repo > peer-reviewed > reviewed secondary",
@@ -13593,9 +13601,9 @@
   },
   "live_registry_sync": {
     "table": "public.ercan_os_agent_expertise_profiles",
-    "verified_live_count": 116,
-    "verified_at": "2026-10-08",
-    "verification": "authenticated Vinterro One Supabase registry; agents and expertise profiles verified 116/116"
+    "verified_live_count": 117,
+    "verified_at": "2026-12-10",
+    "verification": "Authenticated Vinterro One Supabase registry; 117/117 agents and expertise profiles verified, including dedicated Drag&Drop Shopify specialist ID 117."
   },
   "academic_evidence": {
     "enabled": true,
