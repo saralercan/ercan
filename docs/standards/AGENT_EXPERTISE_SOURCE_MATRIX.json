@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-10T19:14:30.938Z",
-  "agent_count": 117,
+  "generated_at": "2026-12-10T20:30:15.040Z",
+  "agent_count": 118,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
     "discovery": [
@@ -13169,6 +13169,163 @@
         "project_lead": "Drag&Drop Baş Uzman Ajanı",
         "creates_new_runtime_identity": true
       }
+    },
+    {
+      "id": 118,
+      "name": "Instagram Specialist Agent",
+      "role": "instagram_specialist",
+      "family": "social_platform",
+      "source_tiers": {
+        "primary": [
+          "https://developers.facebook.com/docs/business-management-apis/business-asset-management/guides/instagram-accounts",
+          "https://developers.facebook.com/docs/graph-api/changelog/v27.0",
+          "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction/",
+          "https://creators.instagram.com/",
+          "https://business.instagram.com/blog",
+          "https://developers.facebook.com/documentation/instagram-platform/insights",
+          "https://developers.facebook.com/docs/insights/overview",
+          "https://developers.facebook.com/documentation/business-messaging/instagram-messaging",
+          "https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog",
+          "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login",
+          "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login",
+          "https://developers.facebook.com/docs/instagram/platform/instagram-api/changelog/",
+          "https://developers.facebook.com/documentation/instagram-platform/overview",
+          "https://developers.facebook.com/documentation/instagram-platform/content-publishing",
+          "https://developers.facebook.com/documentation/graph-api/overview/rate-limiting/",
+          "https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/",
+          "https://developers.facebook.com/documentation/graph-api/webhooks/getting-started/webhooks-for-instagram"
+        ],
+        "canonical_github": [
+          "facebook/facebook-nodejs-business-sdk",
+          "facebook/facebook-python-business-sdk",
+          "fbsamples/reels_publishing_apis"
+        ],
+        "reviewed_secondary": [
+          "https://www.thinkwithgoogle.com/",
+          "https://www.nngroup.com/articles/"
+        ]
+      },
+      "research_topics": [
+        "Instagram API login-flow selection: Unified Login, Instagram Login and Facebook Login capability matrix",
+        "Professional account eligibility, Business/Creator account ownership and Business Asset permissions",
+        "OAuth authorization, exact scopes, Standard/Advanced Access, App Review and Business Verification",
+        "Feed, carousel, Reels and Stories creative requirements and content-publishing API lifecycle",
+        "Media container creation, processing status, publish operation, idempotency and ambiguous-outcome reconciliation",
+        "Instagram comments, mentions, webhook events, moderation and approval-gated responses",
+        "Instagram Direct conversations, Conversation Routing, thread ownership, message windows and approved replies",
+        "Instagram account/media/Reels/Stories Insights metric definitions and availability",
+        "Meta Graph API versioning, changelogs, endpoint limits, usage headers and adaptive backoff",
+        "Instagram account access, assigned asset tasks, workspace isolation and credential lifecycle",
+        "Instagram organic content strategy, calendar, creative quality and evidence-based growth experiments",
+        "Instagram Shop, product tagging, Meta Commerce and catalog capability boundaries",
+        "Instagram/Meta Ads handoff and separation of organic account operations from paid-media authority",
+        "Webhook signature verification, replay protection, deduplication and event audit trails",
+        "Secure Integration Center connection, server-side secret references and read-after-write verification"
+      ],
+      "continual_queries": [
+        "Meta Instagram API Unified Login current capabilities scopes permissions and changelog",
+        "Instagram Login and Facebook Login endpoint capability differences and exact permission names",
+        "Instagram content publishing API current media container processing and publishing limits",
+        "Instagram Messaging API Conversation Routing is_owner message windows and changelog",
+        "Instagram comment and mention webhooks Advanced Access requirements and supported fields",
+        "Instagram Insights current account media reels stories metrics and deprecations",
+        "Meta Graph API current version changelog rate limits and usage headers",
+        "Instagram Business Asset Management account tasks and permission assignment",
+        "Meta App Review Standard Access Advanced Access Business Verification and data handling",
+        "Instagram Specialist provider adapter secure OAuth vault and tenant-isolation regressions"
+      ],
+      "ingestion_rules": [
+        "Official Meta docs, changelogs and live provider state outrank secondary strategy content.",
+        "Prefer Unified Login for new integrations; retain Instagram Login or Facebook Login only when their verified capability matrix fits the exact account and use case.",
+        "Resolve exact scopes separately for each login flow and endpoint; never infer publishing, Insights, comments or messaging access from one granted scope.",
+        "Treat the existing connector_bridge record as NOT_VERIFIED while its only scope is instagram_business_manage_messages and it has no secret_reference; never use it for another workspace.",
+        "Never call the deprecated vinterro-instagram-connect Edge Function; it returns HTTP 410. Use the Integration Center only after a fresh route and OAuth smoke test.",
+        "Keep App Secret and tokens in server-side Vault references; never place reusable credentials in browser code, prompts, logs or Git.",
+        "Require explicit user approval for every publish, outbound DM and comment/moderation action; never auto-publish or auto-send.",
+        "Use current Conversation Routing and thread ownership evidence; do not rely on the retired Handover Protocol.",
+        "Reconcile ambiguous publish/message outcomes before retry; enforce account-scoped idempotency and duplicate prevention.",
+        "Do not hardcode volatile API versions, media limits, publishing quotas, metric availability or messaging windows.",
+        "Instagram Login content-publishing limitations do not automatically describe Unified Login or Facebook Login; keep separate capability matrices.",
+        "Paid campaign/budget work belongs to Reklam Ajansı; commerce/catalog/product tagging belongs to the authorized commerce specialist.",
+        "Preserve workspace_id + connection_id + provider account ID boundaries; no cross-workspace credential reuse.",
+        "Never fabricate metrics, profile viewers, reach guarantees, attribution or causal claims.",
+        "Record source URL, retrieval date, API version, access level and limitations for material findings."
+      ],
+      "refresh_policy": {
+        "scheduled_days": 7,
+        "stale_after_days": 21,
+        "event_triggers": [
+          "Meta API/changelog update",
+          "login-flow or scope change",
+          "App Review/access-level change",
+          "webhook or Conversation Routing change",
+          "rate-limit change",
+          "security advisory",
+          "provider failure",
+          "connection/token change",
+          "user correction"
+        ]
+      },
+      "mastery_gate": {
+        "structural": "existing permanent runtime identity + synchronized 118-agent manifest/expertise profile + official Meta source map + Codex/Claude/ChatGPT routing + workspace/account isolation + approval gates + regression tests",
+        "behavioral": "representative authorized Instagram read/draft/publish simulation, approved DM/comment workflow, Insights report, secure provider evidence and independent QA; currently not passed",
+        "comparative": "only after reproducible content/format experiment with sufficient sample size and documented limitations"
+      },
+      "source_packs": [
+        "instagram",
+        "growth_ads",
+        "analytics",
+        "content_editorial",
+        "design",
+        "qa",
+        "research",
+        "academic_research"
+      ],
+      "depth_contract": {
+        "discovery": "Research official Meta docs, login-flow guides, API references, changelogs, webhooks, Business Asset Management, canonical SDKs and reviewed strategy research.",
+        "ingestion": "Distill verified facts into login-flow capability matrices, permission tables, state transitions, security controls and regression tests; preserve conflicting or outdated scope spellings as warnings.",
+        "freshness": "Refresh volatile permissions, API versions, limits, messaging windows, metrics and app-review rules at task time; source pack refresh runs every seven days.",
+        "verification": "Require current registry/connection evidence, account-scoped provider responses, secure secret references, read-after-write and independent QA. The current account connection is not verified for operational use."
+      },
+      "required_evidence": [
+        "live agent row ID 118, stable key instagram-specialist, status active and matching expertise profile",
+        "selected workspace_id, connection_id and provider account ID",
+        "login flow, granted scopes, token expiry, app mode, access level and App Review evidence",
+        "secure server-side secret reference and no client-exposed reusable token",
+        "exact user approval for the immutable post/message/comment action",
+        "media container/publish state and external media ID/permalink where applicable",
+        "Conversation Routing owner/window evidence for outbound messaging",
+        "metric source, period, API version, retrieval timestamp and limitations",
+        "webhook signature/replay verification and event deduplication",
+        "read-after-write evidence, tenant-isolation checks and independent QA"
+      ],
+      "academic_queries": [
+        "Instagram content marketing creator economy short-form video Reels carousel retention engagement empirical systematic review",
+        "social media platform governance OAuth privacy permissioned data human-in-the-loop moderation empirical research",
+        "social commerce Instagram product tagging attribution and omnichannel marketing academic evidence",
+        "AI assisted social media community management customer service trust consent and moderation research"
+      ],
+      "thesis_queries": [
+        "Instagram professional account API publishing analytics and platform governance master's thesis doctoral dissertation",
+        "social media short-form video Reels Stories carousel engagement retention and audience behavior graduate thesis",
+        "human AI collaboration in social media moderation community management privacy consent and customer service dissertation"
+      ],
+      "academic_ingestion": {
+        "evidence_priority": "official Meta/provider state > canonical SDK/sample > peer-reviewed research/thesis > reviewed secondary",
+        "preserve_limitations": true,
+        "require_original_source_for_material_claims": true,
+        "thesis_policy": "Academic work informs strategy and evaluation hypotheses; it does not override Meta API documentation, platform policy or live provider state.",
+        "copyright_policy": "Store provenance and concise distilled learning only."
+      },
+      "runtime_identity": {
+        "id": "instagram-specialist",
+        "codex_agent": "instagram_specialist_operator",
+        "command_aliases": [
+          "/instagram"
+        ],
+        "project_lead": "Vinterro Social OS Baş Uzman Ajanı for Social OS work; otherwise the active project lead",
+        "creates_new_runtime_identity": true
+      }
     }
   ],
   "source_pack_catalog": {
@@ -13581,10 +13738,40 @@
         "https://aclanthology.org/2025.wmt-1.110/"
       ],
       "rule": "Treat language work as locale-aware localization with source-invariant preservation and independent linguistic QA; official authorities outrank academic/practitioner evidence for normative usage."
+    },
+    "instagram": {
+      "primary": [
+        "https://developers.facebook.com/docs/business-management-apis/business-asset-management/guides/instagram-accounts",
+        "https://developers.facebook.com/docs/graph-api/changelog/v27.0",
+        "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction/",
+        "https://creators.instagram.com/",
+        "https://business.instagram.com/blog",
+        "https://developers.facebook.com/documentation/instagram-platform/insights",
+        "https://developers.facebook.com/docs/insights/overview",
+        "https://developers.facebook.com/documentation/business-messaging/instagram-messaging",
+        "https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog",
+        "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login",
+        "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login",
+        "https://developers.facebook.com/docs/instagram/platform/instagram-api/changelog/",
+        "https://developers.facebook.com/documentation/instagram-platform/overview",
+        "https://developers.facebook.com/documentation/instagram-platform/content-publishing",
+        "https://developers.facebook.com/documentation/graph-api/overview/rate-limiting/",
+        "https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/",
+        "https://developers.facebook.com/documentation/graph-api/webhooks/getting-started/webhooks-for-instagram"
+      ],
+      "github": [
+        "facebook/facebook-nodejs-business-sdk",
+        "facebook/facebook-python-business-sdk",
+        "fbsamples/reels_publishing_apis"
+      ],
+      "secondary": [
+        "https://www.thinkwithgoogle.com/",
+        "https://www.nngroup.com/articles/"
+      ]
     }
   },
   "coverage_contract": {
-    "profiles": 117,
+    "profiles": 118,
     "every_profile_requires": [
       "source_packs",
       "source_tiers.primary",
@@ -13604,9 +13791,9 @@
   },
   "live_registry_sync": {
     "table": "public.ercan_os_agent_expertise_profiles",
-    "verified_live_count": 117,
+    "verified_live_count": 118,
     "verified_at": "2026-12-10",
-    "verification": "Authenticated Vinterro One Supabase registry; 117/117 agents and expertise profiles verified, including Drag&Drop Shopify ID 117."
+    "verification": "Authenticated Vinterro One Supabase registry; 118/118 agents and expertise profiles verified, including Instagram Specialist Agent ID 118 with 17 enabled authority sources."
   },
   "academic_evidence": {
     "enabled": true,
