@@ -17,6 +17,7 @@ Load `docs/standards/DRAGDROP_SINGLE_DRAFT_THEME.md` before **every Shopify them
 ## Permanent Drag&Drop Shopify runtime specialist
 
 - Runtime identity: **Drag&Drop Shopify Permanent Specialist**; agent key: `draganddrop-shopify`; UUID: `d85cded8-4456-41bf-8569-2b29df352307`; project scope: `drag-drop`.
+- Codex native agent: `draganddrop_shopify_operator`, bound to this exact runtime identity (not an alias of the project lead).
 - This is a separate permanent Vinterro One runtime identity, not a temporary agent and not an adapter alias for the project lead.
 - Vinterro One remains central orchestrator. `Drag&Drop Baş Uzman Ajanı` remains project lead.
 - `/draganddrop` and `/shopify` route to this specialist. Combined invocation is one task and one specialist instance.
