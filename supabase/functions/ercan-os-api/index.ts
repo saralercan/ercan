@@ -26,7 +26,9 @@ const now = () => new Date().toISOString()
 const slugify = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || crypto.randomUUID().slice(0, 8)
 
 const MASTER_TRIGGER = /(?:\/agent\s+\/auto\s+\/all\b|\/agent\s+\/all\b|ajanları çalıştır|ajanlari calistir|tüm ajanları çalıştır|tum ajanlari calistir|bütün ajanları çalıştır|butun ajanlari calistir|run agents|run the agents|run all agents)/i
-const DRAGDROP_SHOPIFY_AGENT_NAME = 'Drag&Drop Shopify Uzman Ajanı'
+const DRAGDROP_SHOPIFY_AGENT_NAME = 'Drag&Drop Shopify Permanent Specialist'
+const DRAGDROP_SHOPIFY_AGENT_ROLE = 'dragdrop_shopify_specialist'
+const DRAGDROP_SHOPIFY_AGENT_UUID = 'd85cded8-4456-41bf-8569-2b29df352307'
 const DRAGDROP_PROJECT_SLUG = 'drag-drop'
 const DRAGDROP_SHOPIFY_COMMAND = /(?:^|\s)\/(?:draganddrop|shopify)(?=\s|$)/i
 
@@ -164,7 +166,11 @@ function selectAgentPod(
     project.slug === DRAGDROP_PROJECT_SLUG || normalizeRouteText(project.name) === 'drag and drop'
   ))
   const dragDropShopifyAgent = isDragDropProject
-    ? projectAgents.find((a: any) => a.name === DRAGDROP_SHOPIFY_AGENT_NAME && a.role === 'shopify_project_specialist') || null
+    ? projectAgents.find((a: any) =>
+        a.id === DRAGDROP_SHOPIFY_AGENT_UUID &&
+        a.name === DRAGDROP_SHOPIFY_AGENT_NAME &&
+        a.role === DRAGDROP_SHOPIFY_AGENT_ROLE
+      ) || null
     : null
   const routeBlocked = (explicitDragDropShopifyCommand || isDragDropProject) && !dragDropShopifyAgent
 
@@ -211,12 +217,12 @@ function selectAgentPod(
     .sort((a,b) => b[1] - a[1])
     .map(([name,score]) => ({ ...(byName.get(name) || {}), routing_score: score }))
 
-  const primary = explicitDragDropShopifyCommand && dragDropShopifyAgent
-    ? ({ ...dragDropShopifyAgent, routing_score: 220 })
-    : projectLead
-      ? ({ ...projectLead, routing_score: Math.max(scores.get(projectLead.name) || 0, 120) })
-      : masterMode
-        ? ({ ...(byName.get('Orchestrator') || ranked[0] || activeAgents[0] || {}), routing_score: scores.get('Orchestrator') || ranked[0]?.routing_score || 0 })
+  const primary = masterMode
+    ? ({ ...(byName.get('Orchestrator') || projectLead || ranked[0] || activeAgents[0] || {}), routing_score: scores.get('Orchestrator') || scores.get(projectLead?.name || '') || ranked[0]?.routing_score || 0 })
+    : explicitDragDropShopifyCommand && dragDropShopifyAgent
+      ? ({ ...dragDropShopifyAgent, routing_score: 220 })
+      : projectLead
+        ? ({ ...projectLead, routing_score: Math.max(scores.get(projectLead.name) || 0, 120) })
         : (ranked[0] || byName.get('Orchestrator') || activeAgents[0] || null)
 
   const selected: any[] = []
