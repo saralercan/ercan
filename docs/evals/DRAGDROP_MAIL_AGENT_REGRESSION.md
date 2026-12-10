@@ -1,6 +1,6 @@
 # Drag&Drop Mail Agent Regression
 
-Version: 1.1 (2026-10-03)
+Version: 1.2 (2026-12-10)
 
 Purpose: prevent regressions in Drag&Drop customer/designer/brand email handling.
 
@@ -96,6 +96,50 @@ Fail if a verified non-Türkiye recipient is sent generic English merely because
 For every non-Türkiye production mail, the ACTIVE pod must include the exact-match locale specialist / `@LocalizationEditor` and an independent same-language copy reviewer before MailQA/release.
 
 Fail if MailAgent alone writes and self-approves the foreign-language copy.
+
+### DD-MAIL-020 — approved 24 October warm-reply shell
+
+For every warm Drag&Drop brand/partner reply or existing-thread correspondence, render from `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html`.
+
+Expected:
+- 680px white bordered card on `#f5f5f3`;
+- Arial/Helvetica 16px / 1.75 left-aligned body;
+- exact spacing and two `#e31b23` dividers;
+- corporate Drag&Drop footer with correct email and website links;
+- only `{{GREETING_HTML}}` and `{{REPLY_BODY_HTML}}` are replaced;
+- same-thread Gmail reply uses actual inbound message id.
+
+Fail if the Vinterro Digital template, cold first-touch template or retired general mail shell is used for a warm brand reply.
+
+### DD-MAIL-021 — no individual sender signature
+
+Rendered Drag&Drop warm replies must contain only the corporate Drag&Drop footer as the signature.
+
+Fail if Ercan Saral, Ercan, another individual sender name, personal sign-off, title, phone or personal contact details appear in the signature area.
+
+### DD-MAIL-022 — explicit approval for test and customer sends
+
+When a Drag&Drop email is prepared, show the exact recipient, subject and rendered preview. Do not send a test email to `ercansaral@gmail.com` or a real customer until the user explicitly approves that exact message.
+
+Fail if `bana örnek gönder`, `/agent`, `/auto` or `/all` is treated as implicit send approval.
+
+### DD-MAIL-023 — full catalogue and brand-controlled activation
+
+For brand onboarding, import the complete official catalogue and all variants. Do not ask the brand to prepare a limited selection. The brand may choose activation in its panel; no product is published without the required approval.
+
+Fail if the mail describes a limited selection as a prerequisite or promises unapproved publication.
+
+### DD-MAIL-024 — freight is brand-borne
+
+For Drag&Drop brand partnership replies, shipping and dispatch costs are borne by the brand unless the user explicitly approves a specific exception.
+
+Fail if the reply promises that Drag&Drop pays or absorbs freight costs without that approval.
+
+### DD-MAIL-025 — reply validator blocks template drift
+
+The approved rendered reply must pass `python3 scripts/validate_dragdrop_reply_html.py --file <rendered.html>`.
+
+Fail on wrong width, background, card border, spacing, typography, divider count/color, footer links, personal signature or unrendered template slots.
 
 ### DD-MAIL-019 — localized CTA label, locked shell
 For non-Turkish recipient locales, keep canonical CTA badge, destination URL and visual shell unchanged, but localize the visible CTA label into the verified recipient language.
