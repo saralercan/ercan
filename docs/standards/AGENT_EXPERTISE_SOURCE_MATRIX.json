@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-10T19:12:28.938Z",
+  "generated_at": "2026-12-10T19:14:30.938Z",
   "agent_count": 117,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
@@ -13584,7 +13584,7 @@
     }
   },
   "coverage_contract": {
-    "profiles": 116,
+    "profiles": 117,
     "every_profile_requires": [
       "source_packs",
       "source_tiers.primary",
