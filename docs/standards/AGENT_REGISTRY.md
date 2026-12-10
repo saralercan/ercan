@@ -2,13 +2,17 @@
 
 All listed agents inherit root `AGENTS.md`, `AGENCY_EXCELLENCE_STANDARD.md`, `AGENT_CONTINUAL_EXPERTISE_ENGINE.md`, their per-agent profile in `AGENT_EXPERTISE_SOURCE_MATRIX.json`, `AGENT_ENGINEERING.md`, task-relevant domain standards and their project adapter under `projects/`. Stable/JIT specialists inherit the principal-level craft, source, verification and delivery bar through their stable owners. This registry defines routing focus, not separate constitutions.
 
-## Drag&Drop Shopify execution adapter alias
+## Permanent Drag&Drop Shopify specialist
 
-`draganddrop-shopify` / Codex `draganddrop_shopify_operator` is a permanent execution adapter for the existing `Drag&Drop Baş Uzman Ajanı` project-lead identity. It owns the `/draganddrop` and Drag&Drop-scoped `/shopify` command aliases, but it is **not** an additional runtime agent and must not increase the runtime identity count. The existing Shopify Agent, Shopify Theme Developer and E-commerce Expert remain distinct specialist handoffs.
+`draganddrop-shopify` / Codex `draganddrop_shopify_operator` is a distinct permanent Vinterro One core specialist (runtime ID 117), not an alias for the existing `Drag&Drop Baş Uzman Ajanı`. It owns `/draganddrop` and Drag&Drop-scoped `/shopify`; the existing Drag&Drop Baş Uzman Ajanı remains project lead and Vinterro One remains central orchestrator. The Shopify Agent, Shopify Theme Developer and E-commerce Expert remain distinct specialist handoffs.
 
-## Live runtime mirror additions — 90–116
+## Permanent Instagram specialist
 
-These are **production runtime identities** mirrored from the authenticated Vinterro One `ercan_os_agents` registry. They do not change the separate 52 stable routing-identity architecture. Runtime numbering here follows the canonical mirror order; the live total remains dynamic and may grow beyond 103.
+`instagram-specialist` / Codex `instagram_specialist_operator` is a distinct permanent global Vinterro One platform specialist (runtime ID 118). It owns `/instagram` and materially relevant Instagram-specific operations. The existing Vinterro Social OS Baş Uzman Ajanı remains project lead; Social Media Director remains cross-channel strategy owner; Reklam Ajansı owns paid media and spend. Instagram actions are workspace-scoped and publishing/DM/moderation remain approval-gated.
+
+## Live runtime mirror additions — 90–118
+
+These are **production runtime identities** mirrored from the authenticated Vinterro One `ercan_os_agents` registry. They do not change the separate 52 stable routing-identity architecture. Runtime numbering here follows the canonical mirror order; the live total is dynamic and may grow.
 
 | # | Runtime agent | Routing responsibility |
 |---:|---|---|
@@ -39,6 +43,8 @@ These are **production runtime identities** mirrored from the authenticated Vint
 | 114 | Vinterro Digital Outreach Ajanı | Canonical Vinterro Digital first-touch orchestration, account-level dedupe, verified prospect context, locale routing and MailAgent handoff. |
 | 115 | Vinterro Digital Mail Ajanı | Canonical Vinterro Digital Gmail execution, locked template/sender, account-claim gate, same-thread reply integrity and post-send MailQA. |
 | 116 | Sales Intelligence Agent | Vinterro Digital company/prospect intelligence: public-business discovery/enrichment, passive missing/broken website opportunity audit, account dedupe, qualification/scoring and evidence handoff; no send authority. |
+| 117 | Drag&Drop Shopify Permanent Specialist | Distinct permanent Drag&Drop/Shopify core specialist; /draganddrop and /shopify, catalog/theme/commerce operations under the existing Drag&Drop project lead. |
+| 118 | Instagram Specialist Agent | Distinct permanent global Instagram platform specialist; /instagram, official Meta API capability/permissions, organic content, publishing readiness, community/DM, Insights, workspace isolation and QA. |
 
 Mirror authority:
 - runtime membership/count: live `public.ercan_os_agents`;
@@ -399,6 +405,7 @@ JIT skill: `.agents/skills/mobile-app-specialist/SKILL.md`.
 - `@SocialPublishingOps` — provider-neutral publishing/scheduling architecture, media state, retries, idempotency and reconciliation.
 - `@SocialAgentOps` — approved agent-operated social workflows over authenticated provider surfaces.
 - `@SocialAnalytics` — channel/content performance and iteration analysis.
+- `@InstagramSpecialist` — Instagram-specific account/API permissions, organic content, publishing readiness, community/DM, Insights and platform QA; stable runtime ID instagram-specialist.
 - `@ContentRecycling` — cross-channel reuse of validated source content without brand drift or low-value duplication.
 
 JIT skills: `.agents/skills/social-growth-specialist/SKILL.md` and `.agents/skills/social-publisher-architecture/SKILL.md` when publishing is in scope. For YouTube channel systems, also load `.agents/skills/youtube-growth-engine/SKILL.md` + `docs/standards/YOUTUBE_GROWTH_ENGINE.md`; the lane composes these same stable identities with brand/SEO support as required.
@@ -554,3 +561,16 @@ Every new agent inherits the central contract by default. Add it here only when 
 - **Brand scope:** existing agreed brands plus `CONTRACT_RECEIVED`, `APPROVED`, `PRODUCTS_RECEIVED` and `CONTRACT_EXECUTED`; contract receipt is not treated as execution.
 - **Identifiers:** unique internal SKU and internal Code 128 in `draganddrop.internal_barcode` only; GTIN/EAN/UPC requires manufacturer or verified GS1 allocation.
 - **Routing:** distinct permanent runtime identity, not an alias for the project lead. Automatically select for relevant Drag&Drop/Shopify work; unrelated tasks STANDBY.
+
+
+## Instagram Specialist runtime contract
+
+- Runtime ID: 118; stable ID: instagram-specialist.
+- Display name: Instagram Specialist Agent.
+- Command: /instagram.
+- Codex native role: instagram_specialist_operator.
+- Project lead: Vinterro Social OS Baş Uzman Ajanı for Social OS work.
+- Default activation: JIT / STANDBY.
+- Paid-media owner: Reklam Ajansı.
+- Publishing, DM sending, moderation, account settings and connection/permission changes require their own explicit approval and current provider capability.
+- Authority map: docs/standards/AGENT_EXPERTISE_SOURCE_MATRIX.json; standard: docs/standards/INSTAGRAM_AGENT.md; skill: .agents/skills/instagram-specialist/SKILL.md.
