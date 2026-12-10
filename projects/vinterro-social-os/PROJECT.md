@@ -10,4 +10,4 @@
 
 Vinterro Social OS is a multi-workspace social operations product. A project record, a Social OS workspace and a provider account are separate identities. Resolve and verify all three before acting.
 
-The Instagram Agent is prepared as runtime ID 118 but is not live until the registration migration is applied and the live registry, expertise sources, manifests and routing are synchronized.
+The Instagram Specialist Agent is prepared as runtime ID 118 but is not live until the registration migration is applied and the live registry, expertise sources, manifests and routing are synchronized.

@@ -1,4 +1,4 @@
-# Instagram Agent — Regression and Acceptance Suite
+# Instagram Specialist Agent — Regression and Acceptance Suite
 
 **Target identity:** instagram-agent / planned runtime ID 118  
 **Status:** NOT RUN — the live registry migration is pending.  

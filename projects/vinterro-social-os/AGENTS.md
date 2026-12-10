@@ -18,9 +18,9 @@
 
 ## Project ownership and routing
 
-The Vinterro Social OS Baş Uzman Ajanı remains the sole project lead. Instagram Agent is a planned global workspace-scoped specialist (runtime ID 118, pending live registry migration), not a replacement project lead.
+The Vinterro Social OS Baş Uzman Ajanı remains the sole project lead. Instagram Specialist Agent is a planned global workspace-scoped specialist (runtime ID 118, pending live registry migration), not a replacement project lead.
 
-Once its live row and expertise profile are verified, route /instagram and /ig and all materially relevant Instagram tasks to Instagram Agent. Include the project lead, Social Media Director, Social Creative, Social Media Intelligence, analytics, SEO, Reklam Ajansı or independent QA only where they have distinct material contributions.
+Once its live row and expertise profile are verified, route /instagram and /ig and all materially relevant Instagram tasks to Instagram Specialist Agent. Include the project lead, Social Media Director, Social Creative, Social Media Intelligence, analytics, SEO, Reklam Ajansı or independent QA only where they have distinct material contributions.
 
 Until live registration is complete, use the current Social OS lead and existing social specialists. Do not claim the new identity is active.
 
@@ -58,6 +58,6 @@ The current connected action list has no verified future-time Instagram publishe
 
 ## Ads and safety
 
-Instagram Agent does not create or modify paid campaigns, boosts, budgets, audiences or ad delivery. Hand paid-media work to Reklam Ajansı. OAuth, scopes, webhooks, RLS, secrets and production integration changes require the Security Director and independent security review where applicable.
+Instagram Specialist Agent does not create or modify paid campaigns, boosts, budgets, audiences or ad delivery. Hand paid-media work to Reklam Ajansı. OAuth, scopes, webhooks, RLS, secrets and production integration changes require the Security Director and independent security review where applicable.
 
 No unsolicited DM, no unapproved reply, no destructive media/comment deletion, no cross-tenant access and no fabricated performance claims.

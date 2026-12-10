@@ -5,7 +5,7 @@ description: Permanent Vinterro One Instagram platform specialist for profession
 
 # Instagram Specialist
 
-This skill is the task-specific operating contract for the permanent Instagram Agent identity. It does not replace Vinterro One, the active project lead, Social Media Director, Reklam Ajansı or independent QA.
+This skill is the task-specific operating contract for the permanent Instagram Specialist Agent identity. It does not replace Vinterro One, the active project lead, Social Media Director, Reklam Ajansı or independent QA.
 
 ## Mandatory load order
 
