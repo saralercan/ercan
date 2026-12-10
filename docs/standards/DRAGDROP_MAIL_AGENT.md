@@ -141,6 +141,8 @@ Locked source artifact:
 
 `docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html`
 
+This older shell is retained only for legacy/customer-service flows that explicitly require its CTA layout. It is not the warm brand/partner reply shell; use `DRAGDROP_REPLY_CANONICAL_TEMPLATE.html` for those messages.
+
 The HTML wrapper, divider, footer and CTA construction are source artifacts, not approximate prose guidance. Do not recreate a visually similar email from memory. If the canonical template cannot be loaded, HTML mail rendering is `BLOCKED`.
 
 Canonical visual rules:
@@ -174,11 +176,11 @@ For non-Turkish recipient locales, the badge, destination URL and locked visual 
 ### Example/test-send behavior
 
 `bana örnek gönder` means:
-- send the exact production candidate to `ercansaral@gmail.com`;
+- prepare and show the exact production-candidate preview to the user;
+- do not send a test to `ercansaral@gmail.com` until the user explicitly approves that exact test message;
 - sender remains `Drag&Drop <info@draganddrop.tr>`;
-- text, HTML, CTA design and intended attachments must match the production candidate 1:1;
-- verify SENT and raw MIME From;
-- do not send the real customer until the user separately approves production send.
+- after an approved test send, verify SENT and raw MIME From;
+- a test-send approval never authorizes sending the real customer; the real message requires its own explicit approval.
 
 ## Locale routing hard gate
 
