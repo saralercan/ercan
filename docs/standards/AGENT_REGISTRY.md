@@ -2,9 +2,9 @@
 
 All listed agents inherit root `AGENTS.md`, `AGENCY_EXCELLENCE_STANDARD.md`, `AGENT_CONTINUAL_EXPERTISE_ENGINE.md`, their per-agent profile in `AGENT_EXPERTISE_SOURCE_MATRIX.json`, `AGENT_ENGINEERING.md`, task-relevant domain standards and their project adapter under `projects/`. Stable/JIT specialists inherit the principal-level craft, source, verification and delivery bar through their stable owners. This registry defines routing focus, not separate constitutions.
 
-## Drag&Drop Shopify execution adapter alias
+## Permanent Drag&Drop Shopify runtime identity
 
-`draganddrop-shopify` / Codex `draganddrop_shopify_operator` is a permanent execution adapter for the existing `Drag&Drop Baş Uzman Ajanı` project-lead identity. It owns the `/draganddrop` and Drag&Drop-scoped `/shopify` command aliases, but it is **not** an additional runtime agent and must not increase the runtime identity count. The existing Shopify Agent, Shopify Theme Developer and E-commerce Expert remain distinct specialist handoffs.
+`draganddrop-shopify` / Codex `draganddrop_shopify_operator` is a separate permanent runtime identity (UUID `d85cded8-4456-41bf-8569-2b29df352307`) scoped to the Drag&Drop project. It owns the explicit `/draganddrop` and `/shopify` command aliases and is automatically included for materially relevant Drag&Drop tasks. It is **not** an alias of the project lead. Vinterro One remains central orchestrator; `Drag&Drop Baş Uzman Ajanı` remains project lead. The general Shopify Agent, Shopify Theme Developer and E-commerce Expert remain distinct supporting specialists.
 
 ## Live runtime mirror additions — 90–117
 
@@ -39,7 +39,7 @@ These are **production runtime identities** mirrored from the authenticated Vint
 | 114 | Vinterro Digital Outreach Ajanı | Canonical Vinterro Digital first-touch orchestration, account-level dedupe, verified prospect context, locale routing and MailAgent handoff. |
 | 115 | Vinterro Digital Mail Ajanı | Canonical Vinterro Digital Gmail execution, locked template/sender, account-claim gate, same-thread reply integrity and post-send MailQA. |
 | 116 | Sales Intelligence Agent | Vinterro Digital company/prospect intelligence: public-business discovery/enrichment, passive missing/broken website opportunity audit, account dedupe, qualification/scoring and evidence handoff; no send authority. |
-| 117 | Drag&Drop Shopify Uzman Ajanı | Permanent Drag&Drop project-scoped Shopify specialist; complete brand/contract inventory, official catalog and concept-store research, logos, variants, internal SKU/Code 128 barcode, manufacturer GTIN integrity, SEO and channel synchronization. |
+| 117 | Drag&Drop Shopify Permanent Specialist | Separate permanent Drag&Drop Shopify runtime identity; full contract/approved-brand inventory, official logo and product research followed by concept-store corroboration, complete catalog, internal SKU/Code 128 barcode, GTIN integrity, SEO and channel synchronization. |
 
 Mirror authority:
 - runtime membership/count: live `public.ercan_os_agents`;
