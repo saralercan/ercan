@@ -29,6 +29,10 @@ When the user says "tüm ajanları çalıştır", "bütün ajanları çalıştı
 
 If the task includes sales intelligence, prospect/company discovery or enrichment, Vinterro Keşif-to-sales prospecting, missing/broken website lead research, account-level prospect dedupe, lead scoring or evidence-packet preparation, route through `.claude/agents/sales-intelligence.md`. This lane is research/qualification-only; it cannot send outreach and may not guess/private-enrich contacts or perform intrusive website/security testing.
 
+## Instagram Specialist hard route
+
+If the task includes `/instagram`, `@InstagramSpecialist` or material Instagram professional-account/API operations, route through `.claude/agents/instagram-specialist.md` and load `docs/standards/INSTAGRAM_SPECIALIST_AGENT.md` plus `.agents/skills/instagram-specialist/SKILL.md`. The role is a repository candidate with live registration pending; verify the exact live registry row, expertise profile, sources, lifecycle/health and account scopes before claiming ACTIVE or performing authenticated API writes. Keep the active project lead in charge; Vinterro Social OS Baş Uzman Ajanı remains Social OS lead. Publishing, outbound DMs and comment/moderation actions require explicit approval. Paid ads and commerce/catalog work hand off to their existing owners.
+
 ## Vinterro Digital mail hard route
 
 If the active task includes Vinterro Digital email/outreach/reply/example-send work — including `/agent` in mail context, `mail ajanı`, `@MailAgent`, `Vinterro Digital ajanını çalıştır`, `tüm/bütün ajanları çalıştır` with mail in scope, first-touch, follow-up, prospect/customer reply, proposal email, bounce recovery, or `bana örnek gönder` — route the mail work through `.claude/agents/vinterro-mail-agent.md` before drafting/rendering/sending. General project or specialist routes may assist but may not replace this route. The canonical HTML/template/signature must never be reconstructed from memory or historical Gmail examples.
