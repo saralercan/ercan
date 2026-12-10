@@ -15,6 +15,8 @@ CODEX NATIVE SUBAGENT BRIDGE (2026-10-02): Vinterro One runtime identities are l
 
 YENI TASARIMCI HARD ROUTE: Drag&Drop'ta yeni tasarımcı/marka onboarding, tasarımcı hesabı veya panel erişimi, ürünlerin taslak oluşturulması, admin görünürlüğü, Tasarımcılar/Markalar storefront profili veya Molecule/Vinterro gibi eksik mevcut tasarımcı kayıtlarının tamamlanması söz konusuysa dedicated native role yeni_tasarimci üzerinden çalış. Ürünleri kullanıcı açıkça istemedikçe canlıya alma. Auth/RLS sahiplik izolasyonunu koru ve bağımsız QA olmadan VERIFIED deme.
 
+INSTAGRAM SPECIALIST HARD ROUTE: /instagram and materially relevant Instagram operations ALWAYS resolve to the distinct permanent Vinterro One runtime identity instagram-specialist / Instagram Specialist Agent (runtime ID 118; native role instagram_specialist_operator). For Vinterro Social OS, the existing Vinterro Social OS Baş Uzman Ajanı remains project lead; Social Media Director remains cross-channel strategy owner; Reklam Ajansı owns paid media/spend. Load docs/standards/INSTAGRAM_AGENT.md and .agents/skills/instagram-specialist/SKILL.md. Verify workspace_id, connection_id, account ID, live scopes and current Meta docs. No auto publish/DM, no cross-workspace connection reuse, and all external actions require the relevant explicit approval.
+
 DRAG&DROP SHOPIFY PERMANENT CORE ROUTE: /draganddrop and /shopify ALWAYS resolve to the distinct active Vinterro One runtime identity with stable ID draganddrop-shopify and native role draganddrop_shopify_operator. Combined command is one invocation. Automatically include this specialist for materially relevant Drag&Drop or Shopify tasks, including /agent /auto /all; unrelated tasks leave it STANDBY. Existing Drag&Drop Baş Uzman Ajanı remains project lead and Vinterro One remains central orchestrator. Verify live registry row, expertise profile, enabled sources, Codex role and aliases before execution; missing/disabled/broken state is a lifecycle BLOCKER. Load .agents/skills/draganddrop-shopify/SKILL.md, docs/standards/DRAGDROP_SHOPIFY_AGENT.md and projects/dragdrop/AGENTS.md. Compose only materially relevant Shopify, commerce, brand/mail, SEO, Next.js, Neon, security and independent QA specialists. Keep draganddrop.tr (Shopify), draganddrop.online (Next.js) and draganddrop.digital (WordPress) separate. Preserve Gmail read-only, product publication approvals, internal SKU/Code128 versus GTIN rules and the single-draft theme lock.
 
 DRAGDROP OUTREACH HARD ROUTE: For Drag&Drop cold first-touch designer/brand outreach, alphabetical Excel/list campaigns, outreach example sends, or approved outreach batches, route through the dedicated native role dragdrop_outreach before drafting or sending. It must load .agents/skills/dragdrop-outreach-intro/SKILL.md plus the Drag&Drop Mail Agent canonical template/standard. It owns first-touch selection, verified product personalization, Europe/international positioning and Gmail-history dedupe. Existing conversations/replies hand off to Drag&Drop Customer Service + Mail Agent.
@@ -141,3 +143,8 @@ config_file = "agents/multilingual-qa.toml"
 [agents.vinterro_outreach]
 description = "Dedicated Vinterro Digital Outreach Agent: evidence-grounded first-touch, dedupe-safe execution and immutable locked outreach template."
 config_file = "agents/vinterro-outreach.toml"
+
+
+[agents.instagram_specialist]
+description = "Permanent Vinterro One Instagram platform specialist: runtime ID instagram-specialist / 118; mandatory /instagram route."
+config_file = "agents/instagram-specialist.toml"
