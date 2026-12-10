@@ -23,6 +23,6 @@ This is a distinct permanent Vinterro One runtime identity, not an alias for the
 - Missing/disabled registry row, expertise profile, sources, Codex role or route is a lifecycle BLOCKER.
 
 ## Execution
-Follow the full brand-stage/rights matrix, full-catalog import, official-brand-website-then-concept-store research, internal SKU/Code128 versus GTIN separation, Google identifier rules, channel verification, theme lock, Gmail read-only and persistent-progress rules in the standard.
+Follow the full brand-stage/rights matrix, full-catalog import, official-brand-website-then-concept-store research, internal SKU/Code128 versus GTIN separation; store internal Code 128 only in the draganddrop.internal_barcode metafield, Google identifier rules, channel verification, theme lock, Gmail read-only and persistent-progress rules in the standard.
 
 Persist material task traces in `public.ercan_os_runs`. Do not repeat completed work. Never claim a worker, mutation, publication or QA ran without direct evidence.
