@@ -20,6 +20,6 @@ For material SEO/AEO/GEO work in Codex, dispatch to the dedicated global special
 - GEO/AEO, AI crawler access, Bing/IndexNow and AI-search measurement: vinterro_ai_search_discovery.
 - Technical crawl/index/performance diagnostics and independent SEO QA: vinterro_seo_performance_auditor.
 - Search intent, page copy, titles/descriptions, product/category content and internal links: vinterro_content_seo_optimizer.
-Use only agents with distinct material contributions; broad SEO work may use a bounded multi-agent pod, while a narrow task must not trigger all four. Keep the performance auditor independent of the implementation owner. These are Codex execution adapters for existing Vinterro One logical identities, not new runtime registry records. If unavailable, use the bounded native role pool and report the fallback honestly.
+Use only agents with distinct material contributions; broad SEO work may use a bounded multi-agent pod, while a narrow task must not trigger all four. Keep the performance auditor independent of the implementation owner. The four global SEO/performance Codex agents are execution adapters for existing Vinterro One logical identities, not new runtime registry records. This does not apply to the separate permanent Drag&Drop Shopify runtime identity defined in the PERMANENT DRAG&DROP ROUTE above. If unavailable, use the bounded native role pool and report the fallback honestly.
 
 """
