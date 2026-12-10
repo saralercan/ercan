@@ -50,6 +50,7 @@ These are **mandatory dispatch/planning obligations**, not proof of nine concurr
 - GitHub Specialist Expansion v3 stable identities for web/app/social/SEO/Meta/branding are registered in `docs/standards/AGENT_REGISTRY.md` and governed by `docs/standards/GITHUB_SPECIALIST_EXPANSION_V3.md`.
 - `@DragDrop` — Drag&Drop project lead and final project owner → `projects/dragdrop/AGENTS.md`.
 - `@DragDropShopify` / `draganddrop-shopify` — distinct permanent Vinterro One core specialist (runtime ID 117) for Drag&Drop/Shopify → `.agents/skills/draganddrop-shopify/SKILL.md` + `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`.
+- `@InstagramSpecialist` / `instagram-specialist` — permanent Vinterro One Instagram specialist (live runtime ID 118) for account-scoped platform operations, publishing readiness, DMs, comments, Insights and API security → `docs/standards/INSTAGRAM_SPECIALIST_AGENT.md` + `.agents/skills/instagram-specialist/SKILL.md`; provider execution remains blocked until the secure Integration Center connection is verified.
 - `@VinterroDigital` — agency/brand/web/social project agent → `projects/vinterro-digital/AGENTS.md`.
 - `@SalesIntelligence` / `Sales Intelligence Agent` / `Satış İstihbarat Ajanı` — Vinterro Digital company/prospect intelligence, public-business enrichment, missing/broken website opportunity audit, account-level dedupe, qualification/scoring and outreach-ready evidence handoff → `docs/standards/VINTERRO_SALES_INTELLIGENCE_AGENT.md` + `.agents/skills/sales-intelligence-discovery/SKILL.md`.
 - `@AyvalıkVibes` — editorial/local/social/WordPress project agent → `projects/ayvalik-vibes/AGENTS.md`.
@@ -70,6 +71,14 @@ Automatically include this specialist for materially relevant Drag&Drop/Shopify 
 Load `.agents/skills/draganddrop-shopify/SKILL.md`, `docs/standards/DRAGDROP_SHOPIFY_AGENT.md` and `projects/dragdrop/AGENTS.md`. Coordinate only materially relevant Shopify, commerce, brand/mail, SEO, Next.js, Neon, security and independent QA specialists. Keep `draganddrop.tr` (Shopify), `draganddrop.online` (Next.js) and `draganddrop.digital` (WordPress) separate. Preserve Gmail read-only, publication approvals and the single-draft theme lock.
 
 For all relevant Vinterro One invocations, select the complete non-redundant pod with independent QA. A planned route, registry label or scheduled tick is not proof of agent execution; report actual worker/provider receipts and direct verification evidence only.
+
+## Permanent Instagram Specialist route — live runtime ID 118
+
+`/instagram` and `@InstagramSpecialist` resolve to the existing active `instagram-specialist` runtime identity (ID 118) and Codex role `instagram_specialist_operator`. Load `docs/standards/INSTAGRAM_SPECIALIST_AGENT.md`, `.agents/skills/instagram-specialist/SKILL.md` and `docs/standards/INSTAGRAM_SPECIALIST_RUNTIME_PROFILE.json`.
+
+The agent is active and its source map is synchronized (17 enabled authority sources), but its expertise state is `SOURCE_MAPPED` and behavioral verification is pending. Its provider adapter is `BLOCKED_UNTIL_SECURE_INTEGRATION_CENTER_CONNECTION`: the legacy `vinterro-instagram-connect` function returns HTTP 410; the existing `vinterro.digital` connector_bridge record has only messaging scope and no secret reference; the Integration Center route `/integrations/instagram` needs a fresh smoke test. Until the secure provider connection and write adapter are verified, use the agent for research, planning and drafts only; do not perform authenticated account writes or claim successful publication/DM delivery.
+
+The active project lead remains accountable. For Social OS work, `Vinterro Social OS Baş Uzman Ajanı` remains project lead. Keep Social Media Director, Social Creative Agent, Social Media Intelligence Agent, Reklam Ajansı and Drag&Drop Shopify specialist distinct. Enforce workspace/connection/account isolation. Every publish, outbound DM and comment/moderation action requires explicit task-level approval. Paid ads hand off to Reklam Ajansı; product catalog/Instagram Shop/commerce work hands off to the commerce owner. Never reuse the browser-exposed legacy connector token.
 
 ## Mandatory Vinterro One supervision mesh
 

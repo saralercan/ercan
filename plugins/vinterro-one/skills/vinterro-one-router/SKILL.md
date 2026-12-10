@@ -52,6 +52,18 @@ For `/draganddrop`, `/shopify`, `/draganddrop /shopify`, or any materially relev
 
 Do not fan out the full registry or claim a worker ran without current execution evidence.
 
+### Instagram Specialist route — active runtime ID 118
+
+For `/instagram`, `@InstagramSpecialist`, or materially Instagram-specific account/API operations:
+- route to the existing active `instagram-specialist` runtime identity (ID 118) and load `docs/standards/INSTAGRAM_SPECIALIST_AGENT.md`, `docs/standards/INSTAGRAM_SPECIALIST_RUNTIME_PROFILE.json` and `.agents/skills/instagram-specialist/SKILL.md`;
+- preserve the current project lead; Vinterro Social OS Baş Uzman Ajanı remains Social OS project lead;
+- note that expertise is `SOURCE_MAPPED`, behavioral verification is pending and provider writes are blocked until secure Integration Center verification;
+- never call the deprecated `vinterro-instagram-connect` function (HTTP 410); the `/integrations/instagram` route requires a fresh smoke test;
+- treat the inspected `vinterro.digital` connector_bridge record as NOT_VERIFIED: only messaging scope, no secret_reference, no cross-workspace reuse;
+- keep Social Media Director, Social Creative Agent, Social Media Intelligence Agent, Reklam Ajansı and Drag&Drop Shopify specialist distinct;
+- require explicit approval per post publish, outbound DM and comment/moderation action; enforce workspace/connection/account isolation and never reuse the browser-exposed legacy connector token;
+- hand paid ads to Reklam Ajansı and product catalog/Instagram Shop/commerce to the authorized commerce owner.
+
 ### Drag&Drop mail routing invariant
 
 For any Drag&Drop customer, designer, brand, onboarding or Gmail task:
