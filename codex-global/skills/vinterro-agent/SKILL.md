@@ -16,6 +16,7 @@ Use this skill as the global entry point for Vinterro work in Codex.
 
 ## Specialist routing
 - /draganddrop and /shopify, and all materially relevant Drag&Drop/Shopify tasks: draganddrop_shopify_operator (distinct permanent runtime ID: draganddrop-shopify; project lead remains @DragDrop; load the Drag&Drop Shopify skill and standard).
+- /instagram and materially Instagram-specific account/API tasks: instagram_specialist_operator; load the Instagram Specialist standard and skill, verify live registration before account operations, and preserve per-post/per-DM/per-comment approval gates. Current candidate status: PENDING_LIVE_REGISTRY.
 - General Shopify platform support for other Vinterro projects: vinterro_shopify_operator
 - WordPress implementation and platform-specific technical SEO: vinterro_wordpress_seo
 - Next.js multilingual SEO, metadata, canonical, hreflang and localized structured data: vinterro_nextjs_i18n_seo
