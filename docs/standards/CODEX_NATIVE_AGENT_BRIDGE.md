@@ -42,7 +42,7 @@ Role config layers live under `.codex/agents/*.toml`.
 
 Any active Vinterro One identity can execute in Codex:
 
-1. Drag&Drop project lead for `/draganddrop` or Drag&Drop-scoped `/shopify` -> `draganddrop_shopify`; the delegated logical identity remains the existing `Drag&Drop Baş Uzman Ajanı`.
+1. Explicit `/draganddrop` and Drag&Drop-scoped `/shopify` -> `draganddrop_shopify_operator`, bound one-to-one to permanent runtime identity `draganddrop-shopify` (UUID `d85cded8-4456-41bf-8569-2b29df352307`); the existing `Drag&Drop Baş Uzman Ajanı` remains the separate project lead.
 2. Other project leads -> `vinterro_project_lead`
 3. Security identities -> `vinterro_security`
 4. QA/reviewer/auditor identities -> `vinterro_reviewer` or `vinterro_qa`
