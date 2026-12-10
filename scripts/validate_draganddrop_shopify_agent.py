@@ -66,6 +66,15 @@ def main() -> int:
         fail("matching expertise profile missing or mismatched", failures)
     if profile.get("research_policy", {}).get("internal_sku_format") != "DD-2TW-{ShopifyVariantID}":
         fail("expertise profile missing exact internal SKU convention", failures)
+    if profile.get("curriculum", {}).get("brand_directory_target", {}).get("page_handle") != "b2b-markalar":
+        fail("canonical B2B directory target missing from expertise curriculum", failures)
+    if profile.get("curriculum", {}).get("theme_mismatch_fail_closed", {}).get("requires_explicit_user_authorization") is not True:
+        fail("theme mismatch fail-closed policy missing", failures)
+    if "B2B brand directory canonical target" not in agent.get("instructions", ""):
+        fail("runtime instructions missing canonical B2B brand directory", failures)
+    if "Fail-closed theme mismatch observed 2026-12-10" not in agent.get("instructions", ""):
+        fail("runtime instructions missing theme mismatch guard", failures)
+
 
     root = PATHS["root"].read_text(encoding="utf-8")
     registry = PATHS["registry"].read_text(encoding="utf-8")
@@ -86,6 +95,13 @@ def main() -> int:
         (project, "draganddrop_shopify_operator", "project Codex identity"),
         (standard, "official brand website first", "logo/product source priority"),
         (standard, "verified concept/design stores", "concept-store fallback"),
+        (standard, "/pages/b2b-markalar", "canonical B2B brand directory"),
+        (standard, "templates/page.b2b-markalar.json", "B2B directory template"),
+        (standard, "/pages/tasarimcilar", "separate designer directory"),
+        (standard, "Fail-closed theme mismatch observed 2026-12-10", "theme mismatch fail-closed guard"),
+        (skill, "/pages/b2b-markalar", "skill canonical B2B directory"),
+        (skill, "/pages/tasarimcilar", "skill separate designer directory"),
+
         (standard, "DD-2TW-{ShopifyVariantID}", "internal SKU format"),
         (standard, "draganddrop.internal_barcode", "internal barcode metafield"),
         (standard, "identifier_exists=false", "Google identifier policy"),
