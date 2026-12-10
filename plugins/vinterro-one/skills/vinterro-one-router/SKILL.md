@@ -43,7 +43,7 @@ Do not eagerly load every agent prompt.
 For `/draganddrop`, `/shopify` when the active project is Drag&Drop, `/draganddrop /shopify`, or an equivalent Drag&Drop Shopify task:
 - resolve and activate the existing `Drag&Drop Baş Uzman Ajanı` runtime identity as project lead;
 - use the permanent execution adapter ID `draganddrop-shopify` / Codex role `draganddrop_shopify_operator`;
-- load `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`, `.agents/skills/draganddrop-shopify/SKILL.md` and `projects/dragdrop/AGENTS.md`;
+- load `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`, `.agents/skills/draganddrop-shopify/SKILL.md` and `projects/dragdrop/AGENTS.md`; if canonical repository files are unavailable, use `references/DRAGDROP_SHOPIFY_AGENT.md`;
 - treat the adapter as an alias/execution bridge, not a new runtime identity; never create a duplicate `ercan_os_agents` row;
 - compose existing Shopify Agent, Shopify Theme Developer, E-commerce Expert, relevant SEO/Next.js/channel specialists and independent QA/Security only when each contributes materially;
 - route `/shopify` for another explicitly named project through that project's own lead and the general Shopify specialist;
