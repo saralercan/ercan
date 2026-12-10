@@ -20,10 +20,27 @@ Load in this order:
 
 - `@DragDropCustomerService` -> Drag&Drop Müşteri Temsilcisi Ajanı
 - `@DragDropMailAgent` -> Drag&Drop Mail Ajanı
+- `/mail` in a Drag&Drop sender, recipient, thread or project context -> the existing Drag&Drop Mail Ajanı; never route that task to the Vinterro Digital mailbox or create a second mail agent.
 
 ## Core execution
 
 Locked sender: `Drag&Drop <info@draganddrop.tr>`.
+
+## `/mail` Gmail evidence and sequential-response hard gate
+
+When `/mail` or a mail-check/reply request is in Drag&Drop context:
+
+- Inspect only Gmail INBOX and SENT for `info@draganddrop.tr`. Do not inspect Drafts, Trash or Spam; do not call draft-list/read/create/update/send tools; do not treat draft contents as communication history.
+- Search both folders by brand/aliases, known sender and recipient addresses, and known domains. Exhaust pagination. Do not silently impose a 3-day/7-day window. If the requested scope cannot be fully searched, report `PARTIAL` and state what was checked.
+- Read each complete matching thread, not only the snippet. If the thread is truncated or a page is missing, do not claim full verification.
+- Compare the actual chronological INBOX and SENT messages in each relevant thread. If a later SENT message answers the latest inbound question, mark it answered and do not draft/send again. Do not treat an unrelated SENT thread as an answer without checking its content.
+- Keep a single ordered queue and handle one brand/reply at a time. Preserve the user's order; otherwise use the oldest genuinely unanswered message first.
+- A check request, `/mail`, `/agent`, `/auto`, `/all`, “devam” or “sıradaki” is read-only and never authorizes sending.
+- Show the exact recipient, subject, reply context and complete HTML preview in chat. Do not create a Gmail draft. Wait for explicit approval of that exact recipient and message.
+- Approval is single-use. “Gönder” after the displayed reply approves only that reply. “Gönder sıradakine geçelim” does not approve the next brand; present the next reply and wait again.
+- After approval, use the direct Gmail send action with the actual inbound message id as `reply_message_id`. Never use `send_draft` or create a new thread.
+- Verify the resulting SENT message, raw MIME From, empty BCC and unchanged thread id. If the send result is ambiguous, reconcile INBOX/SENT before retrying; never blindly resend.
+- Distinguish message counts from thread counts and state exact search coverage. Prior assistant summaries and memory are not mailbox evidence.
 
 For an inbound reply:
 - read the full thread;
