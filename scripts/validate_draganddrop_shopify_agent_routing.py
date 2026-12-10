@@ -59,7 +59,9 @@ def main() -> int:
         "docs/standards/DRAGDROP_SHOPIFY_AGENT.md": [expected_id, "198480756902", "draganddrop.online"],
         "codex-global/agents/vinterro-master.toml": [codex_name, expected_id],
         "codex-global/skills/vinterro-agent/SKILL.md": [codex_name, expected_id],
-        "plugins/vinterro-one/skills/vinterro-one-router/SKILL.md": [expected_id, codex_name, "/draganddrop", "/shopify"],
+        "plugins/vinterro-one/skills/vinterro-one-router/SKILL.md": [expected_id, codex_name, "/draganddrop", "/shopify", "references/DRAGDROP_SHOPIFY_AGENT.md"],
+        "docs/standards/CODEX_NATIVE_AGENT_BRIDGE.md": ["draganddrop_shopify", "Drag&Drop Baş Uzman Ajanı"],
+        "docs/standards/QUALIFIED_AGENT_ROUTING.md": ["draganddrop_shopify_operator", "Drag&Drop Shopify project"],
         "codex-global/agents/vinterro-shopify.toml": [codex_name],
     }
     for relative, needles in surfaces.items():
