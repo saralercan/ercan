@@ -1,6 +1,6 @@
 # Drag&Drop Mail & Customer Service Standard
 
-Version: 1.3 (2026-10-07)
+Version: 1.4 (2026-12-10)
 
 This standard governs Drag&Drop designer, brand and customer email operations inside Vinterro One.
 
@@ -100,9 +100,42 @@ Catalog rule:
 - do not default to arbitrarily limiting a designer/brand to a small starter selection;
 - the operational goal is to ingest the catalog the partner wants to provide, subject to valid product data, commercial eligibility and platform constraints.
 
+## Approved 24 Ekim 2026 warm-reply template — 2026-12-10
+
+The user's approved warm-reply design is now the canonical HTML standard for Drag&Drop brand/partner replies and existing-thread correspondence:
+
+`docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html`
+
+This is separate from the existing cold first-touch source `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html`. Do not use the old general `DRAGDROP_MAIL_CANONICAL_TEMPLATE.html` shell for warm brand/partner replies.
+
+Locked reply design:
+- 680px max-width white card, `1px solid #e8e8e5`;
+- outer background `#f5f5f3`, outer padding `32px 16px`;
+- header padding `42px 46px 18px`, Drag&Drop 24px wordmark and 10px tracked descriptor;
+- Arial/Helvetica, 16px / 1.75 / `#191919` body, left aligned, padding `34px 46px 12px`;
+- exactly two 1px `#e31b23` dividers;
+- footer padding `24px 46px 30px`, corporate Drag&Drop identity, `info@draganddrop.tr`, `draganddrop.tr` and the locked service line;
+- no personal sender name, personal sign-off, individual title, phone or personal contact details;
+- replace only `{{GREETING_HTML}}` and `{{REPLY_BODY_HTML}}`; never rebuild the wrapper;
+- no CTA buttons or cold-outreach opt-out paragraph in a warm reply unless explicitly requested;
+- validate with `scripts/validate_dragdrop_reply_html.py`; a mismatch is `BLOCKED`.
+
+The corporate footer is the only signature. The reply body must flow directly into it without a personal sign-off.
+
+### Brand onboarding and freight rules
+
+- Import the complete official brand catalogue and all variants. Do not require the brand to prepare a selected or limited starter assortment.
+- The brand may choose in its panel which imported products it wants activated.
+- No product is published without the required brand publication approval.
+- Shipping and dispatch costs are borne by the brand. Do not promise Drag&Drop-funded shipping unless the user explicitly authorizes a specific exception.
+
+### Approval and example-preview rule
+
+For the user's sequential Drag&Drop brand correspondence, show the exact recipient, subject and rendered HTML preview and wait for explicit approval before sending. Preparing a draft, `/agent`, `/auto` or `/all` is not approval. A test email to `ercansaral@gmail.com` also requires explicit approval of that exact test message; a test approval never authorizes sending to the real brand.
+
 ## Canonical email visual template
 
-For cold first-touch outreach, the **only** approved 1:1 shell is `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html`. The general mail template below is for non-cold correspondence and must never replace the outreach shell.
+For cold first-touch outreach, the **only** approved 1:1 shell is `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html`. For warm brand/partner replies, use only `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html`; the general mail template below is not a substitute for either dedicated shell.
 
 Locked source artifact:
 
