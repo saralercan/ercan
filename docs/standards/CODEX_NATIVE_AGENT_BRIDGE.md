@@ -21,7 +21,7 @@ Configured in `.codex/config.toml`:
 
 - `vinterro_orchestrator`
 - `vinterro_project_lead`
-- `draganddrop_shopify` — dedicated Drag&Drop command adapter for the existing Drag&Drop project lead
+- `draganddrop_shopify` — native execution role for the distinct permanent Vinterro One runtime specialist `draganddrop-shopify`
 - `vinterro_specialist`
 - `vinterro_researcher`
 - `vinterro_implementer`
@@ -139,3 +139,13 @@ The portable installer places these independent specialist roles in the user's g
 - The existing runtime identities `@TechnicalSEO`, `@SEOScanner`, `@WordPressSEO`, `@ShopifySEO`, `@AEO_GEO` and editorial/web QA owners remain canonical Vinterro One identities.
 - The four global Codex agents are execution adapters that give those capabilities independent prompts and boundaries in Codex. They do not create duplicate database agents, scheduled workers, provider sessions or runtime receipts.
 - If global Codex agents are unavailable in the current surface, route through the existing bounded native role pool with the exact Vinterro One identity in the task, and report the fallback honestly.
+
+
+## Permanent Drag&Drop Shopify runtime mapping
+
+- Logical runtime identity: `draganddrop-shopify` / `Drag&Drop Shopify Permanent Specialist` (runtime manifest ID 117).
+- Native Codex role: `draganddrop_shopify`.
+- `/draganddrop` and `/shopify` always resolve to this identity; combined invocation is one task.
+- Existing `Drag&Drop Baş Uzman Ajanı` remains project lead and Vinterro One remains central orchestrator.
+- This is a separate permanent runtime registry row with its own expertise profile, sources and persistent task history.
+- Verify live runtime status, profile, source set and route before work; report missing/disabled/broken state.
