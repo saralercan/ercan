@@ -13737,7 +13737,8 @@
         "https://developers.facebook.com/docs/graph-api/changelog/v27.0",
         "https://developers.facebook.com/documentation/graph-api/overview/rate-limiting/",
         "https://developers.facebook.com/docs/business-management-apis/business-asset-management/guides/instagram-accounts",
-        "https://developers.facebook.com/docs/insights/overview"
+        "https://developers.facebook.com/docs/insights/overview",
+        "https://developers.facebook.com/docs/instagram/platform/instagram-api/changelog/"
       ],
       "github": [],
       "secondary": [
@@ -13768,9 +13769,10 @@
   },
   "live_registry_sync": {
     "table": "public.ercan_os_agent_expertise_profiles",
-    "verified_live_count": 117,
+    "verified_live_count": 118,
     "verified_at": "2026-12-10",
-    "verification": "Authenticated Vinterro One Supabase registry; 117/117 agents and expertise profiles verified, including Drag&Drop Shopify ID 117."
+    "verification": "Authenticated Vinterro One Supabase registry; 118/118 runtime agents and 118/118 expertise profiles verified, including Drag&Drop Shopify ID 117 and Instagram Specialist ID 118.",
+    "verified_expertise_profile_count": 118
   },
   "academic_evidence": {
     "enabled": true,

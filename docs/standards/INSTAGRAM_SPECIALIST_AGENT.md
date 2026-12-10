@@ -18,6 +18,7 @@ Use only official Meta OAuth and documented Instagram/Graph APIs. Prefer Instagr
 
 ### Live mapped sources (17/17 enabled)
 - https://developers.facebook.com/documentation/instagram-platform/overview
+- https://developers.facebook.com/docs/instagram/platform/instagram-api/changelog/
 - https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login
 - https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login
 - https://developers.facebook.com/documentation/instagram-platform/content-publishing
