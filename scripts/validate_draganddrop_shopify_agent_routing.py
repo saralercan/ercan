@@ -89,7 +89,7 @@ def main():
     for needle in (
         "const MASTER_TRIGGER = /(?:\\/agent\\s+\\/auto\\s+\\/all\\b",
         "const DRAGDROP_SHOPIFY_AGENT_UUID = 'd85cded8-4456-41bf-8569-2b29df352307'",
-        "const DRAGDROP_SHOPIFY_COMMAND = /(?:^|\\\\s)\\\\/(?:draganddrop|shopify)",
+        "const DRAGDROP_SHOPIFY_COMMAND = /(?:^|\\s)\\/(?:draganddrop|shopify)",
         "const explicitDragDropShopifyCommand = DRAGDROP_SHOPIFY_COMMAND.test(task)",
         "dragdrop-shopify-project-specialist",
         "route_blocked: routeBlocked",
