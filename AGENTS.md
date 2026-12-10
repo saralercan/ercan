@@ -67,7 +67,7 @@ The existing `Drag&Drop Baş Uzman Ajanı` remains project lead; Vinterro One re
 
 Automatically include this specialist for materially relevant Drag&Drop/Shopify tasks, including `/agent /auto /all`; unrelated tasks leave it STANDBY. Verify its active live registry row, profile, sources, Codex role and command routes before execution. Missing/disabled/broken state is a lifecycle BLOCKER.
 
-Load `.agents/skills/draganddrop-shopify/SKILL.md`, `docs/standards/DRAGDROP_SHOPIFY_AGENT.md` and `projects/dragdrop/AGENTS.md`. Coordinate only materially relevant Shopify, commerce, brand/mail, SEO, Next.js, Neon, security and independent QA specialists. Keep `draganddrop.tr` (Shopify), `draganddrop.online` (Next.js) and `draganddrop.digital` (WordPress) separate. Preserve Gmail read-only, publication approvals and the single-draft theme lock.
+Load `.agents/skills/draganddrop-shopify/SKILL.md`, `docs/standards/DRAGDROP_SHOPIFY_AGENT.md` and `projects/dragdrop/AGENTS.md`. Coordinate only materially relevant Shopify, commerce, brand/mail, SEO, Next.js, Neon, security and independent QA specialists. Keep `draganddrop.tr` (Shopify), `draganddrop.online` (Next.js) and `draganddrop.digital` (WordPress) separate. Keep the Shopify specialist Gmail read-only; all customer/brand email is handled only by the separately gated Drag&Drop Mail Agent. Preserve publication approvals and the single-draft theme lock.
 
 For all relevant Vinterro One invocations, select the complete non-redundant pod with independent QA. A planned route, registry label or scheduled tick is not proof of agent execution; report actual worker/provider receipts and direct verification evidence only.
 
@@ -131,29 +131,35 @@ Before any **production first-touch** Vinterro Digital send, the selected pod mu
 
 ## Drag&Drop customer/mail hard gate — Vinterro One
 
-Any task involving **Drag&Drop customer, designer, brand or partner email**, including `Drag&Drop Mail Ajanı`, `@DragDropMailAgent`, `Drag&Drop Müşteri Temsilcisi Ajanı`, `@DragDropCustomerService`, inbound reply, onboarding, product-information request, attachment workflow, or test/example send, MUST load:
+Any task involving **Drag&Drop customer, designer, brand or partner email**, including `/mail` when the sender, recipient, thread or project is Drag&Drop, `Drag&Drop Mail Ajanı`, `@DragDropMailAgent`, `Drag&Drop Müşteri Temsilcisi Ajanı`, `@DragDropCustomerService`, inbound reply, onboarding, product-information request, attachment workflow, or test/example send, MUST load:
 
 1. `.agents/skills/dragdrop-mail-agent/SKILL.md`
 2. `docs/standards/DRAGDROP_MAIL_AGENT.md`
-3. `docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html`
+3. `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html` for warm/existing-thread replies; `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html` for cold first-touch only
 4. `projects/dragdrop/AGENTS.md`
 5. `docs/evals/DRAGDROP_MAIL_AGENT_REGRESSION.md` when send/thread QA or regression is material.
 
 Hard rules:
 - locked sender: `Drag&Drop <info@draganddrop.tr>`;
+- `/mail` in Drag&Drop context is an INBOX/SENT-only inspection and reply-preparation route; it never sends by itself;
+- inspect only Gmail INBOX and SENT; never inspect/create/use Drafts, Trash or Spam as communication-state evidence;
+- search both folders by brand, known addresses and domains; exhaust pagination and read the complete relevant Gmail threads before deciding whether a reply is needed;
+- compare the chronological inbound and sent messages; if the latest relevant inbound has already been answered, do not prepare or send a duplicate;
+- process one brand/reply at a time; show exact recipient, subject and rendered HTML in chat; no Gmail draft is created;
+- each exact recipient/message requires its own explicit approval; `/mail`, `/agent`, `/auto`, `/all`, “devam” and “sıradaki” are not approval, and approval never carries to the next brand;
 - existing conversations are replied to in the same Gmail thread using the real inbound Gmail message id as `reply_message_id`;
 - production reply send requires explicit user approval;
-- post-send verification must confirm SENT, raw From, empty BCC and thread integrity;
+- post-send verification must confirm the exact SENT message, raw MIME From, empty BCC and thread integrity; ambiguous send outcomes must be reconciled before any retry;
 - canonical designer/brand product workbook is `DragDrop_Standart_Urun_Yukleme_Sablonu.xlsx`;
 - product images are requested separately through Google Drive or WeTransfer;
 - never claim arbitrary XML import support when current evidence shows it is unsupported.
 - Türkiye merkezli marka/tasarımcı iletişiminde varsayılan dil Türkçedir; İngilizce ancak muhatap açıkça İngilizce iletişim kuruyorsa veya yabancı muhatap olduğu doğrulanmışsa kullanılır.
 - customer-facing copy must read like a real Drag&Drop agency/customer-service employee: human, concise, context-aware and commercially precise; generic AI phrasing, process theater and template-heavy filler fail QA.
-- the canonical HTML wrapper/footer MUST be rendered from `docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html`; do not rebuild a near-match from memory.
+- warm/existing-thread replies MUST use `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html`; cold first-touch MUST use `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html`. Never substitute the retired general shell or rebuild a near-match from memory.
 - all HTML CTA buttons use the locked outlined-badge system: white background, thin `#d7dfd8` border, about 12px radius, small outlined badge/icon area on the left, strong CTA label plus `→` on the right.
 - B2B CTA is `B2B | Kurumsal Siparişler →` linking to `https://www.draganddrop.tr/pages/kurumsal-siparisler`; designer-panel CTA is `PANEL | Tasarımcı Paneli →` linking to `https://draganddrop.online/designer/dashboard`.
 - body copy does not add `Sevgiler, Drag&Drop`; the body flows directly into the locked footer.
-- `bana örnek gönder` means send the exact production candidate to `ercansaral@gmail.com` from `Drag&Drop <info@draganddrop.tr>`, then verify SENT/raw From; it is never approval to send the real customer.
+- `bana örnek gönder` means prepare and show the exact test-message preview first. Do not send even to `ercansaral@gmail.com` until the user explicitly approves that exact recipient and message; test approval never authorizes the real customer send.
 
 For a relevant Drag&Drop mail/customer task, the master trigger `tüm ajanları çalıştır` (and equivalents) MUST include Drag&Drop Baş Uzman Ajanı, Drag&Drop Müşteri Temsilcisi Ajanı and Drag&Drop Mail Ajanı in the qualified ACTIVE pod, plus independent MailQA/reviewer for send-sensitive work.
 
