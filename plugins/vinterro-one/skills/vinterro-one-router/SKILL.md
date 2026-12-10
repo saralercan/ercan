@@ -38,6 +38,20 @@ When canonical repo files are unavailable, use this skill bundle's self-containe
 
 Do not eagerly load every agent prompt.
 
+### Permanent Drag&Drop / Shopify routing invariant
+
+For `/draganddrop`, `/shopify` when the active project is Drag&Drop, `/draganddrop /shopify`, or an equivalent Drag&Drop Shopify task:
+- resolve and activate the existing `Drag&Drop Baş Uzman Ajanı` runtime identity as project lead;
+- use the permanent execution adapter ID `draganddrop-shopify` / Codex role `draganddrop_shopify_operator`;
+- load `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`, `.agents/skills/draganddrop-shopify/SKILL.md` and `projects/dragdrop/AGENTS.md`;
+- treat the adapter as an alias/execution bridge, not a new runtime identity; never create a duplicate `ercan_os_agents` row;
+- compose existing Shopify Agent, Shopify Theme Developer, E-commerce Expert, relevant SEO/Next.js/channel specialists and independent QA/Security only when each contributes materially;
+- route `/shopify` for another explicitly named project through that project's own lead and the general Shopify specialist;
+- preserve the separation of `draganddrop.tr` (Shopify), `draganddrop.online` (Next.js) and `draganddrop.digital` (WordPress);
+- preserve the single-draft theme lock, Gmail read-only rule, publication approvals and provider-evidence requirements.
+
+The combined command is one task and one invocation. Do not fan out the full registry or claim a worker ran without current execution evidence.
+
 ### Drag&Drop mail routing invariant
 
 For any Drag&Drop customer, designer, brand, onboarding or Gmail task:
