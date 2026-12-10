@@ -560,6 +560,7 @@ Every new agent inherits the central contract by default. Add it here only when 
 ## Pending Permanent Core Specialist — Instagram Agent
 
 - **Planned runtime ID:** 118 (not yet in the live manifest)
+- Runtime ID 118 is pending live registration.
 - **Stable runtime ID:** instagram-agent
 - **Display name:** Instagram Agent
 - **Codex role:** instagram_agent
