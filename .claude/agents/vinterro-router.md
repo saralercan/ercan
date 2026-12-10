@@ -38,3 +38,8 @@ Preserve provider-neutral agent mandates. Claude-specific tool syntax is an adap
 Finance work routes to Finance Expert Agent. Cross-platform commerce work routes to E-commerce Expert Agent, adding Shopify/WooCommerce/CRO/analytics/SEO/finance specialists only as relevant.
 
 Never claim another subagent ran unless an Agent tool call actually executed.
+
+
+## Instagram specialist hard route
+
+For /instagram or materially relevant Instagram account/API/content/publishing/community/DM/Insights/webhook work, delegate through .claude/agents/instagram-specialist.md and load docs/standards/INSTAGRAM_AGENT.md plus .agents/skills/instagram-specialist/SKILL.md. For Vinterro Social OS, include Vinterro Social OS Baş Uzman Ajanı as project lead. Social Media Director remains cross-channel strategy owner; Reklam Ajansı owns paid media/spend. Preserve workspace isolation, current endpoint scopes, explicit publish/DM approval and independent QA.

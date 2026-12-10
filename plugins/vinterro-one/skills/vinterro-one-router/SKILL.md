@@ -171,3 +171,8 @@ Use evidence-based completion:
 - NOT_VERIFIED
 
 Routing success is not the same as real-world execution success.
+
+
+## Permanent Instagram Specialist route
+
+For /instagram and materially relevant Instagram platform work, resolve the distinct permanent runtime identity instagram-specialist / Instagram Specialist Agent (runtime ID 118; Codex role instagram_specialist_operator). Load docs/standards/INSTAGRAM_AGENT.md, .agents/skills/instagram-specialist/SKILL.md and the selected project adapter. For Vinterro Social OS, Vinterro Social OS Baş Uzman Ajanı remains project lead. Preserve workspace isolation and explicit approval for publish/DM/moderation/account-setting actions. No auto publish or auto DM. Current provider adapter is BLOCKED_UNTIL_SECURE_INTEGRATION_CENTER_CONNECTION; the legacy Edge Function returns HTTP 410 and /integrations/instagram is NOT_VERIFIED.
