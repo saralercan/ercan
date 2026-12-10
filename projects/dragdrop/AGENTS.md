@@ -25,7 +25,7 @@ Stable runtime ID: `draganddrop-shopify`; display name `Drag&Drop Shopify Perman
 - Load `.agents/skills/draganddrop-shopify/SKILL.md` and `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`.
 - Coordinate Shopify Agent, Shopify Theme Developer, E-commerce Expert, mail/brand, SEO, Next.js, Neon and independent QA/Security specialists only when materially relevant.
 - Follow brand-stage/rights, full-catalog, official-brand-site-then-concept-store research, internal SKU/Code128 versus GTIN, channel verification and persistent task-run rules.
-- Keep all three project surfaces separate. Preserve Gmail read-only, publication gates and single authorized Shopify draft theme.
+- Keep all three project surfaces separate. Shopify-only specialists have no Gmail write authority; customer/brand email uses the dedicated Mail Agent with INBOX/SENT-only review and per-message approval before sending. Preserve publication gates and the single authorized Shopify draft theme.
 
 ## GitHub Specialist v3 project routing
 
@@ -73,7 +73,7 @@ For any customer/designer/brand/partner communication task, load `docs/standards
 Runtime owners:
 - `Drag&Drop Outreach Ajanı` — cold first-touch designer/brand selection, alphabetical list progression, Gmail dedupe, verified product personalization and tanışma mail standard owner.
 - `Drag&Drop Müşteri Temsilcisi Ajanı` — inbound context, intent, onboarding, product-intake and truthful operational response.
-- `Drag&Drop Mail Ajanı` — Gmail drafting/execution, same-thread reply integrity and post-send evidence.
+- `Drag&Drop Mail Ajanı` — chat-side reply preparation, direct same-thread Gmail send only after exact per-message approval, and post-send evidence.
 
 Cold first-touch / tanışma outreach MUST load `.agents/skills/dragdrop-outreach-intro/SKILL.md`. Once a recipient replies or an active conversation is detected, ownership moves to Müşteri Temsilcisi + Mail Ajanı and the existing Gmail thread is preserved.
 
