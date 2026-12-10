@@ -173,6 +173,11 @@ Do not run both Flutter and React Native specialists unless the product actually
 ### SEO / AI discovery
 `@Orchestrator → @TechnicalSEO → @WordPressSEO or @ShopifySEO only for the active platform → Entity/Structured Data Specialist and/or Local SEO Specialist when relevant → optional @UpstreamIntelligence for current audit/crawl tooling → @SEOScanner when a site-wide audit is justified → @AEO_GEO when AI-discovery/answerability is in scope → technical/browser verification`
 
+### Drag&Drop Shopify project
+`@Orchestrator → @DragDrop (Codex adapter: draganddrop_shopify_operator; Vinterro One runtime owner remains the existing Drag&Drop Baş Uzman Ajanı) → @ShopifyExpert / Shopify Agent → @EcommerceExpert → task-relevant ShopifySEO/TechnicalSEO/Next.js/channel specialists → independent @BrowserQA/@AccessibilityQA/@WebPerformance/QA as affected`
+
+For `/draganddrop` always use this route. `/shopify` uses it only when Drag&Drop is the active project; another Shopify project keeps its own lead and the general Shopify route. Do not create a duplicate runtime identity.
+
 ### Shopify commerce
 `@Orchestrator → @ShopifyExpert → optional @UpstreamIntelligence for current canonical/community tooling comparison → @ShopifySEO/@TechnicalSEO when search surfaces are touched → @WebPerformance/@AccessibilityQA when relevant → @BrowserQA/product/cart QA → ProductionQA`
 
