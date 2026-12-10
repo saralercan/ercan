@@ -14,6 +14,13 @@ on:
       - 'docs/standards/PLATFORM_EXPERT_TRAINING.md'
       - 'docs/standards/SHOPIFY_EXPERT_SOURCE_PACK.md'
       - 'docs/standards/AGENT_REGISTRY.md'
+      - 'docs/standards/INSTAGRAM_SPECIALIST_AGENT.md'
+      - 'docs/standards/INSTAGRAM_SPECIALIST_RUNTIME_PROFILE.json'
+      - '.agents/skills/instagram-specialist/**'
+      - '.claude/agents/instagram-specialist.md'
+      - 'docs/evals/INSTAGRAM_SPECIALIST_REGRESSION.md'
+      - 'scripts/validate_instagram_specialist_agent.py'
+      - 'tests/test_instagram_specialist_agent.py'
       - 'projects/**/AGENTS.md'
       - 'projects/**/PROJECT.md'
       - 'plugins/vinterro-one/**'
@@ -85,3 +92,7 @@ jobs:
         run: python3 scripts/validate_codex_native_agent_bridge.py
       - name: Validate ChatGPT Vinterro One runtime
         run: python3 scripts/validate_vinterro_chatgpt_runtime.py
+      - name: Validate Instagram Specialist runtime and provider gates
+        run: python3 scripts/validate_instagram_specialist_agent.py
+      - name: Run Instagram Specialist regression tests
+        run: python3 -m unittest discover -s tests -p 'test_instagram_specialist_agent.py' -v
