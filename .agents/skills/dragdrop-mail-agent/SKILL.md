@@ -11,8 +11,9 @@ Load in this order:
 3. `docs/standards/VINTERRO_ONE_AGENT_SUPERVISION.md`
 4. `projects/dragdrop/AGENTS.md`
 5. `docs/standards/DRAGDROP_MAIL_AGENT.md`
-6. `docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html`
-7. `docs/standards/MAIL_ENGINEERING.md`
+6. `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html` — mandatory for warm brand/partner replies and all existing-thread correspondence
+7. `docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html` — use only for legacy/customer-service flows that explicitly require its CTA layout; never use it instead of the approved warm-reply shell
+8. `docs/standards/MAIL_ENGINEERING.md`
 8. this task's Gmail thread and current Drag&Drop evidence
 
 ## Runtime aliases
@@ -44,7 +45,7 @@ Never create a fresh thread for an existing inbound conversation.
 
 ## Canonical visual template
 
-The general customer/reply locked source is `docs/standards/DRAGDROP_MAIL_CANONICAL_TEMPLATE.html`. For any cold first-touch/outreach (including the associated example), use only `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html`; it carries the user-approved 1:1 Vinterro-derived geometry with Drag&Drop branding.
+For every warm brand/partner reply and existing-thread correspondence, the canonical source is `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html` — the user-approved 24 October 2026 / 680px reply shell. For cold first-touch/outreach, use only `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html`. The older `DRAGDROP_MAIL_CANONICAL_TEMPLATE.html` is not the warm brand-reply template and must not override this reply standard.
 
 Do not recreate a similar wrapper from memory. If the canonical source cannot be loaded, the HTML mail path is `BLOCKED`.
 
@@ -52,8 +53,8 @@ Visual contract:
 - outer background `#f5f5f3`;
 - white card, max-width `680px`, border `#e8e8e5`;
 - Drag&Drop / DESIGN MARKETPLACE header;
-- `#c82020` divider;
-- canonical footer from the source template;
+- for warm replies, exactly two `#e31b23` dividers;
+- corporate-only footer from `DRAGDROP_REPLY_CANONICAL_TEMPLATE.html`; no individual sender signature;
 - no extra `Sevgiler, Drag&Drop` body signoff.
 
 CTA contract:
@@ -65,6 +66,17 @@ CTA contract:
 - for non-Turkish recipient locales, keep the badge, URL and locked visual shell unchanged but localize the visible CTA label into the recipient locale;
 - new CTA badges may use short labels such as `WEB`, `FORM`, `KATALOG` but must keep the same visual system;
 - do not fall back to solid green buttons, unrelated pill styles or visible raw links in HTML mail when a CTA is intended. Plain-text fallback may contain the URL.
+
+### Approved warm-reply shell — 2026-12-10
+
+For Drag&Drop warm brand/partner replies and existing-thread correspondence:
+- load `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html` before writing HTML;
+- replace only `{{GREETING_HTML}}` and `{{REPLY_BODY_HTML}}`;
+- preserve the 680px card, `#f5f5f3` outer background, `#ffffff` card, `#e8e8e5` border, exact Arial/Helvetica typography and spacing, two `#e31b23` dividers and corporate footer;
+- never include an individual sender name, personal sign-off, title, phone number or personal contact details; the corporate Drag&Drop footer is the only signature;
+- do not insert CTA buttons or cold-outreach opt-out text into a warm reply unless the user explicitly requests them;
+- validate with `python3 scripts/validate_dragdrop_reply_html.py --file <rendered.html>`;
+- if the template is unavailable, tokens remain unrendered or validation fails, mark `BLOCKED` and do not improvise.
 
 ## Cold first-touch outreach handoff
 
@@ -85,15 +97,18 @@ When product data is needed:
 - do not expose internal Shopify complexity unless needed;
 - do not reuse superseded Hi&Co files;
 - do not claim arbitrary XML import support;
-- do not invent a small product-count cap; evaluate the active eligible catalog the partner wants to provide.
+- import the brand's complete official catalogue and all variants; do not ask the brand to prepare a limited or curated starter selection;
+- the brand may choose in its Drag&Drop panel which imported products it wants activated;
+- no product is published without the required brand publication approval;
+- shipping and dispatch costs are borne by the brand; do not promise Drag&Drop-funded freight unless the user explicitly authorizes a specific exception.
 
 ## Test/example send
 
-When the user says `bana örnek gönder`:
-- send the exact production candidate from `Drag&Drop <info@draganddrop.tr>` to `ercansaral@gmail.com`;
-- preserve the exact text, HTML, CTA styling and intended attachments;
-- verify SENT and raw From;
-- do not send the real customer until explicit approval.
+When the user asks for an example or says `bana örnek gönder`:
+- prepare and show the exact production-candidate preview using the correct brand-specific canonical HTML;
+- do not send even a test email to `ercansaral@gmail.com` until the user explicitly approves that exact test message;
+- the test and real customer message are separate approval decisions;
+- after an approved test send, verify SENT and raw MIME From; never treat a test send as approval for the real customer.
 
 ## Master trigger
 
