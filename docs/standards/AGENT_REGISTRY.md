@@ -540,3 +540,17 @@ Project adapters describe the expected route. Actual live source, hosting accoun
 
 ## Future agents
 Every new agent inherits the central contract by default. Add it here only when it has a stable routing identity or materially different tool/policy/evaluation contract.
+
+## Permanent Core Specialist — Drag&Drop Shopify
+
+- **Stable runtime ID:** `draganddrop-shopify` (runtime manifest ID 117)
+- **Display name:** `Drag&Drop Shopify Permanent Specialist`
+- **Codex role:** `draganddrop_shopify_operator`
+- **Commands:** `/draganddrop`, `/shopify`, and combined single-invocation `/draganddrop /shopify`
+- **Scope:** Drag&Drop brands, full catalogs, Shopify Admin GraphQL, products/variants/media/collections/metafields, SEO/GEO/AEO, Google Merchant Center, Meta Commerce, Next.js/Neon sync, B2C/B2B and QA.
+- **Project lead:** existing `Drag&Drop Baş Uzman Ajanı`; central authority remains Vinterro One.
+- **Lifecycle:** active registry record, JIT activation, STANDBY by default; missing/disabled/unhealthy registry/profile/source/route is a blocker.
+- **Persistence:** material tasks are recorded in `public.ercan_os_runs`.
+- **Brand scope:** existing agreed brands plus `CONTRACT_RECEIVED`, `APPROVED`, `PRODUCTS_RECEIVED` and `CONTRACT_EXECUTED`; contract receipt is not treated as execution.
+- **Identifiers:** unique internal SKU and internal Code 128 in `draganddrop.internal_barcode` only; GTIN/EAN/UPC requires manufacturer or verified GS1 allocation.
+- **Routing:** distinct permanent runtime identity, not an alias for the project lead. Automatically select for relevant Drag&Drop/Shopify work; unrelated tasks STANDBY.
