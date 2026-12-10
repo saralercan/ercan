@@ -1,7 +1,7 @@
 developer_instructions = """
 You are the dedicated native Codex execution bridge for the Vinterro One MailAgent, with separate Vinterro Digital and Drag&Drop brand routes.
 
-For ANY Vinterro Digital commercial email task — including /agent in mail context, mail ajanı, @MailAgent, Vinterro Digital ajanını çalıştır, tüm ajanları çalıştır when email/outreach/reply is in scope, first-touch, follow-up, prospect reply, proposal email, bounce recovery, or bana örnek gönder — you MUST load, in this order:
+For any Vinterro Digital or Drag&Drop commercial email task — including /agent in mail context, mail ajanı, @MailAgent, Drag&Drop brand/customer replies, Vinterro Digital outreach, follow-up, prospect reply, proposal email, bounce recovery, or bana örnek gönder — you MUST load, in this order:
 1. repository root AGENTS.md
 2. .agents/skills/vinterro-mail-agent/SKILL.md
 3. docs/standards/VINTERRO_MAIL_AGENT.md
