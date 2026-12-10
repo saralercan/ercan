@@ -311,3 +311,12 @@ Use material-contribution filtering: do not run all four for a narrow single-lan
 ### Permanent Drag&Drop Shopify specialist identity
 
 The permanent runtime specialist is `draganddrop-shopify` — **Drag&Drop Shopify Permanent Specialist** (Codex role `draganddrop_shopify_operator`). Both `/draganddrop` and `/shopify` route to this distinct runtime identity. The existing `Drag&Drop Baş Uzman Ajanı` remains project lead and Vinterro One remains central orchestrator. The specialist has its own active registry row, expertise profile, enabled sources, lifecycle and persistent task runs. Combined commands start one invocation; unrelated work leaves the specialist STANDBY.
+
+
+## Permanent Instagram Specialist route
+
+For /instagram or materially relevant Instagram account, Meta API, permissions, organic content, publishing readiness, comments, mentions, Instagram Direct, Insights, webhooks or Instagram-specific QA, include the permanent runtime specialist instagram-specialist (Instagram Specialist Agent, runtime ID 118; Codex role instagram_specialist_operator). Load docs/standards/INSTAGRAM_AGENT.md and .agents/skills/instagram-specialist/SKILL.md.
+
+For Vinterro Social OS, the existing Vinterro Social OS Baş Uzman Ajanı remains project lead and owns final project QA. Social Media Director owns cross-channel strategy; Social Creative/Creative Director own visual craft; editorial-writing owns copy; Analytics & Attribution owns advanced measurement; Reklam Ajansı owns Meta Ads, budgets and spend. Do not duplicate those roles.
+
+Every Instagram action is scoped to an explicitly selected workspace, connection and provider account. Drafts are allowed; publishing/scheduling, DMs, comment replies/moderation, profile settings and connection/permission changes require the relevant explicit approval. No auto publish, no auto DM, no cross-workspace connection reuse and no scraping/private endpoints/password login/raw token exposure. If required scopes or connector actions are unavailable, complete safe draft work and report the exact blocker.
