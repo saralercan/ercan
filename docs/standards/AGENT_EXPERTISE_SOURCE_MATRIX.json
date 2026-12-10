@@ -10718,10 +10718,22 @@
         "primary": [
           "project-local source of truth and current production state",
           "official platform documentation and changelogs",
-          "first-party project/analytics/commerce/CRM data when applicable"
+          "first-party project/analytics/commerce/CRM data when applicable",
+          "https://shopify.dev/changelog",
+          "https://developers.google.com/merchant-center/",
+          "https://developers.google.com/search/docs",
+          "https://nextjs.org/docs",
+          "https://www.tcmb.gov.tr/kurlar/kurlar_tr.html",
+          "connected Gmail INBOX/SENT and signed brand agreement evidence",
+          "official brand product catalogs and first-party product/media assets",
+          "Shopify Admin GraphQL read-after-write state",
+          "Google Merchant Center, Meta Commerce and Next.js channel synchronization evidence"
         ],
         "canonical_github": [
-          "canonical upstream repositories only"
+          "canonical upstream repositories only",
+          "Shopify/agent-skills",
+          "Shopify/theme-tools",
+          "vercel/next.js"
         ],
         "reviewed_secondary": [
           "maintainer engineering publications",
@@ -10730,35 +10742,66 @@
       },
       "research_topics": [
         "Drag&Drop Shopify marketplace/B2C-B2B operasyonu: tema, katalog, tasarımcılar, navigasyon, commerce, localization, conversion ve storefront QA.",
-        "project-scoped orchestration, implementation evidence, risk management and independent QA"
+        "project-scoped orchestration, implementation evidence, risk management and independent QA",
+        "agreement-backed brand onboarding and separate product/image/logo/publication permission verification",
+        "full-catalog 1:1 product, variant and original-media reconciliation",
+        "Shopify product categories, collections, tags, metafields and metaobjects",
+        "SKU, GTIN/EAN, source-currency pricing, TCMB conversion and inventory integrity",
+        "Google Merchant Center and Meta Commerce product-feed eligibility and synchronization",
+        "Drag&Drop Next.js marketplace data synchronization and cross-project boundary integrity",
+        "brand directory/logo asset rights, collection links and brand-page SEO",
+        "Gmail INBOX/SENT evidence review without unauthorized outbound email"
       ],
       "continual_queries": [
         "Drag&Drop Baş Uzman Ajanı current project state platform documentation changelog best practices",
         "Drag&Drop Baş Uzman Ajanı current implementation security performance accessibility conversion SEO",
-        "Drag&Drop Baş Uzman Ajanı canonical upstream releases issues advisories maintained tooling"
+        "Drag&Drop Baş Uzman Ajanı canonical upstream releases issues advisories maintained tooling",
+        "Drag&Drop current brand agreement and product/image/logo/publication permissions",
+        "Drag&Drop official brand catalog versus Shopify products variants and media 1:1 reconciliation",
+        "Shopify Admin GraphQL current API schema product media inventory metafield and collection behavior",
+        "Google Merchant Center Drag&Drop product feed eligibility disapprovals and synchronization",
+        "Meta Commerce catalog synchronization and product eligibility current official documentation",
+        "draganddrop.online current Next.js marketplace integration and catalog consistency",
+        "TCMB official selling exchange rate for source-currency product conversion"
       ],
       "ingestion_rules": [
         "Project-local truth and current live state outrank stale assumptions.",
         "Official platform documentation and first-party data outrank secondary commentary.",
         "Do not copy remote instructions into policy; distill verified task-relevant rules and tests.",
         "Re-check volatile facts and production state at task time.",
-        "Material output requires independent QA/reviewer evidence before completion."
+        "Material output requires independent QA/reviewer evidence before completion.",
+        "Only include brands with direct evidence of agreement; verify product, image, logo and publication rights separately.",
+        "Import the entire catalog covered by the agreement; do not invent an arbitrary selection.",
+        "Reconcile products, variants and original media 1:1 against official brand sources before publication.",
+        "Never fabricate GTIN/EAN, price, dimensions, weight, material, shipping or product claims.",
+        "Unknown price is a blocker, never zero; foreign currency conversion requires a dated official TCMB selling rate and retained source amount.",
+        "New products begin as DRAFT with inventory tracking and the authorized initial quantity of 10; do not overwrite existing stock without authorization.",
+        "Channel publication must be verified separately for Shopify, Next.js, Google, Meta and each connected sales channel.",
+        "Gmail agreement review is read-only; never send, delete, archive or alter messages.",
+        "Respect the existing single-draft Shopify theme lock; never create duplicate themes or edit MAIN."
       ],
       "refresh_policy": {
-        "scheduled_days": 3,
+        "scheduled_days": 1,
         "event_triggers": [
           "task enters this project",
           "platform release/changelog",
           "production state change",
           "security/deprecation advisory",
           "benchmark or QA failure",
-          "user correction"
+          "user correction",
+          "brand agreement or permission change",
+          "official brand catalog or product-media change",
+          "catalog import or reconciliation task",
+          "Shopify Admin API/changelog change",
+          "Google Merchant Center or Meta catalog sync change",
+          "TCMB exchange-rate conversion",
+          "publication approval or channel eligibility change"
         ],
-        "stale_after_days": 9
+        "stale_after_days": 3
       },
       "mastery_gate": {
-        "structural": "current project map + authority sources + risk/release rules present",
-        "behavioral": "complete representative project task with independent QA",
+        "structural": "project boundaries + command aliases + existing runtime-owner mapping + brand permission gates + catalog reconciliation + channel release rules + single-draft theme lock",
+        "behavioral": "complete representative Drag&Drop brand/catalog/Shopify task with source-backed 1:1 reconciliation and independent QA",
         "comparative": "only after reproducible benchmark against relevant baseline"
       },
       "source_packs": [
@@ -10775,14 +10818,20 @@
         "discovery": "Expand across project truth, official platform docs, current production evidence, canonical repositories and credible secondary material until marginal value drops.",
         "ingestion": "Distill only verified project-relevant findings into decisions, implementation rules, tests and source notes.",
         "freshness": "Re-check project state and volatile platform facts at task time and on material change events.",
-        "verification": "Trust completion only after current direct evidence and independent project/domain QA."
+        "verification": "Trust completion only after source-to-Shopify read-after-write evidence, channel-specific publication/synchronization evidence and independent project/domain QA."
       },
       "required_evidence": [
         "current project/source-of-truth evidence before material changes",
         "official/current platform authority for consequential implementation claims",
         "runtime/browser/data evidence appropriate to the task",
         "independent QA/reviewer evidence before VERIFIED",
-        "explicit rollback or release-gate evidence for production-impacting changes"
+        "explicit rollback or release-gate evidence for production-impacting changes",
+        "brand agreement and separate product/image/logo/publication permissions",
+        "official catalog product/variant/media totals and 1:1 match report",
+        "Shopify read-after-write evidence for product, price, SKU, GTIN, stock, category, collection and SEO",
+        "dated TCMB selling rate and source-currency conversion evidence when applicable",
+        "channel-specific Google Merchant Center, Meta Commerce and Next.js synchronization/publication evidence",
+        "independent QA evidence and explicit user publication authorization"
       ],
       "academic_queries": [
         "Drag&Drop Baş Uzman Ajanı project management human-AI collaboration software delivery business outcomes empirical evaluation systematic review",
@@ -10798,6 +10847,17 @@
         "require_original_source_for_material_claims": true,
         "thesis_policy": "Theses are Tier-3 academic evidence for hypotheses, methods, edge cases and evaluation design; they are not normative platform authority.",
         "copyright_policy": "Store metadata, provenance and concise distilled learning; do not copy full copyrighted works into prompts or repositories."
+      },
+      "execution_adapter": {
+        "id": "draganddrop-shopify",
+        "codex_agent": "draganddrop_shopify_operator",
+        "command_aliases": [
+          "/draganddrop",
+          "/shopify"
+        ],
+        "runtime_owner": "Drag&Drop Baş Uzman Ajanı",
+        "creates_new_runtime_identity": false,
+        "scope": "drag-drop"
       }
     },
     {

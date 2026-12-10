@@ -21,6 +21,7 @@ Configured in `.codex/config.toml`:
 
 - `vinterro_orchestrator`
 - `vinterro_project_lead`
+- `draganddrop_shopify` — dedicated Drag&Drop command adapter for the existing Drag&Drop project lead
 - `vinterro_specialist`
 - `vinterro_researcher`
 - `vinterro_implementer`
@@ -41,14 +42,15 @@ Role config layers live under `.codex/agents/*.toml`.
 
 Any active Vinterro One identity can execute in Codex:
 
-1. Project leads -> `vinterro_project_lead`
-2. Security identities -> `vinterro_security`
-3. QA/reviewer/auditor identities -> `vinterro_reviewer` or `vinterro_qa`
-4. Research/intelligence identities -> `vinterro_researcher`
-5. Developer/platform/implementation identities -> `vinterro_implementer`
-6. Six dedicated human-language specialists -> matching `language_*` role
-7. Multilingual Localization QA Auditor -> `multilingual_qa`
-8. Every remaining exact runtime identity -> `vinterro_specialist`
+1. Drag&Drop project lead for `/draganddrop` or Drag&Drop-scoped `/shopify` -> `draganddrop_shopify`; the delegated logical identity remains the existing `Drag&Drop Baş Uzman Ajanı`.
+2. Other project leads -> `vinterro_project_lead`
+3. Security identities -> `vinterro_security`
+4. QA/reviewer/auditor identities -> `vinterro_reviewer` or `vinterro_qa`
+5. Research/intelligence identities -> `vinterro_researcher`
+6. Developer/platform/implementation identities -> `vinterro_implementer`
+7. Six dedicated human-language specialists -> matching `language_*` role
+8. Multilingual Localization QA Auditor -> `multilingual_qa`
+9. Every remaining exact runtime identity -> `vinterro_specialist`
 
 For generic bridge roles, the delegated task MUST include the exact Vinterro One agent name. The subagent resolves
 that name against the runtime manifest and expertise matrix before acting.

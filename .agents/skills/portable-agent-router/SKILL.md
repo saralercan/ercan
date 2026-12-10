@@ -25,6 +25,10 @@ Choose specialists by direct domain match, project ownership, source authority, 
 
 Prefer the complete non-redundant specialist pod. Independent workstreams should run in parallel when safe and supported; unrelated agents remain STANDBY.
 
+## Permanent Drag&Drop / Shopify hard route
+
+When the active project is Drag&Drop and the user invokes `/draganddrop`, `/shopify`, `/draganddrop /shopify`, or an equivalent Drag&Drop Shopify task, load `.agents/skills/draganddrop-shopify/SKILL.md` and `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`, then route through `draganddrop_shopify_operator` and the existing `@DragDrop` project lead. This adapter maps to the existing Drag&Drop runtime identity; it must not create a duplicate runtime agent. For other Shopify projects, preserve the active project's owner and use `vinterro_shopify_operator`. Include only materially relevant existing Shopify, commerce, SEO, Next.js, channel, QA and security specialists. Keep the `draganddrop.tr`, `draganddrop.online` and `draganddrop.digital` surfaces separate. Preserve Gmail no-send, product publication approvals and the single-draft Shopify theme lock.
+
 ## Vinterro Digital mail routing hard gate
 
 Before any Vinterro Digital email/outreach/reply/example-mail task, load `.agents/skills/vinterro-mail-agent/SKILL.md` regardless of current working directory. That skill then requires `docs/standards/VINTERRO_MAIL_AGENT.md` and the exact source artifact `docs/standards/VINTERRO_MAIL_CANONICAL_TEMPLATE.html`.
