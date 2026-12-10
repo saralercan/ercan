@@ -13,7 +13,7 @@ Vinterro Social OS is the multi-brand social operations project for platform con
 
 ## Instagram specialist
 
-Instagram-specific operations route through the permanent Vinterro One runtime specialist Instagram Specialist Agent (stable ID instagram-specialist, runtime ID 118). It is a global platform specialist, not a second project lead. The Vinterro Social OS Baş Uzman Ajanı retains project ownership.
+Instagram-specific operations route through the permanent Vinterro One runtime specialist Instagram Specialist Agent (stable ID instagram-specialist, runtime ID 118). It is a global platform specialist, not a second project lead. Its structural routing and expertise checks are PASS; provider-backed behavioral verification remains pending until the secure Integration Center connection is restored. The Vinterro Social OS Baş Uzman Ajanı retains project ownership.
 
 ## Integration caveat — snapshot 2026-12-10
 
