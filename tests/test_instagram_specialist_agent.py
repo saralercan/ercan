@@ -62,7 +62,7 @@ class InstagramSpecialistContractTests(unittest.TestCase):
     def test_codex_role_is_registered(self):
         self.assertEqual(self.config["agents"]["instagram_specialist"]["config_file"], "agents/instagram-specialist.toml")
         role = (ROOT / ".codex/agents/instagram-specialist.toml").read_text()
-        self.assertIn("runtime ID: instagram-specialist", role)
+        self.assertIn("runtime mirror ID 118", role)
         self.assertIn("HTTP 410", role)
 
     def test_all_routing_adapters_resolve_live_identity(self):
