@@ -2,13 +2,13 @@
 
 All listed agents inherit root `AGENTS.md`, `AGENCY_EXCELLENCE_STANDARD.md`, `AGENT_CONTINUAL_EXPERTISE_ENGINE.md`, their per-agent profile in `AGENT_EXPERTISE_SOURCE_MATRIX.json`, `AGENT_ENGINEERING.md`, task-relevant domain standards and their project adapter under `projects/`. Stable/JIT specialists inherit the principal-level craft, source, verification and delivery bar through their stable owners. This registry defines routing focus, not separate constitutions.
 
-## Drag&Drop Shopify execution adapter alias
+## Drag&Drop Shopify permanent runtime specialist
 
-`draganddrop-shopify` / Codex `draganddrop_shopify_operator` is a permanent execution adapter for the existing `Drag&Drop Baş Uzman Ajanı` project-lead identity. It owns the `/draganddrop` and Drag&Drop-scoped `/shopify` command aliases, but it is **not** an additional runtime agent and must not increase the runtime identity count. The existing Shopify Agent, Shopify Theme Developer and E-commerce Expert remain distinct specialist handoffs.
+`draganddrop-shopify` / Codex `draganddrop_shopify_operator` is a distinct permanent Vinterro One runtime identity (ID 117) for Drag&Drop and Shopify execution. It owns `/draganddrop` and Drag&Drop-scoped `/shopify`; the existing `Drag&Drop Baş Uzman Ajanı` remains project lead and Vinterro One remains central orchestrator. Shopify Agent, Shopify Theme Developer and E-commerce Expert remain distinct specialist handoffs.
 
-## Live runtime mirror additions — 90–116
+## Live runtime mirror additions — 90–117
 
-These are **production runtime identities** mirrored from the authenticated Vinterro One `ercan_os_agents` registry. They do not change the separate 52 stable routing-identity architecture. Runtime numbering here follows the canonical mirror order; the live total remains dynamic and may grow beyond 103.
+These are **production runtime identities** mirrored from the authenticated Vinterro One `ercan_os_agents` registry. They do not change the separate 52 stable routing-identity architecture. Runtime numbering here follows the canonical mirror order; the live total remains dynamic and may grow beyond 117.
 
 | # | Runtime agent | Routing responsibility |
 |---:|---|---|
@@ -39,12 +39,22 @@ These are **production runtime identities** mirrored from the authenticated Vint
 | 114 | Vinterro Digital Outreach Ajanı | Canonical Vinterro Digital first-touch orchestration, account-level dedupe, verified prospect context, locale routing and MailAgent handoff. |
 | 115 | Vinterro Digital Mail Ajanı | Canonical Vinterro Digital Gmail execution, locked template/sender, account-claim gate, same-thread reply integrity and post-send MailQA. |
 | 116 | Sales Intelligence Agent | Vinterro Digital company/prospect intelligence: public-business discovery/enrichment, passive missing/broken website opportunity audit, account dedupe, qualification/scoring and evidence handoff; no send authority. |
+| 117 | Drag&Drop Shopify Permanent Specialist | Distinct permanent Drag&Drop/Shopify execution specialist; project lead remains Drag&Drop Baş Uzman Ajanı. |
 
 Mirror authority:
 - runtime membership/count: live `public.ercan_os_agents`;
 - expertise membership/count: live `public.ercan_os_agent_expertise_profiles`;
 - repository mirrors: `VINTERRO_RUNTIME_AGENT_MANIFEST.json` and `AGENT_EXPERTISE_SOURCE_MATRIX.json`;
-- repo validation must reject a regression below this synchronized 116-agent floor or loss of any of these 27 identities.
+- repo validation must reject a regression below this synchronized 117-agent floor or loss of any of these 28 identities.
+
+
+## Instagram Specialist — registration candidate (not live)
+
+`instagram-specialist` / `@InstagramSpecialist` / `/instagram` is a proposed permanent global specialist for Instagram professional-account operations, Meta Instagram Login/API, publishing state and reconciliation, comments, DMs, mentions, Insights, webhooks and account-scoped QA. Codex role: `instagram_specialist_operator`.
+
+Candidate contract: `docs/standards/INSTAGRAM_SPECIALIST_AGENT.md`, `.agents/skills/instagram-specialist/SKILL.md`, `docs/standards/INSTAGRAM_SPECIALIST_REGISTRATION_PROPOSAL.json` and `docs/evals/INSTAGRAM_SPECIALIST_REGRESSION.md`.
+
+Status is `PENDING_LIVE_REGISTRY`. It is intentionally excluded from the authenticated 117-agent runtime mirror and expertise matrix until an approved live registry transaction allocates its numeric ID and creates the matching expertise/source/health records. Do not report it as ACTIVE or substitute it for the Social OS project lead or existing social specialists.
 
 
 ## @Orchestrator
@@ -400,6 +410,7 @@ JIT skill: `.agents/skills/mobile-app-specialist/SKILL.md`.
 - `@SocialAgentOps` — approved agent-operated social workflows over authenticated provider surfaces.
 - `@SocialAnalytics` — channel/content performance and iteration analysis.
 - `@ContentRecycling` — cross-channel reuse of validated source content without brand drift or low-value duplication.
+- `@InstagramSpecialist` — dedicated Instagram professional-account/API operations candidate; owns account-scoped publishing, DMs, comments, mentions, Insights and webhook QA. Live registration is pending; it does not replace Social OS project leadership or existing social strategy/creative roles.
 
 JIT skills: `.agents/skills/social-growth-specialist/SKILL.md` and `.agents/skills/social-publisher-architecture/SKILL.md` when publishing is in scope. For YouTube channel systems, also load `.agents/skills/youtube-growth-engine/SKILL.md` + `docs/standards/YOUTUBE_GROWTH_ENGINE.md`; the lane composes these same stable identities with brand/SEO support as required.
 
