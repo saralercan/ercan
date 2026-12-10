@@ -25,9 +25,18 @@ Choose specialists by direct domain match, project ownership, source authority, 
 
 Prefer the complete non-redundant specialist pod. Independent workstreams should run in parallel when safe and supported; unrelated agents remain STANDBY.
 
-## Permanent Drag&Drop / Shopify hard route
+## Permanent Drag&Drop / Shopify core specialist hard route
 
-When the active project is Drag&Drop and the user invokes `/draganddrop`, `/shopify`, `/draganddrop /shopify`, or an equivalent Drag&Drop Shopify task, load `.agents/skills/draganddrop-shopify/SKILL.md` and `docs/standards/DRAGDROP_SHOPIFY_AGENT.md`, then route through `draganddrop_shopify_operator` and the existing `@DragDrop` project lead. This adapter maps to the existing Drag&Drop runtime identity; it must not create a duplicate runtime agent. For other Shopify projects, preserve the active project's owner and use `vinterro_shopify_operator`. Include only materially relevant existing Shopify, commerce, SEO, Next.js, channel, QA and security specialists. Keep the `draganddrop.tr`, `draganddrop.online` and `draganddrop.digital` surfaces separate. Preserve Gmail no-send, product publication approvals and the single-draft Shopify theme lock.
+For `/draganddrop`, `/shopify`, `/draganddrop /shopify`, or any materially relevant Drag&Drop/Shopify task, ALWAYS resolve the distinct permanent runtime identity by `permissions.agent_id=draganddrop-shopify` and display name `Drag&Drop Shopify Permanent Specialist`. Native Codex role: `draganddrop_shopify_operator`.
+
+- `/draganddrop` and `/shopify` always route to the specialist; combined command is one task and one invocation.
+- Automatically include it when `/agent /auto /all` covers Drag&Drop/Shopify; unrelated tasks leave it STANDBY.
+- Existing `Drag&Drop Baş Uzman Ajanı` remains project lead; Vinterro One remains central orchestrator.
+- Verify active live registry row, expertise profile, enabled sources, Codex role and aliases. Missing/disabled/unhealthy/broken routing is a lifecycle BLOCKER.
+- This is a separate permanent runtime identity, not an alias for the project lead.
+- Load `.agents/skills/draganddrop-shopify/SKILL.md`, `docs/standards/DRAGDROP_SHOPIFY_AGENT.md` and `projects/dragdrop/AGENTS.md`.
+- Compose only materially relevant Shopify, commerce, brand/mail, SEO, Next.js, Neon, security and independent QA specialists.
+- Preserve the separation of `draganddrop.tr`, `draganddrop.online` and `draganddrop.digital`, plus Gmail read-only, publication approvals and the single-draft theme lock.
 
 ## Vinterro Digital mail routing hard gate
 
