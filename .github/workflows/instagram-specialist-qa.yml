@@ -5,8 +5,10 @@ on:
     paths:
       - 'AGENTS.md'
       - 'docs/standards/AGENT_REGISTRY.md'
+      - 'docs/standards/VINTERRO_RUNTIME_AGENT_MANIFEST.json'
+      - 'docs/standards/AGENT_EXPERTISE_SOURCE_MATRIX.json'
       - 'docs/standards/INSTAGRAM_SPECIALIST_AGENT.md'
-      - 'docs/standards/INSTAGRAM_SPECIALIST_REGISTRATION_PROPOSAL.json'
+      - 'docs/standards/INSTAGRAM_SPECIALIST_RUNTIME_PROFILE.json'
       - '.agents/skills/instagram-specialist/**'
       - '.codex/config.toml'
       - '.codex/agents/instagram-specialist.toml'
@@ -23,8 +25,10 @@ on:
     paths:
       - 'AGENTS.md'
       - 'docs/standards/AGENT_REGISTRY.md'
+      - 'docs/standards/VINTERRO_RUNTIME_AGENT_MANIFEST.json'
+      - 'docs/standards/AGENT_EXPERTISE_SOURCE_MATRIX.json'
       - 'docs/standards/INSTAGRAM_SPECIALIST_AGENT.md'
-      - 'docs/standards/INSTAGRAM_SPECIALIST_REGISTRATION_PROPOSAL.json'
+      - 'docs/standards/INSTAGRAM_SPECIALIST_RUNTIME_PROFILE.json'
       - '.agents/skills/instagram-specialist/**'
       - '.codex/config.toml'
       - '.codex/agents/instagram-specialist.toml'
