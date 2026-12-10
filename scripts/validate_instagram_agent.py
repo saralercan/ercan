@@ -83,7 +83,7 @@ def main() -> int:
             require(needle.lower() in content.lower(), f"{path}: missing {needle}", failures)
 
     sql = read("supabase/migrations/20261210_instagram_agent_118.sql", failures).lower()
-    require(sql.strip().startswith("-- instagram agent"), "migration header missing", failures)
+    require(sql.strip().startswith("-- instagram specialist agent"), "migration header missing", failures)
     require("begin;" in sql and "commit;" in sql, "migration must be transactional", failures)
     require("on conflict" in sql, "migration must be idempotent", failures)
     require("instagram-agent" in sql, "migration stable ID missing", failures)
