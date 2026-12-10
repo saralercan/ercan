@@ -63,4 +63,9 @@ Agent: instagram-specialist / Instagram Specialist Agent / runtime mirror ID 118
 
 ## Current known blocker
 
-The inspected 2026-12-10 vinterro.digital connection is in the Vinterro Digital workspace and has only instagram_business_manage_messages. It is not a Vinterro Social OS connection and does not prove publishing, Insights, comments or ads access. Until an authorized Social OS connection with required scopes is verified, provider-backed publish/Insights operations remain BLOCKED; content drafts and architecture work may continue.
+The inspected 2026-12-10 vinterro.digital connection is in the Vinterro Digital workspace, has only instagram_business_manage_messages, no secret_reference and last sync 2026-09-29. It is not a Vinterro Social OS connection. social_os_connection_secrets has 0 rows and Social OS content/conversation/message tables are empty. The legacy vinterro-instagram-connect Edge Function is ACTIVE v8 but returns HTTP 410; /integrations/instagram is NOT_VERIFIED in inspected Control Center Edge Function sources. Provider adapter status is BLOCKED_UNTIL_SECURE_INTEGRATION_CENTER_CONNECTION. Until a secure Integration Center OAuth flow, server-side secret reference, Social OS workspace binding and required scopes are verified, all provider-backed publish/Insights/comment/DM operations remain BLOCKED; drafts and architecture work may continue.
+
+
+## Current Meta messaging-policy regression
+
+Use Conversation Routing, not the retired Instagram Handover Protocol. Ordinary entry points remain within a 24-hour response window; Click-to-Messenger/Click-to-Direct ad-origin conversations may have up to 7 days from the first message after the ad click. If Meta Business Agent takeover is disabled, wait for messaging_handovers/pass_thread_control before replying. Verify optional is_owner and handoff_reason and do not infer ownership when fields are absent.
