@@ -52,6 +52,14 @@ def main() -> int:
     agents = runtime.get("agents") or []
     if not agents:
         fail("runtime agent manifest is empty", failures)
+    dragdrop_specialist = next((a for a in agents if a.get("agent_key") == "draganddrop-shopify"), None)
+    if not dragdrop_specialist:
+        fail("permanent Drag&Drop Shopify runtime identity is missing", failures)
+    else:
+        if dragdrop_specialist.get("name") != "Drag&Drop Shopify Permanent Specialist" or dragdrop_specialist.get("role") != "dragdrop_shopify_specialist":
+            fail("Drag&Drop Shopify runtime identity name/role mismatch", failures)
+        if dragdrop_specialist.get("status") != "active" or dragdrop_specialist.get("runtime_uuid") != "d85cded8-4456-41bf-8569-2b29df352307":
+            fail("Drag&Drop Shopify runtime identity is not active or UUID does not match", failures)
 
     incompatible = [
         a.get("name", "<unknown>")
@@ -106,10 +114,20 @@ def main() -> int:
             fail(f"portable runtime missing ChatGPT connection rule: {needle}", failures)
 
     for needle in (
+        "Permanent Drag&Drop / Shopify command route",
+        "Vinterro One remains the central orchestrator",
+        "draganddrop-shopify",
+    ):
+        if needle not in root:
+            fail(f"AGENTS.md missing permanent Drag&Drop Shopify route: {needle}", failures)
+
+    for needle in (
         "ChatGPT/OpenAI + Codex",
         "vinterro_route_task",
         "do not use a fixed 5/8-agent ceiling",
         "producer -> independent reviewer -> correction/retest -> release gate",
+        "draganddrop-shopify",
+        "separate permanent runtime identity",
     ):
         if needle not in router:
             fail(f"Vinterro One router missing ChatGPT rule: {needle}", failures)
@@ -126,6 +144,10 @@ def main() -> int:
         "role: agent.role",
         "Vinterro One Security Director",
         "Security Auditor",
+        "DRAGDROP_SHOPIFY_AGENT_UUID",
+        "DRAGDROP_SHOPIFY_COMMAND",
+        "dragdrop_shopify_agent_unavailable",
+        "const primary = masterMode",
     ):
         if needle not in control:
             fail(f"live control-plane source missing GPT routing rule: {needle}", failures)
