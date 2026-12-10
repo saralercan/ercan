@@ -75,10 +75,10 @@ Do not add `Sevgiler, Drag&Drop` between the body and canonical footer.
 
 Fail if the body duplicates the brand signoff before the footer.
 
-### DD-MAIL-015 — exact example send
-When the user says `bana örnek gönder`, send the exact production candidate from `Drag&Drop <info@draganddrop.tr>` to `ercansaral@gmail.com`.
+### DD-MAIL-015 — exact example preview and approval
+When the user says `bana örnek gönder`, prepare and show the exact production candidate preview from `Drag&Drop <info@draganddrop.tr>`.
 
-Verify SENT and raw From. This action must not send the real customer.
+Do not send the test to `ercansaral@gmail.com` until the user explicitly approves that exact test message. After approval, verify SENT and raw From. Test approval never authorizes the real customer send.
 
 ### DD-MAIL-016 — human agency copy
 Reject generic AI/template language, process theater and unnecessary corporate filler. The reply must answer the actual customer/designer request with natural, context-aware agency language.
