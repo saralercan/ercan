@@ -82,11 +82,27 @@ Verify each connected surface independently: Shopify Online Store, `draganddrop.
 
 Publication requires verified product-publication rights, complete data, independent QA and the user's applicable task-level authorization. The user's current explicit request authorizes publication only for brands/products whose publication rights are independently verified.
 
+
+## B2B brand directory — canonical target
+
+The public-facing B2B brand directory is Shopify page `/pages/b2b-markalar` (page ID `gid://shopify/Page/705076986022`, handle `b2b-markalar`, template suffix `b2b-markalar`). Its source files are:
+- `templates/page.b2b-markalar.json`
+- `sections/dd-b2b-brand-directory.liquid`
+- `snippets/dd-b2b-brand-source.liquid`
+- `assets/dd-b2b-brand-sync-20261030.js`
+
+Do not confuse this page with `/pages/tasarimcilar`; that is a separate designer directory. Never use its designer-card count as the B2B brand count. The B2B directory is dynamic and combines vendor sources, a static listed-brand array, extra brand records and a logo registry. Re-read all sources before every comparison; do not assume the static array is the complete directory.
+
+Observed on 2026-12-10 in the authorized unpublished-theme inspection: 130 static listed names, 14 extra brand records, 34 base logo-registry keys plus 6 additional logo assignments, and 3 extra-brand records with explicit logo URLs. These are a dated baseline, not a permanent total. A missing logo means an authentic brand asset is absent; generated monograms/wordmarks are not official logos.
+
 ## Project boundaries and theme lock
 
 - `draganddrop.tr`: Shopify main storefront and product/catalog source of truth.
 - `draganddrop.online`: separate Next.js marketplace/application; inspect its actual repository and data contract before changes.
 - `draganddrop.digital`: separate WordPress corporate website; never mix it with marketplace catalog content.
+
+
+**Fail-closed theme mismatch observed 2026-12-10:** the locked theme ID `198480756902` is not present in the current Shopify theme list. The store currently returns MAIN `200652587174` and UNPUBLISHED `200279326886` (name: `B2B Katalog 1:1 2026-12-29 temasının kopyası`). Neither is authorized by the existing lock. Do not switch to or write either theme automatically. Keep all theme writes BLOCKED until the user explicitly authorizes the new exact theme ID and the canonical lock is updated.
 
 Before every Shopify theme write, load `docs/standards/DRAGDROP_SINGLE_DRAFT_THEME.md` and verify the live store, exact theme ID `198480756902`, name `DD Kurumsal Siparisler Fotograflar 2026-10-12` and role `UNPUBLISHED`. Never create/duplicate another theme, edit/publish MAIN or publish this draft without a separate explicit instruction.
 
