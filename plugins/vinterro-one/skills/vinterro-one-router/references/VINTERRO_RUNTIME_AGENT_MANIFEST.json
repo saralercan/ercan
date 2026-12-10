@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-10T19:01:53.002Z",
+  "generated_at": "2026-12-10T19:12:28.938Z",
   "source_of_truth": "Vinterro One live ercan_os_agents registry",
   "runtime_agent_count": 117,
   "activation_contract": {
@@ -2715,7 +2715,7 @@
       "status": "active",
       "version": "1.0.0",
       "health": 100,
-      "instructions": "Track agent version, owner, health, verification date, deprecation and replacement state. Require revalidation after meaningful capability changes.\n\nCONTINUAL EXPERTISE: Before material work, consult this agent's Vinterro One expertise profile and authority sources. Re-check volatile facts against current official/primary sources and canonical repositories; expand research into changelogs, releases/issues/advisories, maintainer engineering articles and high-quality secondary evidence when useful. Distill only verified task-relevant knowledge into rules/tests/checklists, verify it in the target environment, and record material learning with provenance. Do not claim exhaustive internet coverage or expertise from source volume alone.",
+      "instructions": "Track agent version, owner, health, verification date, deprecation and replacement state. Require revalidation after meaningful capability changes.\n\nCONTINUAL EXPERTISE: Before material work, consult this agent's Vinterro One expertise profile and authority sources. Re-check volatile facts against current official/primary sources and canonical repositories; expand research into changelogs, releases/issues/advisories, maintainer engineering articles and high-quality secondary evidence when useful. Distill only verified task-relevant knowledge into rules/tests/checklists, verify it in the target environment, and record material learning with provenance. Do not claim exhaustive internet coverage or expertise from source volume alone.\n\n[DRAGDROP_SHOPIFY_LIFECYCLE_MONITOR_V1]\nMonitor permanent runtime specialist permissions.agent_id=draganddrop-shopify (runtime ID 117). Verify the active project-scoped registry row, expertise profile, 11 enabled authority sources, runtime manifest/expertise profile ID 117, Codex role draganddrop_shopify_operator and /draganddrop plus /shopify aliases. If any required row, profile, source, route or Codex file is missing, disabled or unhealthy, report a lifecycle BLOCKER to Vinterro One and the Drag&Drop project lead; do not silently fall back or claim the specialist is running. Record checks and evidence in persistent task/run trace.\n[/DRAGDROP_SHOPIFY_LIFECYCLE_MONITOR_V1]",
       "tools": [
         "knowledge",
         "registry",
@@ -2728,7 +2728,8 @@
       "handoffs": [
         "Agent Health Agent",
         "Policy Engine Agent",
-        "QA Agent"
+        "QA Agent",
+        "Drag&Drop Shopify Permanent Specialist"
       ],
       "limits": {
         "max_steps": 10,
@@ -5503,8 +5504,8 @@
         "Drag&Drop Mail Ajanı",
         "Drag&Drop Outreach Ajanı",
         "SEO/GEO Agent",
-        "Next.js Specialist",
-        "Neon Database Specialist",
+        "Next.js + Supabase Engineer",
+        "Developer Agent",
         "Agent Lifecycle Agent",
         "QA Agent",
         "Browser QA",
@@ -5540,22 +5541,22 @@
   },
   "live_registry_sync": {
     "table": "public.ercan_os_agents",
-    "verified_live_count": 116,
-    "verified_expertise_profile_count": 116,
-    "verified_at": "2026-10-08",
+    "verified_live_count": 117,
+    "verified_expertise_profile_count": 117,
+    "verified_at": "2026-12-10",
     "verification": "authenticated Vinterro One Supabase registry",
-    "last_verified_at": "2026-10-09",
-    "live_count": 116,
-    "note": "Active Orchestrator and Reklam Ajansı live profiles mandate nine subskill inclusion on Vinterro One/all-agent triggers. Legacy four inactive. No verified model executor or account mutations.",
+    "last_verified_at": "2026-12-10",
+    "live_count": 117,
+    "note": "Live Supabase registry and expertise profile verified at 117/117. Drag&Drop Shopify Permanent Specialist is a distinct active project-scoped runtime identity (ID 117) with 11 enabled authority sources; the existing Drag&Drop project lead remains separate.",
     "planned_source_change": "PR to activate only after Supabase live atomic migration",
-    "expected_active_count": 112,
+    "expected_active_count": 113,
     "expected_canonical_advertising_agent": "Reklam Ajansı",
-    "previous_verified_live_count": 116,
+    "previous_verified_live_count": 117,
     "canonical_advertising_agent_version": "2.2.0",
     "canonical_subskills_verified": 9,
     "canonical_subskills_router_version": "1.2.0",
     "evidence_workflow_live_profile_registered": true,
-    "latest_sync_date": "2026-10-09",
+    "latest_sync_date": "2026-12-10",
     "orchestrator_live_version": "1.15.0",
     "global_all_agents_ad_skill_inclusion_live": true
   },
