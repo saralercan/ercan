@@ -24,13 +24,13 @@
   },
   "snapshot": {
     "registry_source": "public.ercan_os_agents and ercan_os_agent_expertise_health",
-    "manifest_blob": "04fae74fc76ac184f936e92ec1ff02d993b24f0c",
-    "expertise_matrix_blob": "b89935f8be639767e4805970050c11be30320cf1",
-    "first_learning_pending": 1,
+    "manifest_blob": "34efc1b39e6935d0c223bc9d9daca548a001f529",
+    "expertise_matrix_blob": "7f5f2dcd03feca3ec1f23e29b50166e7eff6dfb1",
+    "first_learning_pending": 0,
     "stale_learning": 111,
     "updated_on": "2026-12-12",
-    "current": 6,
-    "completed_source_refreshes": 6,
+    "current": 7,
+    "completed_source_refreshes": 7,
     "behavioral_tests_run": 0
   },
   "jobs": [
@@ -260,9 +260,9 @@
       "role": "mail_agent",
       "stable_id": null,
       "portable_profile_id": 115,
-      "observed_learning_state": "READY_TO_LEARN",
-      "verified_learning_records": 0,
-      "registered_sources": 5,
+      "observed_learning_state": "CURRENT",
+      "verified_learning_records": 11,
+      "registered_sources": 35,
       "minimum_independent_sources": 2,
       "refresh_hours": 168,
       "focus": [
@@ -286,9 +286,19 @@
         "SENT acceptance",
         "raw From/BCC/thread verification"
       ],
-      "training_status": "PENDING",
-      "behavioral_test_status": "NOT_RUN",
-      "independent_qa_status": "NOT_RUN"
+      "training_status": "SOURCE_REFRESHED_PROVIDER_BLOCKED",
+      "behavioral_test_status": "BLOCKED_PROVIDER_CONNECTION",
+      "independent_qa_status": "NOT_RUN",
+      "last_learning_at": "2026-12-12T12:33:00Z",
+      "evidence_refs": [
+        "docs/research/agent-learning/VINTERRO_DIGITAL_MAIL_AGENT_REFRESH_2026-12-12.md",
+        "docs/standards/VINTERRO_MAIL_AGENT.md",
+        "docs/standards/VINTERRO_OUTREACH_SCHEDULE.md",
+        "docs/standards/VINTERRO_MAIL_CANONICAL_TEMPLATE.html",
+        "docs/standards/VINTERRO_OUTREACH_CANONICAL_TEMPLATE.html",
+        "docs/evals/VINTERRO_MAIL_AGENT_REGRESSION.md"
+      ],
+      "blocked_reason": "Live first-touch gates remain blocked (identity review REVIEW_REQUIRED; provider/channel safety false). Vinterro Gmail profile resolves, but list_labels/search_email_ids/search_emails fail; INBOX/SENT and full-thread dedupe not verified. Eight account claims remain ambiguous and require Gmail reconciliation. No send/draft/claim RPC executed."
     },
     {
       "sequence": 7,
@@ -4157,11 +4167,11 @@
     }
   ],
   "progress": {
-    "source_refreshes_completed": 6,
+    "source_refreshes_completed": 7,
     "behavioral_tests_passed": 0,
     "independent_qa_passed": 0,
-    "provider_blocked": 1,
+    "provider_blocked": 2,
     "dedupe_connector_blocked": 1,
-    "next_agent": "Vinterro Digital Mail Ajanı"
+    "next_agent": "Vinterro Digital Outreach Ajanı"
   }
 }
