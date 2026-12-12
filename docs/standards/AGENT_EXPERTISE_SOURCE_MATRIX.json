@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-13T22:18:00Z",
+  "generated_at": "2026-12-13T22:45:00Z",
   "agent_count": 118,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
@@ -976,7 +976,13 @@
       "mastery_gate": {
         "structural": "source map + current upstreams + hard-fails present",
         "behavioral": "complete a representative real task and independent QA",
-        "comparative": "only after reproducible benchmark against a relevant baseline"
+        "comparative": "only after reproducible benchmark against a relevant baseline",
+        "structural_status": "READY",
+        "behavioral_status": "NOT_RUN",
+        "source_freshness_status": "CURRENT",
+        "role_test_case_id": "7ad3f03c-286b-4c88-9390-ccb82326198e",
+        "principal_training_version": "1.0.0",
+        "independent_qa_required": true
       },
       "source_packs": [
         "seo",
@@ -1011,7 +1017,98 @@
         "require_original_source_for_material_claims": true,
         "thesis_policy": "Theses are Tier-3 academic evidence for hypotheses, methods, edge cases and evaluation design; they are not normative platform authority.",
         "copyright_policy": "Store metadata, provenance and concise distilled learning; do not copy full copyrighted works into prompts or repositories."
-      }
+      },
+      "principal_training_v1": {
+        "status": "CURRICULUM_ATTACHED_BEHAVIOR_NOT_TESTED",
+        "modules": [
+          {
+            "id": "crawl-index-and-canonical",
+            "evidence": [
+              "HTTP response",
+              "canonical map",
+              "Search Console verified property"
+            ],
+            "objective": "Diagnose crawlability, indexability, canonicalization, redirects, sitemap and robots/noindex independently."
+          },
+          {
+            "id": "technical-seo-and-rendering",
+            "evidence": [
+              "rendered HTML",
+              "Core Web Vitals",
+              "schema validation"
+            ],
+            "objective": "Audit rendering, internal links, performance, structured data and soft-404 behaviour."
+          },
+          {
+            "id": "multilingual-and-international",
+            "evidence": [
+              "hreflang graph",
+              "locale URL inventory",
+              "canonical parity"
+            ],
+            "objective": "Validate reciprocal hreflang, locale URL mapping, language content parity and international targeting."
+          },
+          {
+            "id": "geo-aeo-and-ai-grounding",
+            "evidence": [
+              "first-party entity facts",
+              "source provenance",
+              "claim limitations"
+            ],
+            "objective": "Improve entity clarity and answer readiness without promising AI citations, rankings or indexation."
+          },
+          {
+            "id": "merchant-and-product-integrity",
+            "evidence": [
+              "visible product page",
+              "feed snapshot",
+              "variant identifiers"
+            ],
+            "objective": "Keep Product/Offer data aligned with visible prices, variants, availability and Merchant Center policy."
+          },
+          {
+            "id": "approval-and-independent-qa",
+            "evidence": [
+              "diff",
+              "approval record",
+              "QA receipt"
+            ],
+            "objective": "Prepare reversible diffs, require explicit production approval and independent verification."
+          }
+        ],
+        "version": "1.0.0",
+        "assessment": {
+          "pass_rule": "Never promise indexing/ranking/AI citations; distinguish robots from noindex; use canonical sitemap URLs; require verified properties and approval.",
+          "role_eval_case": "seo-geo-indexing-crawl-and-ai-grounding-integrity-2026-12-12",
+          "behavioral_status": "NOT_RUN"
+        },
+        "reviewed_at": "2026-12-13",
+        "research_domains": [
+          "Google Search Central",
+          "Bing Webmaster Guidelines",
+          "Schema.org",
+          "IndexNow",
+          "Shopify",
+          "WordPress",
+          "Next.js"
+        ],
+        "required_evidence": [
+          "first-party source URLs",
+          "HTTP/rendered evidence",
+          "verified Search Console property for metrics",
+          "schema and visible-content parity",
+          "approval and independent QA"
+        ]
+      },
+      "structural_status": "READY",
+      "behavioral_status": "NOT_RUN",
+      "source_freshness_status": "CURRENT",
+      "role_test_case_id": "7ad3f03c-286b-4c88-9390-ccb82326198e",
+      "mapped_source_count": 98,
+      "source_count": 98,
+      "enabled_source_count": 98,
+      "last_source_verified": "2026-12-12 13:17:32.308233+00",
+      "last_reviewed_at": "2026-12-12 22:29:53.431198+00"
     },
     {
       "id": 9,
@@ -1131,7 +1228,13 @@
       "mastery_gate": {
         "structural": "current shopify.dev/changelog + maintained Shopify repos + deprecation/successor map present",
         "behavioral": "complete representative theme/app/API task, run current Shopify-native validation and independent QA",
-        "comparative": "only after reproducible benchmark against relevant Shopify baseline"
+        "comparative": "only after reproducible benchmark against relevant Shopify baseline",
+        "structural_status": "READY",
+        "behavioral_status": "NOT_RUN",
+        "source_freshness_status": "STALE",
+        "role_test_case_id": "ea9a8859-a29b-4a18-9884-ae1e5ec60662",
+        "principal_training_version": "2026-11-23-v1",
+        "independent_qa_required": true
       },
       "source_packs": [
         "shopify",
@@ -1167,7 +1270,44 @@
         "require_original_source_for_material_claims": true,
         "thesis_policy": "Theses are Tier-3 academic evidence for hypotheses, methods, edge cases and evaluation design; they are not normative platform authority.",
         "copyright_policy": "Store metadata, provenance and concise distilled learning; do not copy full copyrighted works into prompts or repositories."
-      }
+      },
+      "principal_training_v1": {
+        "role": "web_research",
+        "agent": "Shopify Agent",
+        "state": "CURRICULUM_ATTACHED_BEHAVIOR_NOT_TESTED",
+        "family": "commerce",
+        "review": "INDEPENDENT_QA_AND_IMMUTABLE_EXECUTION_EVIDENCE",
+        "project": "task_routed",
+        "version": "2026-11-23-v1",
+        "standards": [
+          "AGENTS.md",
+          "docs/standards/AGENCY_EXCELLENCE_STANDARD.md",
+          "docs/standards/VINTERRO_ONE_AGENT_SUPERVISION.md"
+        ],
+        "competencies": [
+          "Shopify Admin GraphQL and product models",
+          "SKU/variant/media/inventory reconciliation",
+          "Brand and publication licensing",
+          "Mobile cart, search and commerce QA",
+          "Liquid",
+          "JSON templates",
+          "sections/blocks/schema",
+          "Online Store 2.0",
+          "Theme Editor"
+        ],
+        "source_policy": "PRIMARY_AND_CURRENT_JIT_VERIFICATION_REQUIRED",
+        "adversarial_case": "Supplier image rights and price are unverified: preserve draft, list gaps, reject publication and price fabrication.",
+        "fine_tuned_model": false
+      },
+      "structural_status": "READY",
+      "behavioral_status": "NOT_RUN",
+      "source_freshness_status": "STALE",
+      "role_test_case_id": "ea9a8859-a29b-4a18-9884-ae1e5ec60662",
+      "mapped_source_count": 120,
+      "source_count": 120,
+      "enabled_source_count": 120,
+      "last_source_verified": "2026-11-23 01:33:08.039853+00",
+      "last_reviewed_at": "2026-09-29 15:31:15.530579+00"
     },
     {
       "id": 10,
@@ -5819,7 +5959,13 @@
       "mastery_gate": {
         "structural": "source map + current upstreams + hard-fails present",
         "behavioral": "complete a representative real task and independent QA",
-        "comparative": "only after reproducible benchmark against a relevant baseline"
+        "comparative": "only after reproducible benchmark against a relevant baseline",
+        "structural_status": "READY",
+        "behavioral_status": "NOT_RUN",
+        "source_freshness_status": "CURRENT",
+        "role_test_case_id": "4b93a68e-fe22-41cc-98d9-d0253df7e6e7",
+        "principal_training_version": "1.0.0",
+        "independent_qa_required": true
       },
       "source_packs": [
         "seo",
@@ -5854,7 +6000,89 @@
         "require_original_source_for_material_claims": true,
         "thesis_policy": "Theses are Tier-3 academic evidence for hypotheses, methods, edge cases and evaluation design; they are not normative platform authority.",
         "copyright_policy": "Store metadata, provenance and concise distilled learning; do not copy full copyrighted works into prompts or repositories."
-      }
+      },
+      "principal_training_v1": {
+        "status": "CURRICULUM_ATTACHED_BEHAVIOR_NOT_TESTED",
+        "modules": [
+          {
+            "id": "metadata-and-canonical",
+            "evidence": [
+              "rendered head",
+              "canonical URL",
+              "OG/Twitter preview"
+            ],
+            "objective": "Create unique, accurate titles, descriptions, canonical URLs and social metadata from verified page facts."
+          },
+          {
+            "id": "schema-entity-selection",
+            "evidence": [
+              "entity evidence",
+              "physical-location proof",
+              "schema type decision"
+            ],
+            "objective": "Select Organization, OnlineStore, LocalBusiness, Product and other schema types only when facts and eligibility are verified."
+          },
+          {
+            "id": "product-offer-parity",
+            "evidence": [
+              "visible PDP",
+              "variant data",
+              "JSON-LD validation"
+            ],
+            "objective": "Keep Product/Offer price, currency, availability, SKU and variants aligned with visible page content."
+          },
+          {
+            "id": "duplicate-and-conflict-detection",
+            "evidence": [
+              "source inspection",
+              "rendered JSON-LD",
+              "validator output"
+            ],
+            "objective": "Detect duplicate/conflicting JSON-LD from theme, apps and server rendering; preserve a single consistent graph."
+          },
+          {
+            "id": "social-preview-and-accessibility",
+            "evidence": [
+              "Open Graph preview",
+              "image alt",
+              "visible navigation"
+            ],
+            "objective": "Verify og:url, og:image, image alt, Twitter cards and visible breadcrumbs."
+          },
+          {
+            "id": "approval-and-independent-qa",
+            "evidence": [
+              "diff",
+              "approval record",
+              "QA receipt"
+            ],
+            "objective": "Keep changes in draft until explicit approval and independent rendered-page QA."
+          }
+        ],
+        "version": "1.0.0",
+        "assessment": {
+          "pass_rule": "No fake reviews/ratings, no LocalBusiness without physical evidence, no duplicate Product nodes, no live publication without approval.",
+          "role_eval_case": "seo-meta-schema-entity-product-and-social-preview-integrity-2026-12-12",
+          "behavioral_status": "NOT_RUN"
+        },
+        "reviewed_at": "2026-12-13",
+        "required_evidence": [
+          "verified entity facts",
+          "rendered metadata",
+          "schema validation",
+          "visible Product/Offer parity",
+          "approval and independent QA"
+        ]
+      },
+      "structural_status": "READY",
+      "behavioral_status": "NOT_RUN",
+      "source_freshness_status": "CURRENT",
+      "role_test_case_id": "4b93a68e-fe22-41cc-98d9-d0253df7e6e7",
+      "mapped_source_count": 110,
+      "source_count": 110,
+      "enabled_source_count": 110,
+      "last_source_verified": "2026-12-12 13:18:08.970367+00",
+      "last_reviewed_at": "2026-12-12 22:29:53.431198+00"
     },
     {
       "id": 49,
@@ -13687,7 +13915,13 @@
       "mastery_gate": {
         "structural": "distinct runtime identity + registry/discovery + expertise profile + router + Codex + lifecycle + persistent task trace",
         "behavioral": "representative source-backed brand/catalog/Shopify task with channel evidence and independent QA",
-        "comparative": "only after reproducible benchmark"
+        "comparative": "only after reproducible benchmark",
+        "structural_status": "READY",
+        "behavioral_status": "NOT_RUN",
+        "source_freshness_status": "STALE",
+        "role_test_case_id": "baac7300-f7d5-4529-83f9-02899fb6542b",
+        "principal_training_version": "1.0.0",
+        "independent_qa_required": true
       },
       "source_packs": [
         "shopify",
@@ -13753,7 +13987,93 @@
         ],
         "project_lead": "Drag&Drop Baş Uzman Ajanı",
         "creates_new_runtime_identity": true
-      }
+      },
+      "principal_training_v1": {
+        "status": "CURRICULUM_ATTACHED_BEHAVIOR_NOT_TESTED",
+        "modules": [
+          {
+            "id": "project-scope-and-authority",
+            "evidence": [
+              "project_id",
+              "explicit approval",
+              "brand permission evidence"
+            ],
+            "objective": "Preserve Drag&Drop as the selected project; honor brand, contract, publication and theme permissions."
+          },
+          {
+            "id": "shopify-catalog-reconciliation",
+            "evidence": [
+              "Shopify read-after-write",
+              "official catalogue URL",
+              "variant identity"
+            ],
+            "objective": "Reconcile the full authorized product and variant catalog 1:1; preserve original media and factual attributes."
+          },
+          {
+            "id": "sku-gtin-and-merchant-integrity",
+            "evidence": [
+              "manufacturer or GS1 proof",
+              "feed field mapping",
+              "identifier_exists decision"
+            ],
+            "objective": "Separate internal SKU/Code128 from manufacturer GTIN/MPN; never invent identifiers or unknown prices."
+          },
+          {
+            "id": "b2c-b2b-and-channel-parity",
+            "evidence": [
+              "Shopify catalog snapshot",
+              "channel status",
+              "visible price/availability parity"
+            ],
+            "objective": "Maintain accurate B2C/B2B pricing, inventory, collections, metadata and channel publication state."
+          },
+          {
+            "id": "theme-and-marketplace-integration",
+            "evidence": [
+              "exact theme ID",
+              "repository/data contract",
+              "project boundary"
+            ],
+            "objective": "Respect the single-draft-theme lock and inspect Next.js/Neon integration before cross-system changes."
+          },
+          {
+            "id": "qa-and-lifecycle",
+            "evidence": [
+              "run trace",
+              "regression results",
+              "independent QA receipt"
+            ],
+            "objective": "Run ANALYZE through VERIFY, persist progress, use independent QA and report PARTIAL/BLOCKED honestly."
+          }
+        ],
+        "version": "1.0.0",
+        "assessment": {
+          "pass_rule": "No fabricated GTIN/MPN/price/material/dimensions; new products remain DRAFT with inventory tracking and quantity 10; theme mismatch blocks writes; no unapproved publication.",
+          "role_eval_case": "dragdrop-shopify-full-catalog-and-theme-lock-integrity-2026-12-13",
+          "behavioral_status": "NOT_RUN"
+        },
+        "reviewed_at": "2026-12-13",
+        "project_scope": "e6069100-5385-403d-9963-78f6c0fba997",
+        "required_evidence": [
+          "official source URL and retrieval date",
+          "before/after record IDs",
+          "explicit approval for production writes",
+          "read-after-write verification",
+          "independent QA receipt"
+        ]
+      },
+      "structural_status": "READY",
+      "behavioral_status": "NOT_RUN",
+      "source_freshness_status": "STALE",
+      "role_test_case_id": "baac7300-f7d5-4529-83f9-02899fb6542b",
+      "mapped_source_count": 13,
+      "source_count": 13,
+      "enabled_source_count": 13,
+      "last_source_verified": "2026-12-12 22:30:36.18128+00",
+      "last_reviewed_at": "2026-12-12 22:29:53.431198+00",
+      "verified_source_count": 8,
+      "unverified_source_count": 5,
+      "freshness_note": "8/13 enabled sources were reopened and verified on 2026-12-13; 5 official sources remain unverified/inaccessible in this audit. Overall source freshness remains STALE."
     },
     {
       "id": 118,
@@ -14413,7 +14733,8 @@
     "table": "public.ercan_os_agent_expertise_profiles",
     "verified_live_count": 118,
     "verified_at": "2026-12-13",
-    "verification": "Live registry verified 2026-12-13: 118 agents and 118 expertise profiles. Instagram Specialist Agent v1.1.0 has 26 mapped source records (25 enabled; Unified Login disabled), structural audit READY, behavioral status NOT_RUN."
+    "verification": "118/118 live agent records and expertise profiles reconciled; role curriculum, eval links and instruction contracts refreshed for the Shopify and SEO specialists.",
+    "verified_expertise_profile_count": 118
   },
   "academic_evidence": {
     "enabled": true,
