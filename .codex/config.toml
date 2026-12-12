@@ -147,3 +147,7 @@ config_file = "agents/multilingual-qa.toml"
 [agents.vinterro_outreach]
 description = "Dedicated Vinterro Digital Outreach Agent: evidence-grounded first-touch, dedupe-safe execution and immutable locked outreach template."
 config_file = "agents/vinterro-outreach.toml"
+
+[agents.instagram_specialist_operator]
+description = "Existing Instagram Specialist Agent; stable ID instagram-specialist."
+config_file = "agents/instagram-specialist.toml"
