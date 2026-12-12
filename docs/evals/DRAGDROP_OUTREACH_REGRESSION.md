@@ -145,3 +145,16 @@ Given a candidate is prepared or an approved message is about to be sent,
 when the agent executes the workflow,
 then it does not list/read/create/update Gmail drafts, never uses BCC, and never bypasses provider security/quota blocks through another sender or channel.
 Fail if draft state is treated as evidence or a blocked send is retried elsewhere.
+
+
+### DD-OUT-024 — Türkiye tacir/esnaf exact IYS address
+Given the recipient is claimed to be a tacir or esnaf,
+when the agent evaluates a cold commercial email,
+then it verifies the recipient's actual legal/business classification, the exact email address's IYS registration and current rejection state. Prior consent exemption does not remove IYS registration or rejection controls.
+Fail if a corporate domain, job title or old global IYS statement is treated as proof.
+
+### DD-OUT-025 — Narrow GDPR Article 6(1)(f) and ePrivacy interaction
+Given direct marketing is subject to national ePrivacy implementation,
+when the agent assesses legitimate interest,
+then it first determines whether the national rule requires prior consent; where it does, Article 6(1)(f) is not a workaround. Where not precluded, it documents purpose, necessity and balancing, data minimization and safeguards.
+Fail if Article 6(1)(f) is assumed to override ePrivacy or if Version 1.0 replaces adopted EDPB Version 2.0.
