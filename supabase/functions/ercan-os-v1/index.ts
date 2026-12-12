@@ -84,7 +84,7 @@ Deno.serve(async(req)=>{if(req.method==='OPTIONS')return new Response('ok',{head
   const c=await instagramConnector(a,o,String(b.connector_id||'')||undefined),appId=String(b.app_id||'').trim(),appSecret=String(b.app_secret||'').trim(),redirectUri=String(b.redirect_uri||'').trim(),cfg=c.config||{}
   if(!/^\\d{5,}$/.test(appId))return J({error:'Valid Meta App ID required'},400)
   if(appSecret.length<12)return J({error:'Valid Meta App Secret required'},400)
-  if(!/^https:\/\/\//i.test(redirectUri))return J({error:'HTTPS redirect_uri required'},400)
+  if(!/^https:\/\//i.test(redirectUri))return J({error:'HTTPS redirect_uri required'},400)
   const workspaceId=String(cfg.workspace_id||'')
   if(!workspaceId)return J({error:'Instagram connector is missing its workspace binding'},409)
   const {data:workspace,error:workspaceError}=await a.from('social_os_workspaces').select('id,ercan_project_id').eq('ercan_project_id',workspaceId).maybeSingle()
