@@ -97,6 +97,14 @@ The legacy `vinterro-instagram-connect` Edge Function was reported HTTP 410 on 2
 - Until the current secure connection and scopes are verified, provider-dependent actions remain BLOCKED.
 
 
+## Drag&Drop account onboarding — 2026-12-13
+
+- The user selected the exact account **@draganddrop.select** for the Drag&Drop project; its workspace/project binding is `e6069100-5385-403d-9963-78f6c0fba997`.
+- A separate connector definition now exists as `Instagram Direct — @draganddrop.select`, status `needs_authorization`. It is not the Vinterro Digital connector.
+- No Meta App ID/Secret or Instagram access token is stored for this connector. No Drag&Drop row exists yet in `social_os_connections`; therefore the account is not connected.
+- The OAuth source changes are prepared in GitHub PR branches and are not deployed to the live Edge Function or Vercel app. Do not attempt OAuth until the account-specific code is deployed and the owner supplies the Meta App ID/Secret through the secured integration form.
+- The OAuth flow is designed to bind signed state to the owner, connector ID and Drag&Drop workspace, and to reject a different Instagram username. Only the currently implemented `profile.read`, `conversations.read` and approval-gated `dm.send` capabilities are declared. Publishing, comments and Insights are not enabled as runtime capabilities yet, even though their official Instagram Login permissions are requested for future implementation.
+
 ## Live execution and provider gate — 2026-12-13
 
 - Live agent registry: **active**, version **1.1.0**; structural mastery audit **READY**; source freshness **CURRENT**; behavioral mastery **NOT_RUN**.
