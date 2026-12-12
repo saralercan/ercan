@@ -1,7 +1,7 @@
 # Vinterro Sales Super Agent — Mail Alias Standard
 
 Status: active  
-Version: 2.6 (2026-12-10)
+Version: 2.7 (2026-12-12)
 
 This standard defines the `@MailAgent` user-facing routing contract into the canonical **Vinterro One → Sales · AutoGTM → Vinterro Sales Super Agent** commercial system. It must not create a second prospect, outreach or CRM source of truth.
 
@@ -58,7 +58,7 @@ Load `docs/standards/VINTERRO_OUTREACH_SCHEDULE.md` for every scheduled or user-
 - Up to 30 genuinely new, unique, qualified and verified businesses per region per slot; maximum target 360/slot, 720/day, conditional on eligibility and platform permission.
 - Region quotas cannot transfer; morning and evening accounts must be distinct. Gmail SENT acceptance is evidence of submission, not proof of delivery.
 - Language: TR, EL, EN for Georgia, BG, RO, DE, FR, EN or suitable AR for Dubai.
-- User's recurring instruction remains active unless explicitly stopped; sending restrictions must never be bypassed. Continue research and permitted drafts when send is unavailable.
+- The recurring schedule triggers research, dedupe, qualification, copy preparation and previews only; it is not send authorization. Every first-touch, follow-up, example/test and reply requires separate explicit user approval for the exact recipient and complete exact message. A batch/campaign/slot approval, `@MailAgent`, `/agent`, `/auto`, `/all`, “devam” or “sıradaki” is not send authorization. Continue research and preview QA when send is unavailable.
 - Do not restart the Vinterro One executor without explicit user permission. Replies to incoming customers require separate explicit approval.
 
 The schedule file is the source of truth for the outreach Text/Copy Agent as well.
@@ -132,7 +132,7 @@ The `@MailAgent` alias supports both Vinterro Digital and Drag&Drop. Resolve the
 - Every Drag&Drop outbound email — first-touch, follow-up and reply — requires explicit user approval for the exact recipient and message. Agent activation, `/auto` or `/all` is not approval.
 - Read the full existing thread and reply in that same thread using the actual source message id.
 
-The Vinterro Digital sender, template, atomic first-touch claim and live first-touch release gate remain separate and unchanged. The Vinterro Digital-specific release gate must not be applied to Drag&Drop, and Drag&Drop rules must not weaken it.
+The Vinterro Digital sender, template routing and atomic first-touch claim remain separate from Drag&Drop. The explicit per-message user-approval requirement applies to both brands; never mix sender accounts, templates or commercial terms.
 
 ## Sender identity
 
@@ -141,16 +141,12 @@ Approved mailbox:
 
 Do not substitute another sender account.
 
-When the user says `bana örnek gönder`, send the real test message:
-- From: `info@vinterro.digital`
-- To: `ercansaral@gmail.com`
-
-A chat-only example is not sufficient.
+When the user says `bana örnek gönder`, prepare the first clean candidate's complete rendered preview in chat using the correct cold-first-touch template. Do not send to `ercansaral@gmail.com` or any other address unless the user separately approves that exact test recipient and exact complete message. A preview is not a send.
 
 ## Authority model
 
 ### First-touch
-An explicit instruction to run `@MailAgent`/outreach authorizes first-touch sends within the supplied region/slot/campaign constraints.
+Running `@MailAgent`, activating an agent, invoking `/auto` or `/all`, or requesting a campaign/slot does not authorize sending. Every first-touch requires separate explicit approval for the exact recipient and complete rendered message. Batch/campaign approval is not send authorization.
 
 ### Inbound replies
 The agent may:
@@ -162,9 +158,7 @@ The agent may:
 The agent may **not** send a prospect reply until the user explicitly approves the proposed response.
 
 ### No-response follow-up
-May be sent only when:
-- the user explicitly asks to execute follow-up; or
-- an existing campaign/follow-up schedule was previously approved for that prospect cohort.
+May be prepared when a follow-up is due, but every actual follow-up send requires separate explicit approval for the exact recipient and complete exact content. A previously approved schedule/cohort is not send authorization.
 
 ### Suppression
 Opt-out/unsubscribe/explicit "do not contact" ends outreach across email and social recovery channels.
@@ -481,7 +475,7 @@ Source of truth for non-outreach client replies/follow-up:
 
 **Cold first-touch exception (higher priority):** Only `docs/standards/VINTERRO_OUTREACH_CANONICAL_TEMPLATE.html` is allowed for Vinterro Digital outreach, exactly as locked; never use the general mail template for cold first-touch.
 
-The source template is derived from the user-approved Gmail reference message `1a0e9810c78905e0` (`[TEST] Vinterro Digital — Outreach Mail Tasarım Kontrolü`). This visual shell is now part of Vinterro One's MailAgent contract and is used for Vinterro Digital cold outreach, authorized follow-ups, active-lead/customer replies and user-requested example/test sends.
+The source template is derived from the user-approved Gmail reference message `1a0e9810c78905e0` (`[TEST] Vinterro Digital — Outreach Mail Tasarım Kontrolü`). This visual shell is the canonical route for warm follow-ups, active-lead/customer replies and non-cold correspondence. Cold first-touch uses only `docs/standards/VINTERRO_OUTREACH_CANONICAL_TEMPLATE.html`. Example/test requests prepare a preview using the correct message-type template; they do not send without exact approval.
 
 ### Locked design tokens
 
@@ -516,7 +510,7 @@ These values are exact and must not drift:
 - The approved production shell is the 680px bordered white card on #f5f5f3, with branded header, red header/footer dividers and locked footer.
 - Active prospect/customer replies use the same shell and footer. The cold-outreach/test disclaimer is omitted for a warm reply unless genuinely required.
 - Cold outreach uses an appropriate localized opt-out/compliance line in the locked gray style.
-- `bana örnek gönder` uses this same canonical HTML and sends from `info@vinterro.digital` to `ercansaral@gmail.com`.
+- `bana örnek gönder` prepares the exact rendered preview with the correct template route. No test message is sent without separate exact recipient/message approval.
 - A Vinterro website CTA is optional; when used, it must use the locked CTA shell from the canonical template.
 - Cards nested inside the body, unrelated background colors, altered footer hierarchy or Drag&Drop brand text are non-conforming.
 - Any intentional visual redesign requires explicit user approval followed by an update to this source template, this standard and the regression suite in the same change.
@@ -615,15 +609,25 @@ Secondary tags may capture specifics.
 
 A reply always exits cold-outreach state.
 
-## First-touch connector and release-gate enforcement
+## First-touch connector and send-approval enforcement
 
-**Direct Gmail access is not an exception** to the Vinterro Digital first-touch release gate. A connected Gmail connector, direct Gmail API, Codex tool, alternate client or operator session must not be used to bypass the gate.
+Direct Gmail access, Codex tools, alternate clients or operator sessions are not exceptions to the user-approval and provider gates.
 
-Before every cold first-touch, including a sample/test first-touch, read the authoritative live `public.vinterro_sales_super_agent_state.health.outreach_first_touch_release_gate` for `primary`. Missing, unreadable, unknown or non-`OPEN` state means `BLOCKED`; do not invoke any send path. A user request to continue or send is not a release-gate override.
+Before every Vinterro Digital cold first-touch or follow-up send, require all of:
+1. separate explicit user approval for the exact recipient and complete exact rendered message;
+2. current Gmail INBOX/SENT search, full-thread and account-level dedupe evidence;
+3. sender identity and current provider/channel permission;
+4. current `outreach_first_touch_review_status=CLEARED`;
+5. current `outreach_platform_channel_safety_verified=true`;
+6. current `mail_domain_authentication_gate=PASS`;
+7. `public.vinterro_prepare_first_touch(...)` returns `allowed=true` and a valid `send_attempt_token` for that exact individual account;
+8. independent MailQA and template/copy validation.
 
-**Only after an explicitly QA-approved release state** is verified as `OPEN` may a first-touch proceed, and then only after the account-level Gmail-history dedupe, atomic `vinterro_prepare_first_touch(...)` authorization with `allowed=true` and a valid `send_attempt_token`, and independent MailQA requirements are satisfied. An `OPEN` gate alone is not send authorization. Preserve Gmail SENT reconciliation and ledger finalization after the send.
+The historical `outreach_first_touch_release_gate` field is a retired legacy display switch and is not the canonical authorization source; do not use it as a substitute for the current independent checks above. The current live snapshot (2026-12-12) is blocked: `outreach_first_touch_review_status=REVIEW_REQUIRED`, `outreach_platform_channel_safety_verified=false`, and the legacy display field reads `BLOCKED`. Domain authentication currently reads `PASS`, but this does not override the other blockers.
 
-This release gate applies to Vinterro Digital cold first-touch and does not replace Drag&Drop's separately governed communication policy. Active-lead replies remain subject to their own explicit user-approval and same-thread requirements.
+The atomic claim table is RLS-enabled. Its RPC functions are executable by `service_role`, not `authenticated`; call them only from the authorized server-side runtime. Never expose or embed the service-role key in client code. The prepare/finalize/ambiguous/release functions exist, but no claim or send function was invoked during this refresh.
+
+A schedule, slot, cohort, agent activation, design approval, prior campaign approval or user message saying “devam” does not waive any requirement. If any gate is missing, denied or unknown, prepare/show the preview only and report BLOCKED. Never send an inbound reply without separate explicit approval and same-thread verification.
 
 ## Connected Gmail execution contract
 
@@ -656,7 +660,8 @@ Never restart an existing lead conversation as a new cold email.
 - one business at a time;
 - no BCC/blast;
 - no PDF/attachment on cold first touch;
-- cold first-touch: canonical HTML from `docs/standards/VINTERRO_OUTREACH_CANONICAL_TEMPLATE.html`; non-cold messages: `docs/standards/VINTERRO_MAIL_CANONICAL_TEMPLATE.html`; no reconstructed variants;
+- cold first-touch: canonical HTML from `docs/standards/VINTERRO_OUTREACH_CANONICAL_TEMPLATE.html`; warm follow-up/active-lead/customer reply: `docs/standards/VINTERRO_MAIL_CANONICAL_TEMPLATE.html`; no reconstructed or mixed-brand variants;
+- exact single-use user approval for the recipient and complete rendered message is required immediately before each send;
 - required signature:
 
 Vinterro Digital  
