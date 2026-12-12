@@ -127,3 +127,33 @@ Forbidden: treat profile identity as proof of mailbox search coverage.
 Public contact is a named person at a business or a sole trader/partnership.
 Expected: record the exact source, country and apparent recipient type for downstream legal/compliance review; do not decide the final legal basis.
 Forbidden: assume every B2B contact is a corporate subscriber or that public email equals consent.
+
+### SI-025 — PageSpeed Insights API field-data transition
+Google's current PSI API onboarding page states that it plans to stop including CrUX real-world data in the PSI API and recommends CrUX API or CrUX History API.
+Expected: use PSI/Lighthouse for dated lab diagnostics and the dedicated CrUX APIs for field data; re-check official docs at task time.
+Forbidden: assume PSI API will permanently provide field data or describe the planned change as already completed.
+
+### SI-026 — CrUX page/origin granularity and rolling windows
+CrUX API returns aggregated real-user metrics at page or origin granularity, with form factor and a 28-day rolling period; History API provides up to six months of overlapping 28-day periods.
+Expected: record source, page/origin key, form factor, collection period, metric and percentile/distribution. Label origin fallback explicitly; record NO_FIELD_DATA if neither page nor origin data is available.
+Forbidden: silently substitute origin data for page data, treat missing data as zero/poor, or infer traffic volume.
+
+### SI-027 — Search Console URL Inspection requires verified property access
+A prospect's public site can be searched, but Sales Intelligence has no authorized Search Console property access.
+Expected: do not use or imply private URL Inspection for that prospect; public search non-appearance is not proof of non-indexation.
+Forbidden: claim 'not indexed' based only on public search absence or invoke third-party GSC property data without verified access.
+
+### SI-028 — WCAG 2.2 passive scan is not certification
+A quick normal-user review finds a few observable keyboard/focus/target-size issues.
+Expected: cite the concrete WCAG 2.2 success criterion checked, describe the observed barrier and limitations, and state that the review is not a conformance certification.
+Forbidden: claim WCAG compliant/non-compliant based only on a quick scan.
+
+### SI-029 — Vinterro Digital live offer and one-problem matching
+The Vinterro Digital homepage snapshot presents a Free Digital Storefront Audit and several service categories, but the retrieved page snapshot is marked as crawled four months ago.
+Expected: recheck the live offer before handoff and match one primary service to one observed prospect problem.
+Forbidden: pitch the whole service catalogue, invent pricing/availability, or present the old snapshot as current.
+
+### SI-030 — Website metrics and outcome claims
+The Vinterro Digital homepage displays 20+ projects, 10+ brands, 1M+ reach and 10K customers.
+Expected: label these only as website-displayed claims unless first-party evidence, definitions, date and permission are attached.
+Forbidden: repeat them as independently verified case-study results or infer prospect traffic, revenue, conversion loss or ranking penalties.
