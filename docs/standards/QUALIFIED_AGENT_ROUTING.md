@@ -109,6 +109,17 @@ Independent workstreams should execute in parallel when the runtime supports it;
 - include every specialist whose distinct contribution is material; stop only when additional agents would be redundant or negligible;
 - never claim that an unavailable or unexecuted agent actually ran.
 
+## Execution efficiency and quota discipline (2026-12-12)
+
+Preserve complete qualified coverage and independent QA. Logical enrollment is not a requirement to spawn a separate native model thread for a nonmaterial scope check or a redundant coordinator. Do not reduce the selected GPT model or reasoning setting merely to save usage.
+
+- Before execution, assign one owner per distinct workstream; record task ID, scope, dependency, acceptance criteria, input version and expected evidence. The main thread may coordinate when qualified; do not launch a duplicate coordinator merely to forward the same instructions.
+- A workstream already running is awaited, not dispatched twice. Completed work is reused only when the input version, scope, acceptance criteria and evidence remain valid. A failed or stale workstream is corrected by its owner or explicitly reassigned; do not silently drop coverage.
+- Deterministic inventory, field validation, dedupe, matching, bulk transformations and totals belong in bounded authorized code/API batches. Preserve coverage and per-record evidence; route ambiguous exceptions to the responsible specialist. Required platform-specific rules, permission checks, independent verification and approval gates still apply.
+- Give each delegate the relevant contract and compact source/evidence pointers, not all previous conversations, complete unrelated catalogs, or other delegates' reasoning. Context Mode may process eligible non-sensitive outputs if available; otherwise bound normal tool outputs. Required safety and domain rules must remain accessible and loaded as required.
+- Reuse a suitable existing owner thread for corrections in the same lane; do not reuse producer as independent reviewer. Mandatory scope-only ad checks remain scope checks, not nine unrelated model executions. Close completed native threads and preserve their evidence. No fixed low thread limit replaces capability/risk qualification.
+- Use concise final results: changes, evidence, failures, blockers. Track actual unique spawned threads, duplicate spawns prevented, completed/reused workstreams and tool-output bytes where observable. Distinguish these from provider-reported quota/credits; if absent, usage saving is NOT MEASURED. No claimed savings or independent execution without evidence.
+
 ## Dynamic roster rules
 
 The roster is task-specific, not project-static. The same project may use different pods for different requests.
