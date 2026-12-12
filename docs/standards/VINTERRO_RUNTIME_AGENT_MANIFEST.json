@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-12T12:52:00.000Z",
+  "generated_at": "2026-12-12T12:55:00.000Z",
   "source_of_truth": "Vinterro One live ercan_os_agents registry",
   "runtime_agent_count": 118,
   "activation_contract": {
@@ -5716,7 +5716,7 @@
     "verification": "authenticated Vinterro One Supabase registry",
     "last_verified_at": "2026-12-12",
     "live_count": 118,
-    "note": "Live 118-agent registry reconciled; Browser QA mirrors v1.1.0, read-only skill and 18-case regression suite. Source refresh only; no target browser execution.",
+    "note": "Live 118-agent registry reconciled; Outreach v1.3.0 mirrors canonical template lock, no-commission rule, exact IYS/country compliance and single-use approval. Behavioral tests remain pending.",
     "planned_source_change": "PR to activate only after Supabase live atomic migration",
     "expected_active_count": 113,
     "expected_canonical_advertising_agent": "Reklam Ajansı",
