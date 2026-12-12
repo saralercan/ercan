@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-12T12:35:00.000Z",
+  "generated_at": "2026-12-12T12:40:00.000Z",
   "source_of_truth": "Vinterro One live ercan_os_agents registry",
   "runtime_agent_count": 118,
   "activation_contract": {
@@ -5138,7 +5138,8 @@
         "openai": true
       },
       "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json",
-      "expertise_state": "SOURCE_MAPPED"
+      "expertise_state": "SOURCE_MAPPED",
+      "expertise_verified_at": null
     },
     {
       "id": 114,
@@ -5697,7 +5698,7 @@
     "verification": "authenticated Vinterro One Supabase registry",
     "last_verified_at": "2026-12-12",
     "live_count": 118,
-    "note": "Live 118-agent registry reconciled; Vinterro Digital Mail Ajanı mirrors live v1.1.0, schedule v2.1, per-message approval and atomic send gate. Current Gmail labels/search fail and live identity/provider gates are blocked; no send performed.",
+    "note": "Vinterro Digital MailAgent v1.1.0 reconciled: exact per-message approval, correct template routing, current independent send gates and service-role-only atomic claims. Live send remains BLOCKED by review/channel/Gmail history; no messages sent.",
     "planned_source_change": "PR to activate only after Supabase live atomic migration",
     "expected_active_count": 113,
     "expected_canonical_advertising_agent": "Reklam Ajansı",
