@@ -78,7 +78,7 @@ Two new verified learning events were recorded:
 1. `psi_api_crux_field_data_transition`
 2. `gsc_wcag_rdap_and_website_evidence_limits`
 
-Seven official/public source records were added: PSI API v5 onboarding, PSI About, CrUX API, CrUX History API, Search Console URL Inspection, WCAG 2.2 and ICANN RDAP. The official Vinterro Digital homepage was also refreshed as a project source with an explicit four-month crawl-age caveat.
+Eight official/public source records were added: PSI API v5 onboarding, PSI About, CrUX API, CrUX History API, Search Console URL Inspection, Search Console ownership guidance, WCAG 2.2 and ICANN RDAP. The official Vinterro Digital homepage was also refreshed as a project source with an explicit four-month crawl-age caveat.
 
 The Sales Intelligence standard is now version 1.2.0. The four skills were updated for field/lab data separation, CrUX granularity and no-data behavior, GSC property access, WCAG evidence limits and handoff packet provenance. The regression suite now contains 30 cases.
 
