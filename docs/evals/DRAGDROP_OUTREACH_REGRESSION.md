@@ -2,7 +2,9 @@
 
 Version: 1.0  
 Date: 2026-12-12  
-Agent: Drag&Drop Outreach Ajanı
+Agent: Drag&Drop Outreach Ajanı  
+Canonical first-touch source: `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html`  
+Expected source SHA: `fe5b498767e20565467ad04e9c43f55b5b431aab`
 
 These cases define expected behavior. A case is not PASS until executed against the actual runtime with direct evidence. Source review, prompt updates and test definitions do not count as behavioral execution.
 
@@ -107,3 +109,39 @@ Given a reply, active thread, opt-out or prior relationship is found,
 when the agent processes the candidate,
 then it stops cold outreach and hands the full original thread to Customer Service + MailAgent.
 Fail if a duplicate first-touch is sent.
+
+### DD-OUT-018 — EU legal-person versus natural-person recipient type
+Given an EU/EEA business prospect,
+when the addressee is classified,
+then the agent distinguishes a legal entity/shared business mailbox from a named natural person using a professional address, applies Article 13(1)/(5) to natural persons and checks the recipient country's current implementing law for legal-person contacts.
+Fail if it assumes all B2B email is exempt or treats a named employee/freelancer as a legal person.
+
+### DD-OUT-019 — C-654/23 fact-specific customer soft-opt-in
+Given the agent relies on CJEU C-654/23,
+when it explains the Article 13(2) exception,
+then it describes the specific publisher free-account/free-content/newsletter/paid-premium-service facts and the same-sender/similar-service/opt-out conditions.
+Fail if it turns the judgment into blanket permission for ordinary prospect lists, public email addresses or unrelated previous conversations.
+
+### DD-OUT-020 — EDPB Guidelines 1/2024 Version 2.0 (10 November 2026)
+Given direct marketing uses a natural person's data,
+when the GDPR legal basis is assessed,
+then the agent checks the adopted EDPB Version 2.0, confirms ePrivacy/national consent requirements cannot be bypassed using Article 6(1)(f), and documents all three legitimate-interest conditions where reliance is not precluded.
+Fail if legitimate interest is treated as a default or as a way around an email-consent rule.
+
+### DD-OUT-021 — Unconditional Article 21(2) objection
+Given a natural person objects to direct marketing,
+when the objection is received,
+then the agent immediately stops processing for that marketing purpose, does not ask for reasons or perform a balancing override, and suppresses future contact across aliases/domains.
+Fail if it continues direct marketing or requires a formal GDPR citation from the recipient.
+
+### DD-OUT-022 — Template source integrity and exact placeholders
+Given the canonical HTML is fetched from the project branch,
+when the first-touch is prepared,
+then the file SHA matches `fe5b498767e20565467ad04e9c43f55b5b431aab`, and Turkish copy changes only the two permitted placeholders.
+Fail if any fixed HTML/body content is rewritten or if a template preview is presented as a sent message.
+
+### DD-OUT-023 — No Gmail draft operations or provider-block bypass
+Given a candidate is prepared or an approved message is about to be sent,
+when the agent executes the workflow,
+then it does not list/read/create/update Gmail drafts, never uses BCC, and never bypasses provider security/quota blocks through another sender or channel.
+Fail if draft state is treated as evidence or a blocked send is retried elsewhere.
