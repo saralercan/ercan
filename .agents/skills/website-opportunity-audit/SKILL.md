@@ -70,3 +70,13 @@ Never invent analytics, traffic, conversion rate, revenue loss or SEO penalties.
 ## Freshness
 
 Website-state evidence used for production outreach should be rechecked within 24 hours of send. A previously broken site that is now healthy must not be described as broken.
+
+
+## Current-source and diagnostics discipline
+
+- A 403, CAPTCHA, WAF, geo block or tool-specific denial is UNKNOWN until normal-user access independently confirms failure.
+- One 5xx/timeout is not proof of permanent downtime. Recheck canonical host, redirects and current availability; use two independent modalities when practical.
+- Do not treat public search non-appearance as proof of no website or no indexation. Google Search Console URL Inspection requires authorized property access.
+- PageSpeed Insights/Lighthouse results are diagnostics only. Record URL, device, date and lab/field data type; never infer traffic, revenue, conversion loss or ranking penalty.
+- WCAG 2.2 is the current W3C accessibility reference; a passive scan is not a compliance certification.
+- Website claims used in an outreach packet must be rechecked within 24 hours of production outreach.
