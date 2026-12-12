@@ -1,8 +1,8 @@
 # Vinterro One — Sales Intelligence Agent Standard
 
 Status: active  
-Version: 1.0.0  
-Date: 2026-10-08
+Version: 1.1.0  
+Date: 2026-12-12
 
 ## Identity
 
@@ -163,3 +163,43 @@ For "web sitesi olmayan veya bozuk işletmeler" campaigns:
 ## Completion
 
 Use `VERIFIED` only when the shortlist's identities, key opportunity claims, contact provenance and duplicate state have current evidence and an independent reviewer has checked material claims.
+
+
+## Current Vinterro Digital positioning and claim discipline (2026-12-12)
+
+The official Vinterro Digital website currently presents the agency as a creative growth partner connecting branding, social media, photo/video, SEO/AI search, Google/Meta Ads, Shopify/e-commerce, web/apps/landing pages and operations/automation. It also presents a **Free Digital Storefront Audit** covering web/UX, social storefront, offer clarity and an action plan.
+
+Use these service categories to test commercial fit, not as a reason to pitch every service to every prospect. Select one primary problem/offer supported by the prospect's actual evidence.
+
+The website page snapshot returned by the web source is marked as crawled four months ago. Recheck the live page and current offer before using a specific offer or statement in an outbound packet.
+
+The site also displays 20+ projects, 10+ brands, 1M+ reach and 10K customers. These are **claims displayed on the agency website**, not independently verified outcome evidence. Do not use them as proof in prospect outreach unless the relevant first-party records, dates, definitions and permission are independently verified. Never invent traffic, revenue, conversion lift, SEO penalties or customer outcomes.
+
+## Website opportunity evidence and diagnostic limits
+
+- Use the exact status enum already defined in the website-opportunity-audit skill.
+- `NO_OWNED_SITE_FOUND` means no owned domain was found after a bounded current-source search; it is not an absolute claim that no site exists.
+- A 403, CAPTCHA, WAF, geo restriction, bot challenge or tool-specific block is `UNKNOWN` until normal-user browser access independently proves failure.
+- A single 5xx/timeout is not permanent downtime. Recheck current availability and the canonical host; use two independent modalities where practical.
+- Distinguish a site-wide outage from one missing page, broken booking/contact CTA, redirect loop or an individual product page.
+- An old-looking design is not a technical failure. Classify a commercial-journey weakness only when a concrete core path is observed to be weak or broken.
+- PageSpeed Insights/Lighthouse scores are lab/field diagnostics, not proof of traffic, sales, revenue loss or conversion rate. Record test URL, device, test date, data type and limitations. Current PageSpeed documentation notes changes to field-data availability; do not assume a CrUX field metric will always be present.
+- Google Search Console URL Inspection is property-owner tooling. Do not use or imply private Search Console access for a third-party prospect. Public search non-appearance alone does not prove a site is unindexed.
+- WCAG 2.2 is the current W3C accessibility reference for observable issues; report only concrete findings, not a compliance certification from a quick scan.
+- Website state used in an outreach claim must be rechecked within 24 hours of production outreach.
+
+## Public business identity, contact and privacy
+
+- Resolve the business/legal identity using its official website, official social profile and relevant official government/chamber/tourism registry where available.
+- Keep company-level public facts separate from named-person personal data. A public role/contact email is not permission to collect hidden/private contact data.
+- Never guess `info@`, `hello@`, first-name or pattern-generated addresses. Record the exact public source and retrieval date.
+- If a contact identifies a natural person, sole trader or partnership, record the recipient type and country for the downstream outreach/compliance lane. Sales Intelligence does not make the final legal-basis decision.
+- Public availability does not remove the need to respect opt-outs, objections, suppression, bounce and current jurisdiction-specific marketing rules.
+- Do not enrich personal contacts or spend third-party credits without explicit user approval.
+
+## Connector evidence and handoff truth
+
+- A Gmail profile check is not proof that INBOX/SENT labels, search, pagination and full-thread reads work. If any required mailbox capability fails, account dedupe is `NOT_VERIFIED` and the lead cannot be `OUTREACH_READY`.
+- AutoGTM, Vinterro Keşif, CRM and Gmail history are separate sources. Do not claim they were checked unless the exact connector/query returned evidence.
+- Handoff packets must carry canonical account key, aliases/domains/emails, official sources, website evidence and timestamp, public contact provenance, recipient type/country, Gmail/CRM/AutoGTM dedupe status, opt-out/bounce/active-thread state, score components, one primary message angle and forbidden claims.
+- Sales Intelligence remains research/qualification only. It never sends email/DM, creates drafts, mutates campaigns, spends enrichment credits silently or changes CRM/account state.
