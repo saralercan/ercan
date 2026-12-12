@@ -144,6 +144,9 @@ Do not conclude that the Vinterro One agents are unavailable merely because a sp
 If the current Codex surface does not expose native multi-agent execution, follow the selected logical specialist
 contracts in the main execution context and state that no independent native subagent execution was evidenced.
 
+## Quota-efficient native execution
+Follow the execution efficiency section of docs/standards/QUALIFIED_AGENT_ROUTING.md. Keep the selected model/reasoning, complete materially relevant pod and independent QA. The main thread can coordinate when qualified; avoid a duplicate relay agent. Assign one owner per distinct task, await active work, reuse valid evidence and owner threads, and close completed threads. Use deterministic authorized batches and compact evidence for repetitive checks. Nonmaterial scope checks do not create model workers. No permission, approval or release gate is relaxed. Record actual execution counts and tool-output savings; do not infer account quota savings from output bytes.
+
 ## Project lead rule
 
 Project coverage is dynamic. Never limit routing to hard-coded examples.
