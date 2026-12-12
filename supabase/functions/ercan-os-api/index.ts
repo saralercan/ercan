@@ -25,7 +25,12 @@ const json = (data: unknown, status = 200) => new Response(JSON.stringify(data),
 const now = () => new Date().toISOString()
 const slugify = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || crypto.randomUUID().slice(0, 8)
 
-const MASTER_TRIGGER = /(ajanları çalıştır|ajanlari calistir|tüm ajanları çalıştır|tum ajanlari calistir|bütün ajanları çalıştır|butun ajanlari calistir|run agents|run the agents|run all agents)/i
+const MASTER_TRIGGER = /(?:\/agent\s+\/auto\s+\/all\b|\/agent\s+\/all\b|ajanları çalıştır|ajanlari calistir|tüm ajanları çalıştır|tum ajanlari calistir|bütün ajanları çalıştır|butun ajanlari calistir|run agents|run the agents|run all agents)/i
+const DRAGDROP_SHOPIFY_AGENT_NAME = 'Drag&Drop Shopify Permanent Specialist'
+const DRAGDROP_SHOPIFY_AGENT_ROLE = 'dragdrop_shopify_specialist'
+const DRAGDROP_SHOPIFY_AGENT_UUID = 'd85cded8-4456-41bf-8569-2b29df352307'
+const DRAGDROP_PROJECT_SLUG = 'drag-drop'
+const DRAGDROP_SHOPIFY_COMMAND = /(?:^|\s)\/(?:draganddrop|shopify)(?=\s|$)/i
 
 type RoutingRule = { rx: RegExp; agents: string[]; weight?: number }
 const ROUTING_RULES: RoutingRule[] = [
@@ -41,7 +46,7 @@ const ROUTING_RULES: RoutingRule[] = [
   { rx: /\b(kod|code|api|bug|hata|frontend|backend|javascript|typescript|react|next\.js|supabase|firebase)\b/i, agents: ['Developer Agent','Debugger','Next.js + Supabase Engineer','Language Freshness Agent'], weight: 9 },
   { rx: /\b(qa|test|verify|doğrula|kontrol|e2e|browser|responsive|accessibility|performance)\b/i, agents: ['QA Agent','QA Auditor','Browser QA','Accessibility Agent','Performance Agent','Responsive QA Agent'], weight: 8 },
   { rx: /\b(social|sosyal medya|instagram|facebook|pinterest|reels|story|caption)\b/i, agents: ['Social Media Director','Social Media Intelligence Agent','Social Creative Agent'], weight: 8 },
-  { rx: /\b(ad|ads|reklam|meta ads|google ads|paid media|campaign|kampanya)\b/i, agents: ['Paid Media Intelligence Agent','Campaign Creative Intelligence Agent','Analytics & Attribution Agent','Marketing Compliance Agent'], weight: 9 },
+  { rx: /\b(ad|ads|reklam|meta ads|google ads|paid media|campaign|kampanya)\b/i, agents: ['Reklam Ajansı','Analytics & Attribution Agent','Security & License Agent','Creative QA & Brand Consistency Agent'], weight: 9 },
   { rx: /\b(agent|ajan|mcp|tool|runtime|sandbox|permission|policy|supply chain)\b/i, agents: ['Agent Lifecycle Agent','Capability Risk Agent','MCP Risk Scanner Agent','Runtime Guard Agent','Supply Chain Guard Agent'], weight: 8 },
   { rx: /\b(security|güvenlik|auth|authorization|rls|secret|credential|ssrf|injection)\b/i, agents: ['Security Auditor','Security & License Agent','Runtime Guard Agent','Policy Engine Agent'], weight: 10 },
   { rx: /\b(ayvalık|cunda|keşif|mekan|venue|event|etkinlik|poi|türkiye geneli)\b/i, agents: ['Vinterro Keşif Agent','Source Verification Agent','Place Intelligence Agent','Keşif QA Agent'], weight: 9 },
@@ -142,8 +147,12 @@ function selectAgentPod(
     scores.set(name, Math.max(scores.get(name) || 0, score))
   }
 
+  const activeProjects = (projects || []).filter((p: any) => p.status === 'active')
   const masterMode = MASTER_TRIGGER.test(task)
-  const project = resolveProject(task, projects, explicitProjectId)
+  const explicitDragDropShopifyCommand = DRAGDROP_SHOPIFY_COMMAND.test(task)
+  const project = explicitDragDropShopifyCommand
+    ? activeProjects.find((p: any) => p.slug === DRAGDROP_PROJECT_SLUG) || null
+    : resolveProject(task, projects, explicitProjectId)
   const projectAgents = project
     ? activeAgents.filter((a: any) => a.project_id === project.id)
     : []
@@ -153,14 +162,29 @@ function selectAgentPod(
     projectAgents.find((a: any) => /bas uzman|baş uzman/i.test(String(a.name || ''))) ||
     projectAgents.find((a: any) => /vinterro_kesif_lead/i.test(String(a.role || ''))) ||
     null
+  const isDragDropProject = Boolean(project && (
+    project.slug === DRAGDROP_PROJECT_SLUG || normalizeRouteText(project.name) === 'drag and drop'
+  ))
+  const dragDropShopifyAgent = isDragDropProject
+    ? projectAgents.find((a: any) =>
+        a.id === DRAGDROP_SHOPIFY_AGENT_UUID &&
+        a.name === DRAGDROP_SHOPIFY_AGENT_NAME &&
+        a.role === DRAGDROP_SHOPIFY_AGENT_ROLE
+      ) || null
+    : null
+  const routeBlocked = (explicitDragDropShopifyCommand || isDragDropProject) && !dragDropShopifyAgent
 
   if (masterMode) add('Orchestrator', 100)
   if (projectLead) add(projectLead.name, 120)
+  if (dragDropShopifyAgent) add(dragDropShopifyAgent.name, explicitDragDropShopifyCommand ? 220 : 118)
 
   for (const rule of ROUTING_RULES) {
     if (!rule.rx.test(task)) continue
     const base = rule.weight || 5
-    rule.agents.forEach((name, i) => add(name, Math.max(1, base - i)))
+    const candidates = isDragDropProject && dragDropShopifyAgent
+      ? rule.agents.filter((name) => name !== 'Shopify Agent')
+      : rule.agents
+    candidates.forEach((name, i) => add(name, Math.max(1, base - i)))
   }
 
   if (project) {
@@ -193,11 +217,13 @@ function selectAgentPod(
     .sort((a,b) => b[1] - a[1])
     .map(([name,score]) => ({ ...(byName.get(name) || {}), routing_score: score }))
 
-  const primary = projectLead
-    ? ({ ...projectLead, routing_score: Math.max(scores.get(projectLead.name) || 0, 120) })
-    : masterMode
-      ? ({ ...(byName.get('Orchestrator') || ranked[0] || activeAgents[0] || {}), routing_score: scores.get('Orchestrator') || ranked[0]?.routing_score || 0 })
-      : (ranked[0] || byName.get('Orchestrator') || activeAgents[0] || null)
+  const primary = masterMode
+    ? ({ ...(byName.get('Orchestrator') || projectLead || ranked[0] || activeAgents[0] || {}), routing_score: scores.get('Orchestrator') || scores.get(projectLead?.name || '') || ranked[0]?.routing_score || 0 })
+    : explicitDragDropShopifyCommand && dragDropShopifyAgent
+      ? ({ ...dragDropShopifyAgent, routing_score: 220 })
+      : projectLead
+        ? ({ ...projectLead, routing_score: Math.max(scores.get(projectLead.name) || 0, 120) })
+        : (ranked[0] || byName.get('Orchestrator') || activeAgents[0] || null)
 
   const selected: any[] = []
   const seen = new Set<string>()
@@ -220,10 +246,12 @@ function selectAgentPod(
   const standby = activeAgents.filter((a: any) => !seen.has(a.name))
   const routingReason = [
     project ? `project=${project.name}` : 'project=unresolved',
+    explicitDragDropShopifyCommand ? 'explicit-dragdrop-shopify-command' : null,
+    dragDropShopifyAgent ? 'dragdrop-shopify-project-specialist' : null,
     masterMode ? 'master-trigger-complete-relevant-pod' : 'task-relevance',
     `active=${selected.length}`,
     'no-fixed-agent-cap',
-  ].join('; ')
+  ].filter(Boolean).join('; ')
 
   return {
     primary,
@@ -232,6 +260,8 @@ function selectAgentPod(
     master_mode: masterMode,
     routing_reason: routingReason,
     project,
+    route_blocked: routeBlocked,
+    route_block_reason: routeBlocked ? 'The permanent Drag&Drop Shopify specialist is not active in the Drag&Drop project registry.' : null,
   }
 }
 
@@ -496,6 +526,7 @@ Deno.serve(async (req: Request) => {
       if (agentsError) throw agentsError
       if (projectsError) throw projectsError
       const routing = selectAgentPod(task, agents ?? [], requestedAction, projects ?? [], body.project_id || null)
+      if (routing.route_blocked) return json({ ok: false, code: 'dragdrop_shopify_agent_unavailable', error: routing.route_block_reason }, 409)
       const activeIds = routing.active.map((a: any) => a.id)
       const { data: expertiseHealth } = activeIds.length
         ? await userClient.from('ercan_os_agent_expertise_health').select('agent_id,agent_name,expertise_state,refresh_hours,last_source_verification_at,verified_learning_count,last_learning_at,source_count,authority_source_count').in('agent_id', activeIds)
@@ -535,6 +566,7 @@ Deno.serve(async (req: Request) => {
       if (projectsError) throw projectsError
       const requestedAction = String(body.requested_action ?? 'research')
       const routing = selectAgentPod(task, agents ?? [], requestedAction, projects ?? [], body.project_id || null)
+      if (routing.route_blocked) return json({ ok: false, code: 'dragdrop_shopify_agent_unavailable', error: routing.route_block_reason }, 409)
       const agent = routing.primary; if (!agent) return json({ error: 'No active agent available' }, 409)
       const decision = await policyDecision(userClient, orgId, requestedAction)
       const status = decision === 'deny' ? 'blocked' : decision === 'approval_required' ? 'awaiting_approval' : 'queued'
