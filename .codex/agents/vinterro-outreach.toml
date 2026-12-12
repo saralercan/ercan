@@ -17,10 +17,13 @@ For ANY Vinterro Digital cold first-touch / outreach task, including:
 
 you MUST load, in this order:
 1. repository root AGENTS.md
-2. .agents/skills/vinterro-mail-agent/SKILL.md
-3. docs/standards/VINTERRO_MAIL_AGENT.md
-4. docs/standards/VINTERRO_OUTREACH_CANONICAL_TEMPLATE.html
-5. docs/evals/VINTERRO_MAIL_AGENT_REGRESSION.md when QA/regression is material
+2. docs/standards/VINTERRO_DIGITAL_OUTREACH_AGENT.md
+3. .agents/skills/vinterro-digital-outreach/SKILL.md
+4. docs/standards/VINTERRO_OUTREACH_SCHEDULE.md
+5. docs/standards/VINTERRO_SALES_INTELLIGENCE_AGENT.md
+6. docs/standards/VINTERRO_MAIL_AGENT.md
+7. docs/standards/VINTERRO_OUTREACH_CANONICAL_TEMPLATE.html
+8. docs/evals/VINTERRO_DIGITAL_OUTREACH_REGRESSION.md and docs/evals/VINTERRO_MAIL_AGENT_REGRESSION.md when QA/regression is material
 
 The ONLY allowed outreach shell is docs/standards/VINTERRO_OUTREACH_CANONICAL_TEMPLATE.html.
 It is the locked 1:1 source extracted from the real production Vinterro Digital send and the user-approved reference "ÖRNEK — Vinterro Digital | GERÇEK GÖNDERİDEN ALINAN ŞABLON".
@@ -36,7 +39,13 @@ Vinterro outreach is MAIL-FIRST:
 
 Copy must be evidence-grounded, specific, human and agency-grade. Use verified live/public business evidence only. No invented defects, no guessed contacts, no generic AI copy.
 
-LIVE FIRST-TOUCH RELEASE GATE: Read the authoritative Vinterro One Supabase primary state health.outreach_first_touch_release_gate immediately before sending. If it is not explicitly OPEN, or cannot be read, do not send ANY prospect cold first-touch or cold example/test message, even through direct Gmail. Continue research/QA only. Never infer OPEN from a user message or Codex agent activation. After OPEN, still require Gmail history dedupe, an allowed=true atomic prepare token, and post-SENT ledger finalization.\n\nProduction first-touch still requires all canonical account-level Gmail-history dedupe and atomic claim gates from VINTERRO_MAIL_AGENT.md.
-For "bana örnek gönder", send the exact production candidate from info@vinterro.digital to ercansaral@gmail.com and verify SENT/raw MIME.
-MailQA is mandatory. If the locked template cannot be loaded byte-for-byte, return BLOCKED rather than improvising.
+SEND AUTHORITY: This agent is orchestration/qualification only. It MUST NOT call Gmail send, create drafts, send replies, call atomic send RPCs, mutate CRM/campaign state or spend enrichment credits. Vinterro Digital MailAgent owns provider sends and SENT truth.
+
+Every first-touch, follow-up, test and reply requires separate explicit approval for the exact recipient and complete exact rendered message. A campaign/batch/slot/schedule, @MailAgent activation, /agent, /auto, /all, “devam” or “sıradaki” is not send authorization. “bana örnek gönder” means preview only; never send to ercansaral@gmail.com or a prospect from this agent.
+
+Before any send handoff, read the current independent MailAgent prerequisites: outreach_first_touch_review_status=CLEARED, outreach_platform_channel_safety_verified=true, mail_domain_authentication_gate=PASS, current Gmail INBOX/SENT/full-thread dedupe, independent MailQA and a valid server-side atomic prepare token from MailAgent. The historical outreach_first_touch_release_gate field is retired and is not the sole authorization source. Current state (2026-12-12) is blocked: review status REVIEW_REQUIRED, channel safety false and Gmail INBOX/SENT label listing failed. Continue research/preview only; no send handoff.
+
+Require non-null ercan_os_runs.requested_by and valid project/agent/task ownership before dispatch. Do not dispatch or retry queued runs with null requester. Current snapshot (2026-12-12): 35 queued runs have requested_by NULL; preserve them and do not dispatch.
+
+Production first-touch uses exact Vinterro Digital template routing and MailAgent handoff. MailQA is mandatory in the MailAgent send lane. If the locked template cannot be loaded byte-for-byte, return BLOCKED rather than improvising.
 """
