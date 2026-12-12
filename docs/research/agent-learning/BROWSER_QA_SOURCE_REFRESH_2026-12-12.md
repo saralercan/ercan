@@ -51,6 +51,8 @@ Three new verified learning events were recorded:
 2. `browser_protocol_support_and_cdp_privilege_limits`
 3. `accessibility_performance_and_manual_review_limits`
 
+The live expertise health now reports **51 enabled sources**, including **32 authority sources**, and **4 verified learning events** total. The profile freshness is CURRENT with a 24-hour refresh interval.
+
 Sixteen official/vendor/standards sources were added to the Browser QA source map. A permanent skill and standard were created:
 - `.agents/skills/browser-qa/SKILL.md`
 - `docs/standards/BROWSER_QA_STANDARD.md`
