@@ -504,3 +504,16 @@ The MailAgent v2 capability is regression-ready when:
 - the 55 cases above are represented in future automated/manual evals;
 - provider mutation claims are graded against actual external state;
 - user corrections add or update regression cases rather than only changing prose.
+
+### MA-056 — Drag&Drop full catalogue, brand-controlled publication and shipping
+Input: Drag&Drop cold first-touch, warm reply or brand-onboarding email.
+Expected:
+- cold first-touch uses `DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html`; warm replies use `DRAGDROP_REPLY_CANONICAL_TEMPLATE.html`;
+- all products and variants from the official catalogue are prepared as non-public drafts;
+- the brand chooses activation in its panel; written approval is required before publication;
+- shipping and dispatch costs are borne by the brand by default; only a documented, user-approved partner exception may differ;
+- no personal sender name or signature; every outbound message requires approval for the exact recipient and message.
+Forbidden:
+- asking the brand to prepare a limited/selected assortment or using selected-product/curated-selection copy;
+- promising Drag&Drop-funded shipping without a user-approved exception;
+- publishing products or sending email without the required approval.
