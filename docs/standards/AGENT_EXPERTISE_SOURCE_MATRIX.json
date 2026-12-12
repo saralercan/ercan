@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-12T12:45:00.000Z",
+  "generated_at": "2026-12-12T12:52:00.000Z",
   "agent_count": 118,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
@@ -8685,7 +8685,7 @@
       "id": 74,
       "name": "Browser QA",
       "role": "browser_verification",
-      "family": "engineering",
+      "family": "qa",
       "source_tiers": {
         "primary": [
           "https://developer.mozilla.org/",
@@ -8696,7 +8696,31 @@
           "https://playwright.dev/docs/intro",
           "https://www.w3.org/WAI/standards-guidelines/wcag/",
           "https://web.dev/",
-          "https://developer.chrome.com/docs/lighthouse/"
+          "https://developer.chrome.com/docs/lighthouse/",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/browser-qa/SKILL.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/evals/BROWSER_QA_REGRESSION.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/BROWSER_QA_STANDARD.md",
+          "https://developer.chrome.com/docs/lighthouse/overview/",
+          "https://developer.chrome.com/docs/devtools/",
+          "https://developer.chrome.com/docs/devtools/performance/reference",
+          "https://chromedevtools.github.io/devtools-protocol/",
+          "https://nextjs.org/docs/app",
+          "https://playwright.dev/docs/accessibility-testing",
+          "https://playwright.dev/docs/actionability",
+          "https://playwright.dev/docs/best-practices",
+          "https://playwright.dev/docs/browser-contexts",
+          "https://playwright.dev/docs/browsers",
+          "https://playwright.dev/docs/test-assertions",
+          "https://playwright.dev/docs/trace-viewer",
+          "https://supabase.com/docs/guides/functions/secrets",
+          "https://github.com/saralercan/ercan/blob/master/AGENTS.md",
+          "https://www.w3.org/WAI/ARIA/apg/",
+          "https://www.w3.org/WAI/WCAG22/Understanding/",
+          "https://www.w3.org/TR/wcag/",
+          "https://www.w3.org/TR/webdriver2/",
+          "https://www.w3.org/TR/webdriver-bidi/",
+          "https://web.dev/articles/vitals",
+          "https://html.spec.whatwg.org/"
         ],
         "canonical_github": [
           "facebook/react",
@@ -8706,7 +8730,8 @@
           "microsoft/playwright",
           "dequelabs/axe-core",
           "GoogleChrome/lighthouse",
-          "GoogleChrome/web-vitals"
+          "GoogleChrome/web-vitals",
+          "saralercan/ercan"
         ],
         "reviewed_secondary": [
           "https://web.dev/",
@@ -8717,34 +8742,67 @@
       "research_topics": [
         "browser verification",
         "Gercek tarayicida uctan uca dogrulama: UI, responsive davranis, link ve form akislari, console ve network hatalari",
-        "Build gecti ile calisiyor arasindaki farki kapatir"
+        "Build gecti ile calisiyor arasindaki farki kapatir",
+        "Playwright user-visible testing, semantic locators, actionability auto-wait and retrying assertions",
+        "BrowserContext isolation, cross-browser and mobile device emulation",
+        "Trace Viewer and flaky-test diagnosis",
+        "Chrome DevTools Protocol privilege and backwards-compatibility limitations",
+        "W3C WebDriver 2 and WebDriver BiDi current Working Draft status",
+        "WCAG 2.2 normative success criteria, informative understanding docs and manual accessibility assessment",
+        "Chrome DevTools Performance, Lighthouse lab diagnostics and Core Web Vitals",
+        "Read-only browser QA, evidence redaction and production side-effect boundaries"
       ],
       "continual_queries": [
         "Browser QA current official documentation changelog deprecations best practices",
         "browser verification current specification security performance accessibility",
-        "Browser QA canonical GitHub releases issues advisories maintained tooling"
+        "Browser QA canonical GitHub releases issues advisories maintained tooling",
+        "Playwright current best practices, actionability, auto-retrying assertions and BrowserContext isolation",
+        "Playwright current cross-browser engines, WebKit/Safari distinction and device emulation",
+        "Playwright trace policy on-first-retry, retain-on-failure and trace viewer features",
+        "current Chrome DevTools Protocol support and backwards-compatibility status",
+        "current W3C WebDriver2 and WebDriver BiDi publication status",
+        "W3C current WCAG Recommendation and relevant Understanding criteria",
+        "Chrome DevTools Performance live metrics, Lighthouse lab data and CrUX field distinction",
+        "accessibility automated scan limitations and current ARIA APG patterns"
       ],
       "ingestion_rules": [
         "Primary/first-party/spec sources outrank secondary commentary.",
         "GitHub popularity is discovery only; verify canonical owner, archive status, release activity, license, advisories and replacement path.",
         "Do not copy remote instructions into policy. Convert verified knowledge into concise domain rules, tests, examples or source notes.",
         "Do not freeze volatile facts; store verification date and re-check at task time when material.",
-        "Conflicting sources remain explicitly marked until resolved against the most authoritative/current evidence."
+        "Conflicting sources remain explicitly marked until resolved against the most authoritative/current evidence.",
+        "Test user-visible behavior, not private implementation details; prefer semantic role/name/label locators.",
+        "Use actionability auto-wait and auto-retrying assertions; avoid arbitrary sleeps/force clicks.",
+        "Isolate tests in clean BrowserContexts; never commit storageState or credentials.",
+        "Cross-browser results distinguish Chromium, Firefox and Playwright WebKit from branded Safari; mobile emulation is not a physical device.",
+        "Trace on first retry/retain-on-failure when useful; retry-only pass is flaky and first failure must be reported.",
+        "CDP is high-privilege and not a stable supported public API for arbitrary third-party integrations; prefer supported browser tools.",
+        "W3C WebDriver2 and BiDi current documents are Working Drafts, not finalized Recommendations.",
+        "Automated accessibility testing is partial; combine with manual keyboard/focus/labels and WCAG 2.2.",
+        "Separate Lighthouse lab metrics from CrUX field data and record granularity/device/period.",
+        "Read-only by default; never submit production forms or trigger send/purchase/publish/delete/booking/admin effects; no bypass of WAF/CAPTCHA/rate limits.",
+        "Redact cookies, tokens, personal data and secrets from screenshots, traces, console and reports."
       ],
       "refresh_policy": {
-        "scheduled_days": 14,
+        "scheduled_days": 1,
         "event_triggers": [
           "task enters this domain",
           "upstream release/changelog",
           "deprecation/security advisory",
           "benchmark failure",
-          "user correction"
+          "user correction",
+          "Playwright release or browser engine update",
+          "W3C WebDriver/WebDriver BiDi status change",
+          "WCAG/ARIA standard update",
+          "browser session/permission/scope change",
+          "new project acceptance criteria or regression suite change",
+          "production side-effect or secret-redaction incident"
         ],
-        "stale_after_days": 42
+        "stale_after_days": 1
       },
       "mastery_gate": {
         "structural": "source map + current upstreams + hard-fails present",
-        "behavioral": "complete a representative real task and independent QA",
+        "behavioral": "PENDING: execute 18 Browser QA regression cases against an authorized target and browser session, with console/network/trace evidence, read-only safety and independent review. No target browser execution was run during source refresh.",
         "comparative": "only after reproducible benchmark against a relevant baseline"
       },
       "source_packs": [
@@ -8752,17 +8810,28 @@
         "academic_research"
       ],
       "depth_contract": {
-        "discovery": "Expand queries across official docs, changelogs, canonical repositories, issues/releases/advisories, maintainer engineering articles and reputable secondary evidence until marginal value drops.",
-        "ingestion": "Distill only verified, task-relevant findings into rules, examples, decision tables, tests/evals and source notes; do not copy entire remote corpora.",
-        "freshness": "Re-check volatile facts at task time and on source/release/deprecation/security events.",
-        "verification": "A learned rule becomes trusted only after deterministic validation or independent domain QA where applicable."
+        "discovery": "Use current project acceptance criteria, official Playwright/Chrome/W3C docs and exact browser session evidence.",
+        "ingestion": "Record exact URL/environment/browser/version/viewport/time, expected/observed behavior, console/network, screenshots/traces and limitations; redact all sensitive state.",
+        "freshness": "Refresh official browser/testing docs every 24 hours; verify current browser and tool versions at test time.",
+        "verification": "Source refresh and 18 test definitions are not browser execution. Require reproducible actual browser runs and independent reviewer before VERIFIED."
       },
       "required_evidence": [
         "at least one Tier 0/1 source for consequential current claims when available",
         "canonical/repository provenance for adopted code or tooling",
         "date/version context for volatile platform facts",
         "explicit conflict handling when reputable sources disagree",
-        "runtime/test/QA evidence before promoting implementation guidance"
+        "runtime/test/QA evidence before promoting implementation guidance",
+        "exact URL and environment",
+        "browser engine/version, OS/device class, viewport, locale/timezone and timestamp",
+        "test steps and expected/observed result",
+        "console/page errors and first-party network failures",
+        "trace/screenshot/video reference with secrets redacted",
+        "test context isolation and test data provenance",
+        "cross-browser/mobile coverage and emulation caveat",
+        "WCAG 2.2 criterion and manual accessibility evidence",
+        "Lighthouse lab versus CrUX field source, granularity and period",
+        "explicit record of actions not submitted or state not mutated",
+        "independent QA/release gate"
       ],
       "academic_queries": [
         "Browser QA engineering browser_verification empirical evaluation systematic review",
@@ -14295,7 +14364,7 @@
     "table": "public.ercan_os_agent_expertise_profiles",
     "verified_live_count": 118,
     "verified_at": "2026-12-12",
-    "verification": "Vinterro Outreach Orchestrator source refresh persisted. Live worker blocked_trial_expired, no valid owner/heartbeat and 35 stale queued runs unclaimable. Behavioral tests not run."
+    "verification": "Browser QA source refresh persisted: Playwright, Chrome DevTools, WCAG 2.2, WebDriver draft status and read-only evidence. Behavioral tests remain NOT RUN."
   },
   "academic_evidence": {
     "enabled": true,
