@@ -26,11 +26,11 @@
     "registry_source": "public.ercan_os_agents and ercan_os_agent_expertise_health",
     "manifest_blob": "04fae74fc76ac184f936e92ec1ff02d993b24f0c",
     "expertise_matrix_blob": "b89935f8be639767e4805970050c11be30320cf1",
-    "first_learning_pending": 3,
+    "first_learning_pending": 2,
     "stale_learning": 111,
     "updated_on": "2026-12-12",
-    "current": 4,
-    "completed_source_refreshes": 4,
+    "current": 5,
+    "completed_source_refreshes": 5,
     "behavioral_tests_run": 0
   },
   "jobs": [
@@ -209,9 +209,9 @@
       "role": "sales_intelligence",
       "stable_id": null,
       "portable_profile_id": 116,
-      "observed_learning_state": "READY_TO_LEARN",
-      "verified_learning_records": 0,
-      "registered_sources": 5,
+      "observed_learning_state": "CURRENT",
+      "verified_learning_records": 6,
+      "registered_sources": 26,
       "minimum_independent_sources": 2,
       "refresh_hours": 24,
       "focus": [
@@ -239,9 +239,15 @@
         "visible score components and qualification reason",
         "recommended language and outreach angle"
       ],
-      "training_status": "PENDING",
+      "training_status": "SOURCE_REFRESHED_DEDUPE_BLOCKED",
       "behavioral_test_status": "NOT_RUN",
-      "independent_qa_status": "NOT_RUN"
+      "independent_qa_status": "NOT_RUN",
+      "last_learning_at": "2026-12-12T12:22:07Z",
+      "evidence_refs": [
+        "docs/research/agent-learning/SALES_INTELLIGENCE_REFRESH_2026-12-12.md",
+        "docs/standards/VINTERRO_SALES_INTELLIGENCE_AGENT.md",
+        "docs/evals/VINTERRO_SALES_INTELLIGENCE_REGRESSION.md"
+      ]
     },
     {
       "sequence": 6,
@@ -4146,10 +4152,11 @@
     }
   ],
   "progress": {
-    "source_refreshes_completed": 4,
+    "source_refreshes_completed": 5,
     "behavioral_tests_passed": 0,
     "independent_qa_passed": 0,
     "provider_blocked": 1,
-    "next_agent": "Sales Intelligence Agent"
+    "dedupe_connector_blocked": 1,
+    "next_agent": "Vinterro Digital Mail Ajanı"
   }
 }
