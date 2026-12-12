@@ -67,6 +67,16 @@ Examples:
 
 Never invent analytics, traffic, conversion rate, revenue loss or SEO penalties.
 
+## Current Google performance-data contract
+
+- PageSpeed Insights (PSI) provides Lighthouse lab diagnostics and has also displayed CrUX real-user field data. Google's current PSI API onboarding documentation says it plans to stop including CrUX real-world data in the PSI API and recommends the dedicated CrUX API or CrUX History API instead. Do not assume PSI API field data will remain available; re-check the official docs at task time.
+- Use PSI/Lighthouse for a dated lab run. Record exact URL, device/form factor, run date, Lighthouse environment, category/metric and score. Lab results are simulated diagnostics, not observed visitor traffic, sales or conversion.
+- Use CrUX API for aggregated real-user field metrics at page or origin granularity. It requires a Google Cloud API key. The data is a 28-day rolling average, updated daily around 04:00 UTC on a best-effort basis. Record the exact page/origin key, form factor, collection period and metric percentile/distribution.
+- Use CrUX History API when a trend is relevant; it exposes up to six months of historical real-user data at page/origin granularity, with overlapping 28-day collection periods.
+- Page-level and origin-level results are not interchangeable. PSI may fall back to origin-level data when a page lacks sufficient CrUX samples; the origin may also lack sufficient data. Label the exact granularity. Missing field data is NO_FIELD_DATA, not a zero score, a performance failure or proof of low traffic.
+- Do not infer traffic, revenue, conversion rate, ranking penalty or lost sales from Lighthouse/PSI/CrUX results. Report the observed metrics, dates, form factor, source and limitations only.
+- Search Console URL Inspection requires authorized access to the specific verified property and OAuth scope. Do not query or imply private GSC access to a prospect's property. Public search non-appearance alone does not prove that a site is unindexed.
+- WCAG 2.2 is a W3C Recommendation. A passive scan may report concrete observable barriers and the criteria checked; it is not a full WCAG conformance audit or certification.
 ## Freshness
 
 Website-state evidence used for production outreach should be rechecked within 24 hours of send. A previously broken site that is now healthy must not be described as broken.
