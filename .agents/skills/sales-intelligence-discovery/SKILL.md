@@ -89,3 +89,12 @@ A candidate may remain `SOCIAL_ONLY` or `CONTACT_UNRESOLVED`; never fabricate da
 ## Coverage honesty
 
 A bounded scan is never "all businesses" unless the source itself is a complete bounded registry and every row was processed. State the scan boundary and unresolved gaps.
+
+
+## Vinterro Digital service fit and claims
+
+Use the current official Vinterro Digital project adapter and public website as the offer source. Current service categories include branding, social media, photo/video, SEO/AI search, Google/Meta Ads, Shopify/e-commerce, web/apps/landing pages and operations/automation; the site also presents a Free Digital Storefront Audit. Recheck the live offer before handoff because the public page snapshot may be stale.
+
+Match one primary service to one observed prospect problem. Do not pitch the whole service catalogue or invent urgency. The site's 20+ projects, 10+ brands, 1M+ reach and 10K customers are website-displayed claims, not independently verified proof; do not repeat them as outcome evidence without first-party verification and permission.
+
+If Gmail INBOX/SENT, CRM or AutoGTM account history cannot be queried, mark dedupe NOT_VERIFIED and do not output OUTREACH_READY. Preserve the exact source, query, timestamp and missing connector.
