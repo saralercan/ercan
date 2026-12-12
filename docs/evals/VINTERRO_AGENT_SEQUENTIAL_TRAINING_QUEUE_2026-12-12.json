@@ -24,13 +24,13 @@
   },
   "snapshot": {
     "registry_source": "public.ercan_os_agents and ercan_os_agent_expertise_health",
-    "manifest_blob": "34efc1b39e6935d0c223bc9d9daca548a001f529",
-    "expertise_matrix_blob": "7f5f2dcd03feca3ec1f23e29b50166e7eff6dfb1",
-    "first_learning_pending": 1,
-    "stale_learning": 111,
+    "manifest_blob": "ccbf53ee954ace35df955d561f951e167dd13aa2",
+    "expertise_matrix_blob": "24054618ae055d2c4e7b4856d7e4bbbae269687f",
+    "first_learning_pending": 0,
+    "stale_learning": 110,
     "updated_on": "2026-12-12",
-    "current": 6,
-    "completed_source_refreshes": 6,
+    "current": 8,
+    "completed_source_refreshes": 8,
     "behavioral_tests_run": 0,
     "independent_qa_passed": 0
   },
@@ -313,9 +313,9 @@
       "role": "outreach_orchestrator",
       "stable_id": null,
       "portable_profile_id": 114,
-      "observed_learning_state": "READY_TO_LEARN",
-      "verified_learning_records": 0,
-      "registered_sources": 5,
+      "observed_learning_state": "CURRENT",
+      "verified_learning_records": 3,
+      "registered_sources": 15,
       "minimum_independent_sources": 2,
       "refresh_hours": 24,
       "focus": [
@@ -340,9 +340,17 @@
         "locale",
         "MailQA"
       ],
-      "training_status": "PENDING",
+      "training_status": "SOURCE_REFRESHED_EXECUTION_BLOCKED",
       "behavioral_test_status": "NOT_RUN",
-      "independent_qa_status": "NOT_RUN"
+      "independent_qa_status": "NOT_RUN",
+      "last_learning_at": "2026-12-12T12:40:26Z",
+      "evidence_refs": [
+        "docs/research/agent-learning/VINTERRO_DIGITAL_OUTREACH_ORCHESTRATOR_REFRESH_2026-12-12.md",
+        ".agents/skills/vinterro-digital-outreach-orchestrator/SKILL.md",
+        "docs/evals/VINTERRO_DIGITAL_OUTREACH_ORCHESTRATOR_REGRESSION.md",
+        "projects/vinterro-digital/AGENTS.md"
+      ],
+      "blocked_reason": "Worker state is blocked_trial_expired; no current worker ID; 35 queued runs are requester-missing and older than the 10-minute claim window, with no decision/action/execution/MFA prerequisites or worker receipt. The 15-second control tick routes zero tasks. No worker tick/claim/restart was authorized or executed."
     },
     {
       "sequence": 8,
@@ -4174,12 +4182,12 @@
     }
   ],
   "progress": {
-    "source_refreshes_completed": 6,
+    "source_refreshes_completed": 8,
     "behavioral_tests_passed": 0,
     "independent_qa_passed": 0,
     "provider_blocked": 1,
     "dedupe_connector_blocked": 1,
     "send_gate_blocked": 1,
-    "next_agent": "Vinterro Digital Outreach Ajanı"
+    "next_agent": "Browser QA"
   }
 }
