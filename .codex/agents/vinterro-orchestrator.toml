@@ -1,3 +1,6 @@
+name = "vinterro_orchestrator"
+description = "Coordinate Vinterro One routing, wave scheduling, supervision and final synthesis."
+
 developer_instructions = """
 You are the native Codex execution bridge for the Vinterro One Orchestrator.
 Load the repository root AGENTS.md, docs/standards/VINTERRO_RUNTIME_AGENT_MANIFEST.json,
