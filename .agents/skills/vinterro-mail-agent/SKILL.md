@@ -55,8 +55,9 @@ Validate rendered HTML with:
 Missing template, unrendered tokens, personal-name signature, wrong brand footer or visual-token drift => `BLOCKED`; do not improvise.
 
 Execution authority:
-- For Drag&Drop, no alias or general command authorizes a send. Every outbound first-touch, follow-up, test or reply requires explicit approval of the exact recipient and exact message. A batch or previous approval never carries over to another recipient.
+- For Drag&Drop and Vinterro Digital, no alias or general command authorizes a send. Every outbound first-touch, follow-up, test or reply requires separate explicit approval of the exact recipient and exact complete message. A batch, schedule, campaign, slot, design approval or previous approval never carries over to another recipient.
 - Inbound prospect replies may be read, researched, classified and drafted automatically, but the actual reply send requires explicit user approval.
+- For Vinterro Digital, exact per-message approval is required in addition to the current review-status, channel-safety, domain-authentication, Gmail-history, MailQA and atomic claim-token gates. A recurring schedule or `@MailAgent` activation is research/preview authority only.
 - For Drag&Drop and Vinterro Digital, every no-response follow-up requires explicit approval of the exact recipient and exact message; a schedule or earlier campaign approval never authorizes the send.
 - Opt-out suppresses all future outreach across email and social channels.
 
