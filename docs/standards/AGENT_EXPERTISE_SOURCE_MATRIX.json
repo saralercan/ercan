@@ -12775,7 +12775,10 @@
           "https://koop.ticaret.gov.tr/ic-ticaret/ticari-elektronik-iletiler/genel-bilgiler",
           "https://github.com/saralercan/ercan/blob/master/docs/standards/DRAGDROP_MAIL_AGENT.md",
           "https://github.com/saralercan/ercan/blob/master/projects/dragdrop/AGENTS.md",
-          "https://github.com/saralercan/ercan/blob/master/AGENTS.md"
+          "https://github.com/saralercan/ercan/blob/master/AGENTS.md",
+          "https://www.edpb.europa.eu/system/files/2026-11/edpb_guidelines_202401_legitimateinterest_v2_en.pdf",
+          "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02002L0058-20091219",
+          "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/"
         ],
         "canonical_github": [
           "saralercan/ercan"
@@ -12795,7 +12798,15 @@
         "Gmail API alias expansion, thread-wide search, pagination and full-thread dedupe",
         "Exact recipient/message single-use approval, no batch authorization and test preview",
         "Bounce/complaint/opt-out suppression and no blind retry",
-        "Verified brand/product personalization and local-language QA"
+        "Verified brand/product personalization and local-language QA",
+        "Immutable 24 October 2026 canonical HTML and exact two-placeholder substitution",
+        "Official product/collection personalization and no fabricated prior relationship",
+        "Türkiye IYS exact recipient classification, tacir/esnaf registration and same-channel opt-out",
+        "ePrivacy Directive Article 13(1),(2),(4),(5) and national implementation for legal persons",
+        "CJEU C-528/25 natural persons acting in business capacity (telephone-call case scope)",
+        "CJEU C-654/23 fact-specific email Article 13(2) service/customer exception",
+        "EDPB Guidelines 1/2024 Version 2.0 adopted 10 November 2026, Article 6(1)(f) and Article 21(2)",
+        "Per-recipient single-use approval, preview-only test request and no Gmail drafts"
       ],
       "continual_queries": [
         "designer brand current product collection official website",
@@ -12808,7 +12819,16 @@
         "GDPR Article 21 direct marketing objection and suppression",
         "CJEU C-528/25 (19 Nov 2026) precise scope; CJEU C-654/23 (13 Nov 2025) email soft-opt-in",
         "Gmail API alias search, thread-wide search, pagination and active thread dedupe",
-        "Drag&Drop per-recipient approval, test preview and batch-approval prohibition"
+        "Drag&Drop per-recipient approval, test preview and batch-approval prohibition",
+        "EDPB adopted Guidelines 1/2024 Version 2.0 latest sections 4.4.1-4.4.4 and national ePrivacy requirements",
+        "current consolidated ePrivacy Directive Article 13(1),(2),(4),(5) and country-specific national implementation",
+        "exact recipient legal form and natural person versus legal entity/shared mailbox classification",
+        "IYS exact address status, tacir/esnaf classification, registration and rejection state",
+        "CJEU C-528/25 exact holding and its telephone-call scope",
+        "CJEU C-654/23 exact facts and limits of Article 13(2) soft opt-in",
+        "GDPR Article 21(2) direct marketing objection and immediate suppression",
+        "current official product/collection page for each selected candidate",
+        "Gmail INBOX/SENT brand+alias+exact address+domain dedupe with full pagination"
       ],
       "ingestion_rules": [
         "Never invent product/collection facts.",
@@ -12822,10 +12842,18 @@
         "For EU/EEA, check national ePrivacy implementation and recipient type; public email/B2B is not a blanket exemption. Do not generalize CJEU telephone-call case C-528/25 to email.",
         "Respect GDPR Article 21 objection; immediately suppress opt-outs, complaints and hard bounces across aliases/domains.",
         "Search brand, exact email, domain and aliases; exhaust Gmail pagination and read full threads; API search is not Gmail UI search.",
-        "Never use BCC, drafts, alternate senders or channel bypass; verify SENT, raw From and message/thread IDs after approved sends."
+        "Never use BCC, drafts, alternate senders or channel bypass; verify SENT, raw From and message/thread IDs after approved sends.",
+        "Turkish canonical first-touch HTML SHA fe5b498767e20565467ad04e9c43f55b5b431aab; only two placeholders are editable.",
+        "No numeric commission in first-touch; no additional commercial/operational paragraphs or claims of active European sales/guaranteed market access.",
+        "Türkiye: verify exact addressee category and exact IYS registration/rejection state; tacir/esnaf exception does not eliminate IYS registration or opt-out; do not infer status from company domain or job title.",
+        "EU/EEA: distinguish natural person professional address from legal-entity mailbox; check national law for legal-person B2B. C-528/25 is a telephone-call case, not an email-specific ruling.",
+        "C-654/23 is fact-specific to a free-account/free-content/newsletter/paid-premium service; do not generalize to ordinary prospect contacts.",
+        "Use adopted EDPB Guidelines 1/2024 v2.0 (2026-11-10): no Article 6(1)(f) workaround where ePrivacy/national law requires consent; if allowed, document legitimate interest, necessity and balancing.",
+        "GDPR Article 21(2) objection is unconditional; stop direct-marketing processing and suppress immediately.",
+        "Every send/test requires separate exact recipient + exact content approval; 'bana örnek gönder' is preview only; no drafts, BCC or provider-block bypass."
       ],
       "refresh_policy": {
-        "scheduled_days": 7,
+        "scheduled_days": 2,
         "event_triggers": [
           "approved outreach batch",
           "source-list update",
@@ -12836,13 +12864,19 @@
           "new CJEU judgment or material regulator guidance",
           "recipient opt-out/bounce/complaint",
           "Gmail API search/quota/thread change",
-          "source-list or approval policy correction"
+          "source-list or approval policy correction",
+          "adopted EDPB or CJEU guidance affecting direct marketing",
+          "IYS status or Türkiye commercial-message rule change",
+          "recipient country legal classification or national implementation change",
+          "canonical first-touch template SHA/content change",
+          "new bounce, opt-out, complaint or active Gmail relationship",
+          "new source list/campaign or official brand-product evidence change"
         ],
         "stale_after_days": 7
       },
       "mastery_gate": {
         "structural": "selection + personalization + dedupe + locale + mail-standard contract",
-        "behavioral": "PENDING: execute representative template, dedupe, IYS/EU recipient classification, per-message approval and suppression scenarios in actual runtime with independent MailQA.",
+        "behavioral": "PENDING: execute 23 outreach regression cases against the actual runtime, including exact IYS/legal recipient classification, EDPB 2026 rules, Gmail full-pagination dedupe, preview-only examples and per-recipient approval; require independent MailQA. No production send during training.",
         "comparative": "only after reproducible outreach-quality benchmark"
       },
       "source_packs": [
@@ -12854,10 +12888,10 @@
         "academic_research"
       ],
       "depth_contract": {
-        "discovery": "Verify current brand/product evidence, exact contact and recipient type, live Gmail INBOX/SENT, official IYS/Turkish Ministry sources, EUR-Lex ePrivacy/GDPR/CJEU and current project template.",
-        "ingestion": "Record narrow source-backed rules with exact jurisdiction and case scope; never convert a telephone ruling into an email-specific rule or legal interpretation.",
-        "freshness": "Refresh every 168 hours; re-check recipient-specific IYS/opt-out, country law, Gmail dedupe and product evidence at task time.",
-        "verification": "A preview/source refresh is not send verification. Require exact single-use user approval, provider SENT/raw MIME/thread read-back and independent MailQA."
+        "discovery": "Use official brand/product evidence, current source list, exact INBOX/SENT threads, official IYS/Turkish Ministry, consolidated ePrivacy Article 13, adopted EDPB v2.0, GDPR Article21 and exact CJEU case holdings.",
+        "ingestion": "Preserve canonical HTML exactly and store legal/source distinctions with provenance; never infer consent or recipient legal type from public email visibility.",
+        "freshness": "Refresh compliance/source map every 48 hours; check volatile recipient-country law, IYS and suppression state immediately before any send.",
+        "verification": "Source refresh and 23 written test definitions are not runtime behavior passes. Require real runtime evaluation and independent QA before VERIFIED; production send also needs exact single-use approval and provider read-back."
       },
       "required_evidence": [
         "verified brand identity",
@@ -12874,7 +12908,18 @@
         "exact recipient/message approval receipt",
         "correct local language and independent same-language QA",
         "Gmail SENT raw MIME From, empty BCC and message/thread IDs",
-        "no commission rate or unsupported market/sales guarantee in first-touch"
+        "no commission rate or unsupported market/sales guarantee in first-touch",
+        "canonical template SHA and only two allowed placeholders",
+        "official product/collection URL and exact personalization fact",
+        "brand, exact recipient email, domain, aliases and full INBOX/SENT pagination/thread evidence",
+        "recipient country, legal form, natural person versus legal entity classification",
+        "exact IYS address registration/status and tacir/esnaf basis for Türkiye",
+        "applicable Member State implementation and consent/soft-opt-in evidence for EU/EEA",
+        "Article 13(2) same-sender, own-customer, own-similar-product and collection/message opt-out evidence",
+        "GDPR Article 21(2) objection and suppression evidence",
+        "verified local language and independent same-language QA",
+        "exact single-use user approval for recipient and content",
+        "SENT raw MIME From, empty BCC, message/thread IDs and ambiguity reconciliation"
       ],
       "academic_queries": [
         "B2B cold outreach personalization trust conversion human factors peer reviewed",
@@ -13950,7 +13995,7 @@
     "table": "public.ercan_os_agent_expertise_profiles",
     "verified_live_count": 118,
     "verified_at": "2026-12-12",
-    "verification": "Live registry/profile reconciled; Meta v27 docs, Instagram Messaging API changes, scope/login matrix and current blocked connection state recorded. Behavioral QA remains pending."
+    "verification": "Live registry/profile reconciled; Drag&Drop Outreach 2026 EDPB Version 2.0 and consolidated ePrivacy Article13 source refresh persisted. Behavioral QA remains pending."
   },
   "academic_evidence": {
     "enabled": true,
