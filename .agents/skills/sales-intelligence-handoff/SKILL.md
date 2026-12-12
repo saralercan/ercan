@@ -39,6 +39,14 @@ Each `OUTREACH_READY` account includes:
 - evidence recheck timestamp;
 - account aliases/domains/emails used for dedupe.
 
+## Performance and accessibility evidence fields
+
+When website performance or accessibility contributes to the opportunity, include:
+- lab source (PSI/Lighthouse), exact URL, device/form factor, test timestamp and the concrete diagnostic;
+- field source (CrUX API or CrUX History API), exact page/origin granularity, form factor, collection period, metric and percentile/distribution;
+- NO_FIELD_DATA where field samples are unavailable; do not convert missing data into a poor score or traffic claim;
+- Search Console property-access state; do not claim third-party URL Inspection without verified property access;
+- exact observable accessibility barrier and WCAG 2.2 criterion checked, with explicit note that a quick passive scan is not certification.
 ## Handoff rule
 
 No production first-touch send is authorized merely because a lead is `OUTREACH_READY`. The downstream outreach/mail lane must still run the canonical Vinterro Digital account-claim, Gmail-history, template, locale, MailQA and user-approval rules that apply to the requested batch.
