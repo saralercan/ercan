@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-10T19:14:30.938Z",
+  "generated_at": "2026-12-12T11:55:00.000Z",
   "agent_count": 118,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
@@ -11764,7 +11764,21 @@
           "full Gmail thread and provider message/thread ids",
           "current Drag&Drop mailbox state",
           "Vinterro One Drag&Drop mail standard",
-          "official Gmail/provider behavior when volatile"
+          "official Gmail/provider behavior when volatile",
+          "https://docs.google.com/spreadsheets/d/1zWSF0RwSwonyWCq9iOOvGEtmyeKcSjvX/edit",
+          "https://developers.google.com/workspace/gmail/api/guides/handle-errors",
+          "https://developers.google.com/workspace/gmail/api/guides/list-messages",
+          "https://developers.google.com/workspace/gmail/api/guides/threads",
+          "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages",
+          "https://developers.google.com/workspace/gmail/api/guides/quotas",
+          "https://developers.google.com/workspace/gmail/api/guides/filtering",
+          "https://developers.google.com/workspace/gmail/api/guides/sending",
+          "https://www.hiandco.tr/markalar",
+          "https://www.hipicon.com/tr-en/designers",
+          "https://localmakers.com.tr/pages/makers",
+          "https://nowshopfun.com/pages/brands",
+          "https://www.rfc-editor.org/rfc/rfc5322",
+          "https://github.com/saralercan/ercan/blob/master/AGENTS.md"
         ],
         "canonical_github": [
           "saralercan/ercan"
@@ -11775,32 +11789,53 @@
       },
       "research_topics": [
         "same-thread Gmail replies, sender integrity and post-send verification",
-        "Drag&Drop customer/designer/brand email execution"
+        "Drag&Drop customer/designer/brand email execution",
+        "Gmail API search semantics, alias expansion differences and thread-wide search limitations",
+        "Gmail messages.list/threads.list pagination and full-thread retrieval",
+        "Gmail date-filter timezone semantics for local date windows",
+        "RFC 5322 Message-ID, In-Reply-To, References and Reply-To semantics",
+        "Gmail quota, 429/concurrency and bounded retry behavior",
+        "SENT/raw MIME/thread verification and ambiguity reconciliation"
       ],
       "continual_queries": [
         "Gmail reply thread integrity reply_message_id current behavior",
-        "email sender MIME SENT thread verification best practices"
+        "email sender MIME SENT thread verification best practices",
+        "Gmail API current messages.list and threads.list pagination, maxResults and nextPageToken",
+        "Gmail API search alias expansion, thread-wide search and timezone semantics",
+        "Gmail API current threads.get and reply threading requirements",
+        "RFC 5322 current Message-ID, In-Reply-To, References and Reply-To",
+        "Gmail API quota errors, 429 concurrent requests and send confirmation edge cases"
       ],
       "ingestion_rules": [
         "The full Gmail thread is mandatory before reply.",
         "Use real inbound message id as reply_message_id.",
         "Locked sender is info@draganddrop.tr.",
         "No production reply before explicit user approval.",
-        "SENT acceptance is not inbox delivery; verify raw From, BCC and thread integrity."
+        "SENT acceptance is not inbox delivery; verify raw From, BCC and thread integrity.",
+        "Gmail API search is not equivalent to Gmail UI search: explicitly search known aliases/addresses/domains and inspect full threads.",
+        "Continue messages.list/threads.list pagination until nextPageToken is absent; list results alone do not contain full message/thread content.",
+        "Convert non-Pacific local date boundaries to Unix seconds; Gmail q date literals are interpreted at midnight PST.",
+        "Preserve Gmail threadId, matching Subject and RFC-compliant In-Reply-To/References; RFC 5322 supersedes RFC 2822.",
+        "Handle 400/401/403/404/429/5xx by reason; bounded backoff only for retryable failures; never blindly retry an ambiguous send.",
+        "A send response is not final proof: reconcile Gmail SENT, raw MIME From, empty BCC and same thread id."
       ],
       "refresh_policy": {
-        "scheduled_days": 2,
+        "scheduled_days": 3,
         "event_triggers": [
           "production reply task",
           "Gmail connector/API change",
           "send verification failure",
-          "user correction"
+          "user correction",
+          "Gmail API/connector schema or search behavior change",
+          "Gmail 429/quota or send verification incident",
+          "thread/pagination/date-boundary regression",
+          "user correction to reply recipient, sender, approval or thread integrity"
         ],
-        "stale_after_days": 7
+        "stale_after_days": 3
       },
       "mastery_gate": {
         "structural": "mailbox + same-thread + approval + QA contract present",
-        "behavioral": "execute representative same-thread reply with full post-send evidence",
+        "behavioral": "PENDING: representative synthetic same-thread/alias/pagination/error cases must pass in the actual runtime with independent MailQA; read-only connector profile/label checks do not count as agent behavior verification.",
         "comparative": "only after reproducible mail regression benchmark"
       },
       "source_packs": [
@@ -11811,10 +11846,10 @@
         "academic_research"
       ],
       "depth_contract": {
-        "discovery": "Use current Gmail/provider evidence and the canonical Drag&Drop mail standard.",
+        "discovery": "Use current official Gmail API docs/changelogs, current provider tool schema, RFC 5322, live project/mailbox evidence and canonical Drag&Drop mail standards.",
         "ingestion": "Distill only execution-relevant thread and delivery facts.",
-        "freshness": "Re-check provider/thread state immediately before production send.",
-        "verification": "Require independent MailQA and post-send evidence."
+        "freshness": "Re-check volatile Gmail/provider behavior and account state at task time; source refresh target is 72 hours.",
+        "verification": "Require full thread and pagination evidence; production send requires exact user approval, independent MailQA, SENT/raw MIME/BCC/thread read-back; no behavior mastery from source mapping alone."
       },
       "required_evidence": [
         "full Gmail thread",
@@ -11823,7 +11858,14 @@
         "SENT acceptance",
         "raw MIME From verification",
         "empty BCC",
-        "same returned thread id"
+        "same returned thread id",
+        "all INBOX/SENT pages and nextPageToken exhaustion",
+        "explicit search across known aliases, exact addresses and domains",
+        "complete thread messages, actual inbound message id and Reply-To",
+        "local date range represented with correct timezone/epoch boundaries",
+        "provider error reason and bounded retry decision",
+        "SENT raw MIME From, empty BCC and matching thread id",
+        "independent MailQA and behavioral test result"
       ],
       "academic_queries": [
         "email conversation threading human factors customer communication empirical evaluation systematic review",
@@ -13729,7 +13771,7 @@
     "table": "public.ercan_os_agent_expertise_profiles",
     "verified_live_count": 118,
     "verified_at": "2026-12-12",
-    "verification": "Authenticated live registry/expertise profile comparison; added existing Instagram specialist's source map. No training state promoted."
+    "verification": "Live registry and expertise profiles reconciled; Drag&Drop Mail Gmail API source refresh persisted with three verified learning events. Runtime behavioral test remains pending."
   },
   "academic_evidence": {
     "enabled": true,
