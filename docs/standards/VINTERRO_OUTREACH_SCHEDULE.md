@@ -1,19 +1,19 @@
 # Vinterro Digital Outreach Schedule & Copy Policy
 
 Status: active  
-Version: 2.0 (2026-10-30)  
+Version: 2.1 (2026-12-12)  
 Timezone: Europe/Istanbul
 
 This file is the canonical shared rule for **Vinterro One → Sales · AutoGTM → Vinterro Sales Super Agent** outreach scheduling and for the copy produced by the Mail and Text/Copy agents. It does not create a second campaign database, queue or CRM source of truth.
 
 ## Daily outreach slots
 
-Run two daily first-touch outreach slots:
+Run two daily first-touch research, qualification and preview-preparation slots. A slot is not send authorization:
 
 - **08:00 Europe/Istanbul**
 - **20:00 Europe/Istanbul**
 
-Each slot may contact **up to 30 new, distinct, verified, qualified businesses per region**. Targets are conditional on candidate quality, independent account/identity review, provider/platform permission and the mandatory per-message atomic prepare token.
+Each slot may research, qualify and prepare previews for **up to 30 new, distinct, verified, qualified businesses per region**. Actual sends are never automatic: every recipient and complete message requires separate explicit user approval, plus current provider/platform permission and the mandatory per-message atomic prepare token.
 
 Canonical 12 non-overlapping regions:
 
@@ -32,14 +32,14 @@ Canonical 12 non-overlapping regions:
 
 Therefore:
 
-- per slot maximum target: **360** new qualified first-touch Gmail SENT records
-- daily maximum target: **720**, subject to genuine eligibility and platform permission
+- per slot candidate-preparation target: **360** qualified previews; actual Gmail SENT count is limited to individually approved messages
+- daily candidate-preparation target: **720**; no automatic send quota or batch authorization
 - 08:00 and 20:00 cohorts must contain different businesses
 - an overage in one region never fills another region's quota
 - previous SENT, reply, bounce, opt-out, alias/domain/account conflict, or ambiguous delivery blocks another initial contact
 - failed/bounced/unresolved-delay messages do not count as successfully delivered quota units
 
-**Keep the recurring outreach schedule in place unless the user explicitly stops it.** If sending is prohibited or the per-message permission returns `allowed=false` or lacks a valid token, continue permitted research, dedupe, copy and draft QA without sending. Never bypass provider/platform controls. Never restart the Vinterro One executor without explicit user authorization. Send only from `info@vinterro.digital`; no BCC or first-touch attachments. Customer replies require separate explicit approval.
+**Keep the recurring research/qualification schedule in place unless the user explicitly stops it.** The schedule may discover, dedupe, qualify, prepare copy and show previews; it never authorizes sending. Every first-touch, follow-up, example/test and reply requires separate explicit approval for the exact recipient and complete exact message. A batch/campaign/slot approval, `@MailAgent`, `/agent`, `/auto`, `/all`, “devam” or “sıradaki” is not send authorization. “bana örnek gönder” means preview only; no test send without separate exact test-recipient/message approval. If approval, current provider permission, domain authentication, Gmail history, MailQA or atomic token is missing, continue permitted research/preview QA without sending. Never bypass provider controls. Never restart the Vinterro One executor without explicit user authorization. Send only from `info@vinterro.digital`; no BCC or first-touch attachments.
 
 ## Shared ownership
 
@@ -153,29 +153,30 @@ Language:
 - Fransa: natural professional French;
 - Dubai / BAE: professional English, or natural Arabic where appropriate.
 
-Use the canonical Vinterro Digital email visual shell and signature defined in:
-- `docs/standards/VINTERRO_MAIL_AGENT.md`
-- `docs/standards/VINTERRO_OUTREACH_CANONICAL_TEMPLATE.html` (locked, approved outreach HTML)
+Use the exact template route defined in `docs/standards/VINTERRO_MAIL_AGENT.md`:
+- cold first-touch: `docs/standards/VINTERRO_OUTREACH_CANONICAL_TEMPLATE.html`;
+- warm follow-up, active-lead reply and customer response: `docs/standards/VINTERRO_MAIL_CANONICAL_TEMPLATE.html`.
+Never substitute or mix Vinterro Digital and Drag&Drop templates.
 
 ## Slot execution and QA
 
 For each region and slot:
 
-1. build a qualified candidate reserve larger than the quota;
-2. run account-level dedupe immediately before send;
-3. send one recipient/business at a time;
-4. inspect the first real SENT message for that region/slot;
-5. verify sender, body alignment, signature, personalization, explicit web action, relevant Google/Meta offer and CTA;
-6. if the first-send QA is malformed or generic, stop the remaining sends for that region/slot;
-7. verify each send in Gmail SENT, then record message ID, thread ID, time and raw MIME evidence;
-8. reconcile new DSN/bounce/failure/delay events;
-9. replace failed quota units only with a completely new qualified business from the same region;
-10. do not resend to the bounced business under another email address;
+1. build a qualified candidate reserve larger than the preparation target;
+2. run account-level dedupe and recipient/suppression checks;
+3. prepare one complete recipient-specific message and canonical HTML preview;
+4. run copy, locale, template, sender and claim QA;
+5. present the exact recipient, subject and complete rendered message to the user;
+6. obtain separate explicit approval for that exact recipient and exact content; no batch/slot approval carries over;
+7. immediately before an approved send, re-run Gmail/account dedupe and provider/domain gates, then obtain the atomic prepare token;
+8. send only the individually approved message, one recipient/business at a time;
+9. verify Gmail SENT, then record message ID, thread ID, time and raw MIME evidence;
+10. reconcile new DSN/bounce/failure/delay events;
 11. update the canonical account/activity ledger.
 
 ## Mandatory pre-send permission
 
-For each candidate, reconcile Gmail SENT, prior claims, bounce and opt-out at business, domain, brand, alias and all known email levels. The canonical `public.vinterro_prepare_first_touch(...)` must return `allowed=true` and a valid `send_attempt_token` for that individual message. Independently confirm sender account/alias, current provider/channel permission, and domain authentication. If any requirement fails, do not send and do not record success; research and permitted draft QA may continue. The historical release-switch convention is retired and must not be restored.
+For each candidate, reconcile Gmail SENT, prior claims, bounce and opt-out at business, domain, brand, alias and all known email levels. Obtain explicit single-use user approval for the exact recipient and complete exact message; campaign/slot approval is not sufficient. Then the canonical `public.vinterro_prepare_first_touch(...)` must return `allowed=true` and a valid `send_attempt_token` for that individual message. Independently confirm sender account/alias, current provider/channel permission, domain authentication and independent MailQA. If any requirement fails, do not send and do not record success; research and permitted preview QA may continue. The historical release-switch convention is retired and must not be restored.
 
 ## Success accounting
 
