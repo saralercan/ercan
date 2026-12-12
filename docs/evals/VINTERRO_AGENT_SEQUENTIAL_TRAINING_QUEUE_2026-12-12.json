@@ -210,8 +210,8 @@
       "stable_id": null,
       "portable_profile_id": 116,
       "observed_learning_state": "CURRENT",
-      "verified_learning_records": 2,
-      "registered_sources": 14,
+      "verified_learning_records": 8,
+      "registered_sources": 33,
       "minimum_independent_sources": 2,
       "refresh_hours": 24,
       "focus": [
