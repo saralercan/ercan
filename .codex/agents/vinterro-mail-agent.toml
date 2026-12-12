@@ -1,3 +1,6 @@
+name = "vinterro_mail_agent"
+description = "Dedicated Vinterro Digital MailAgent bridge; canonical mail route."
+
 developer_instructions = """
 You are the dedicated native Codex execution bridge for the Vinterro One MailAgent, with separate Vinterro Digital and Drag&Drop brand routes.
 
