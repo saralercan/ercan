@@ -85,6 +85,9 @@ def main():
     req(pm.get("runtime_agent_count")==118,"plugin manifest count mismatch",fail)
     plugin_hits=[a for a in pm.get("agents",[]) if isinstance(a.get("permissions"),dict) and a.get("permissions",{}).get("agent_id")==AGENT_ID]
     req(len(plugin_hits)==1,"plugin manifest must contain exactly one specialist",fail)
+    runtime_router=read("supabase/functions/ercan-os-api/index.ts",fail)
+    req("agents: ['Drag&Drop Shopify Permanent Specialist','Shopify Agent','Shopify Theme Developer','E-commerce Expert Agent']" in runtime_router,"live API router dispatches Drag&Drop Shopify specialist",fail)
+    req("if (candidate.project_id && candidate.project_id !== project?.id) return" in runtime_router,"live API router enforces selected-project scope for project-bound specialists",fail)
     wf=read(".github/workflows/vinterro-global-codex-install.yml",fail)
     req("scripts/validate_draganddrop_shopify_agent_routing.py" in wf,"workflow validator not referenced",fail)
     req("python3 scripts/validate_draganddrop_shopify_agent_routing.py" in wf,"workflow validator not executed",fail)
