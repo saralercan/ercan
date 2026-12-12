@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-12T12:40:00.000Z",
+  "generated_at": "2026-12-12T12:45:00.000Z",
   "agent_count": 118,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
@@ -12941,13 +12941,28 @@
       "id": 114,
       "name": "Vinterro Digital Outreach Ajanı",
       "role": "outreach_orchestrator",
-      "family": "mail_operations",
+      "family": "outreach",
       "source_tiers": {
         "primary": [
           "Vinterro One AutoGTM/CRM/outreach state",
           "Gmail SENT/thread/reply/bounce/opt-out evidence",
           "official prospect business sources",
-          "canonical Vinterro Digital mail/outreach standards"
+          "canonical Vinterro Digital mail/outreach standards",
+          "https://developers.google.com/workspace/gmail/api/guides/handle-errors",
+          "https://developers.google.com/workspace/gmail/api/guides/sending",
+          "https://github.com/saralercan/ercan/blob/master/docs/standards/VINTERRO_OUTREACH_SCHEDULE.md",
+          "https://github.com/saralercan/ercan/blob/master/projects/vinterro-digital/AGENTS.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/VINTERRO_CONTACT_RECOVERY_RESEARCH.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/vinterro-digital-outreach-orchestrator/SKILL.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/evals/VINTERRO_DIGITAL_OUTREACH_ORCHESTRATOR_REGRESSION.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/projects/vinterro-digital/AGENTS.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/VINTERRO_MAIL_AGENT.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/AGENCY_EXCELLENCE_STANDARD.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/VINTERRO_ONE_AGENT_SUPERVISION.md",
+          "https://github.com/saralercan/ercan/blob/master/AGENTS.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/research/agent-learning/VINTERRO_DIGITAL_OUTREACH_ORCHESTRATOR_REFRESH_2026-12-12.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/VINTERRO_OUTREACH_SCHEDULE.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/VINTERRO_SALES_INTELLIGENCE_AGENT.md"
         ],
         "canonical_github": [
           "saralercan/ercan"
@@ -12959,18 +12974,42 @@
       "research_topics": [
         "Vinterro Digital first-touch orchestration",
         "account-level dedupe and suppression",
-        "prospect-specific evidence and locale routing"
+        "prospect-specific evidence and locale routing",
+        "Vinterro Digital outreach orchestration ownership and MailAgent handoff",
+        "Schedule v2.1 preparation-only 12-region outreach and exact recipient approval",
+        "Live Vinterro One worker/run/task state versus actual execution receipts",
+        "Authorized run-claim function requirements: service role, owner, organization, MFA, worker heartbeat, run age and action",
+        "Stale ownerless queued runs and cancelled historical run handling",
+        "Worker control tick versus task routing and verified worker execution",
+        "Read-only Sales Intelligence and Contact Recovery boundaries",
+        "Independent MailQA and Agent Runtime Supervision for outreach execution"
       ],
       "continual_queries": [
         "Vinterro prospect current official business website contact",
         "Gmail account duplicate outreach history",
-        "recipient locale business language outreach"
+        "recipient locale business language outreach",
+        "current Vinterro sales super-agent state worker_status, worker_id and open task counts",
+        "current Vinterro sales worker credential active, capabilities, heartbeat, owner and organization scope",
+        "vinterro_agent_claim_authorized_run and owner_scoped function definition, grants and eligibility window",
+        "ercan_os_runs requester, status, age, decision, requested action, execution, MFA and worker claim receipts",
+        "vinterro_sales_super_agent_tasks status and control tick tasks_routed count",
+        "vinterro_outreach_runs status and current schedule/approval rules",
+        "Vinterro MailAgent current exact per-message approval and atomic first-touch gates"
       ],
       "ingestion_rules": [
         "Account identity outranks recipient email.",
         "Do not lower qualification bar to fill quota.",
         "Inbound replies require user approval and same-thread execution.",
-        "MailAgent owns provider send truth."
+        "MailAgent owns provider send truth.",
+        "Outreach Orchestrator coordinates but never sends; MailAgent owns Gmail, atomic account claims, SENT and delivery truth.",
+        "Schedule v2.1 slots are preparation-only; every outbound message requires separate exact recipient/message approval.",
+        "No run dispatch/restart without explicit user authorization and all live owner/requester/membership/MFA/worker/heartbeat/organization/run-age/action/decision/execution gates.",
+        "The claim RPCs are service_role backend only; never invoke from browser/client or expose secrets.",
+        "A 15-second control tick is not a worker execution receipt; only verified claim/run/worker evidence supports execution claims.",
+        "Stale queued rows (>10 minutes), requester-missing rows, absent decision=allow, missing read/research action, missing execution=not_started or missing MFA are unclaimable and must remain unchanged.",
+        "An active worker flag with null heartbeat or missing owner/org scope is not worker readiness.",
+        "Do not mutate task queues, call worker tick/heartbeat/claim, or restart the executor as a diagnostic or training action.",
+        "Report current backlog and worker status precisely; never claim pending tasks are executing."
       ],
       "refresh_policy": {
         "scheduled_days": 1,
@@ -12978,13 +13017,20 @@
           "outreach batch",
           "reply/bounce/opt-out",
           "contact/domain change",
-          "user correction"
+          "user correction",
+          "worker status/trial/heartbeat change",
+          "owner, organization membership or operator MFA policy change",
+          "run-claim RPC/function/grant change",
+          "new stale/ownerless run cohort",
+          "task backlog or routing behavior change",
+          "schedule v2.1 or per-recipient approval change",
+          "new user authorization for worker restart/dispatch"
         ],
-        "stale_after_days": 3
+        "stale_after_days": 1
       },
       "mastery_gate": {
         "structural": "dedupe + evidence + locale + MailAgent handoff contract",
-        "behavioral": "pass first-touch/reply/suppression regression suite",
+        "behavioral": "PENDING: execute 16 orchestrator regressions against actual Vinterro One runtime with an authorized owner-scoped test run and worker receipt; verify no dispatch for stale/ownerless rows and no claim without MFA/heartbeat; require independent Agent Runtime Supervisor and MailQA where applicable.",
         "comparative": "only after reproducible outreach benchmark"
       },
       "source_packs": [
@@ -12996,10 +13042,10 @@
         "academic_research"
       ],
       "depth_contract": {
-        "discovery": "Use current company evidence and canonical Vinterro state.",
-        "ingestion": "Retain provenance, identity aliases and contact history.",
-        "freshness": "Recheck Gmail/account state immediately before send.",
-        "verification": "MailQA and provider evidence are required."
+        "discovery": "Read current project adapter, supervision mesh, Mail/Schedule/Sales Intelligence/Contact Recovery standards and live Supabase run/task/worker function definitions.",
+        "ingestion": "Preserve exact run IDs and aggregate state, distinguish control ticks from worker receipts, and never mutate stale queues to make them eligible.",
+        "freshness": "Re-read live worker status, task backlog, claim eligibility and schedule at task time; refresh profile every 24 hours.",
+        "verification": "A source refresh or tick event is not execution. Require verified owner-scoped claim, worker receipt, task result and independent QA before VERIFIED."
       },
       "required_evidence": [
         "account identity",
@@ -13007,7 +13053,18 @@
         "public contact provenance",
         "Gmail/CRM duplicate state",
         "locale",
-        "MailQA"
+        "MailQA",
+        "exact user authorization for dispatch/restart",
+        "run ID, requester, owner membership and organization scope",
+        "run creation timestamp within claim window and queued/incomplete state",
+        "decision=allow, permitted read/research action and execution=not_started",
+        "operator MFA method, AAL2 and verified timestamp",
+        "worker token/capability, active state and heartbeat within three minutes",
+        "service_role-only claim result and immutable worker claim receipt",
+        "task routing result and worker output evidence",
+        "control tick task_routed count kept distinct from worker execution",
+        "MailAgent exact approval, account dedupe, atomic send token and SENT evidence for any email",
+        "independent Agent Runtime Supervisor and domain QA verdict"
       ],
       "academic_queries": [
         "B2B sales prospecting account deduplication personalization human factors peer reviewed",
@@ -14238,7 +14295,7 @@
     "table": "public.ercan_os_agent_expertise_profiles",
     "verified_live_count": 118,
     "verified_at": "2026-12-12",
-    "verification": "Vinterro MailAgent profile refreshed with current Gmail, atomic claim, approval, template, SPF/DKIM/DMARC and compliance sources; send gate remains blocked and behavioral QA pending."
+    "verification": "Vinterro Outreach Orchestrator source refresh persisted. Live worker blocked_trial_expired, no valid owner/heartbeat and 35 stale queued runs unclaimable. Behavioral tests not run."
   },
   "academic_evidence": {
     "enabled": true,
