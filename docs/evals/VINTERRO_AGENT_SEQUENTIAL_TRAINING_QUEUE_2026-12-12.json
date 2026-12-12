@@ -24,13 +24,13 @@
   },
   "snapshot": {
     "registry_source": "public.ercan_os_agents and ercan_os_agent_expertise_health",
-    "manifest_blob": "ccbf53ee954ace35df955d561f951e167dd13aa2",
-    "expertise_matrix_blob": "24054618ae055d2c4e7b4856d7e4bbbae269687f",
+    "manifest_blob": "c02f40d911f530666adf1e405de8b6fd6ad6e6b7",
+    "expertise_matrix_blob": "2c9410d91b88a03ba0507bf3e1bd7a8d1aa42003",
     "first_learning_pending": 0,
-    "stale_learning": 110,
+    "stale_learning": 109,
     "updated_on": "2026-12-12",
-    "current": 8,
-    "completed_source_refreshes": 8,
+    "current": 9,
+    "completed_source_refreshes": 9,
     "behavioral_tests_run": 0,
     "independent_qa_passed": 0
   },
@@ -358,11 +358,11 @@
       "role": "browser_verification",
       "stable_id": null,
       "portable_profile_id": 74,
-      "observed_learning_state": "STALE_LEARNING",
-      "verified_learning_records": 1,
-      "registered_sources": 32,
+      "observed_learning_state": "CURRENT",
+      "verified_learning_records": 4,
+      "registered_sources": 51,
       "minimum_independent_sources": 3,
-      "refresh_hours": 168,
+      "refresh_hours": 24,
       "focus": [
         "browser verification",
         "Gercek tarayicida uctan uca dogrulama: UI, responsive davranis, link ve form akislari, console ve network hatalari",
@@ -380,9 +380,16 @@
         "explicit conflict handling when reputable sources disagree",
         "runtime/test/QA evidence before promoting implementation guidance"
       ],
-      "training_status": "PENDING",
+      "training_status": "SOURCE_REFRESHED",
       "behavioral_test_status": "NOT_RUN",
-      "independent_qa_status": "NOT_RUN"
+      "independent_qa_status": "NOT_RUN",
+      "last_learning_at": "2026-12-12T12:45:22Z",
+      "evidence_refs": [
+        "docs/research/agent-learning/BROWSER_QA_SOURCE_REFRESH_2026-12-12.md",
+        ".agents/skills/browser-qa/SKILL.md",
+        "docs/standards/BROWSER_QA_STANDARD.md",
+        "docs/evals/BROWSER_QA_REGRESSION.md"
+      ]
     },
     {
       "sequence": 9,
@@ -4182,12 +4189,12 @@
     }
   ],
   "progress": {
-    "source_refreshes_completed": 8,
+    "source_refreshes_completed": 9,
     "behavioral_tests_passed": 0,
     "independent_qa_passed": 0,
     "provider_blocked": 1,
     "dedupe_connector_blocked": 1,
     "send_gate_blocked": 1,
-    "next_agent": "Browser QA"
+    "next_agent": "Project Mapper"
   }
 }
