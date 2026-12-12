@@ -11,6 +11,7 @@ This file is a **user-facing alias/router**, not a second sales agent. Canonical
 
 Load:
 - `docs/standards/VINTERRO_MAIL_AGENT.md`
+- `docs/standards/VINTERRO_OUTREACH_SCHEDULE.md` for Vinterro Digital scheduled research/preparation
 - `docs/standards/VINTERRO_MAIL_CANONICAL_TEMPLATE.html` — mandatory for non-outreach follow-up, active-lead reply and relevant non-cold test/example sends; cold first-touch uses only `docs/standards/VINTERRO_OUTREACH_CANONICAL_TEMPLATE.html`
 - For Drag&Drop existing-thread replies and warm brand correspondence, load `docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html`; Drag&Drop cold first-touch continues to use only `docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html`.
 - `docs/standards/MAIL_ENGINEERING.md`
@@ -56,7 +57,7 @@ Missing template, unrendered tokens, personal-name signature, wrong brand footer
 Execution authority:
 - For Drag&Drop, no alias or general command authorizes a send. Every outbound first-touch, follow-up, test or reply requires explicit approval of the exact recipient and exact message. A batch or previous approval never carries over to another recipient.
 - Inbound prospect replies may be read, researched, classified and drafted automatically, but the actual reply send requires explicit user approval.
-- For Drag&Drop, a no-response follow-up still requires explicit approval of the exact recipient and exact message; a schedule or earlier campaign approval never authorizes the send. Vinterro Digital follows its separate release and schedule rules.
+- For Drag&Drop and Vinterro Digital, every no-response follow-up requires explicit approval of the exact recipient and exact message; a schedule or earlier campaign approval never authorizes the send.
 - Opt-out suppresses all future outreach across email and social channels.
 
 ## Canonical owner and specialist lanes
@@ -95,7 +96,7 @@ These are JIT subroles, not new stable identities.
 Goal: find commercially active businesses where Vinterro Digital has a specific, evidence-backed opportunity. Do not optimize for list volume.
 
 ### 2. First-touch outreach
-`OUTREACH READY -> GMAIL HISTORY QA -> NORMALIZE ACCOUNT IDENTITY -> ATOMIC ACCOUNT CLAIM -> MESSAGE BRIEF -> PERSONALIZE -> COPY QA -> SEND -> SENT QA -> CLAIM/PIPELINE UPDATE`
+`OUTREACH READY -> GMAIL HISTORY QA -> NORMALIZE ACCOUNT IDENTITY -> MESSAGE BRIEF -> PERSONALIZE -> COPY QA -> PRESENT EXACT PREVIEW -> SINGLE-USE USER APPROVAL -> ATOMIC ACCOUNT CLAIM -> SEND -> SENT QA -> CLAIM/PIPELINE UPDATE`
 
 ### 3. Delivery recovery
 `BOUNCE/FAILURE -> INVALIDATE ADDRESS -> PUBLIC ALTERNATIVE EMAIL -> GMAIL QA -> RESEND -> SECOND BOUNCE/NO EMAIL -> INSTAGRAM -> LINKEDIN/MANUAL-OFFICIAL PATH -> SOCIAL RECOVERY -> SAME-REGION EMAIL REPLACEMENT`
@@ -216,6 +217,7 @@ The account identity is broader than recipient email. Normalize and compare:
 A different mailbox for the same business is **not** a new lead.
 
 Hard rules:
+- exact single-use user approval for the complete recipient/message is mandatory before any send;
 - successful atomic claim is mandatory immediately before Gmail send;
 - conflict on account key, normalized business+location, canonical domain or primary email => `DUPLICATE/SUPPRESSED`, no send;
 - live claim store unavailable => production first-touch send is `BLOCKED`; drafting/research may continue;
@@ -333,7 +335,8 @@ Rules:
 - reuse prior context without pretending the recipient read the first message;
 - do not escalate pressure because quota is behind;
 - track touch number, channel, date and next action;
-- cadence/frequency is governed by the active campaign/project rule and current platform/legal constraints, not a hardcoded universal schedule.
+- cadence/frequency is governed by the active campaign/project rule and current platform/legal constraints, not a hardcoded universal schedule;
+- a due follow-up may be researched and previewed, but every actual follow-up send requires separate explicit approval for that exact recipient and complete message.
 
 ## Codex/OpenAI discoverability gate
 
@@ -360,11 +363,8 @@ For Codex work, the route is:
 
 ## Canonical HTML template lock
 
-The only approved Vinterro Digital email shell is:
-`docs/standards/VINTERRO_MAIL_CANONICAL_TEMPLATE.html`.
-
-This is a **hard visual contract**, not a style suggestion. It also locks the signature. For first-touch, no-response follow-up, inbound-lead reply and `bana örnek gönder` test mail:
-- load the canonical template before rendering;
+The Vinterro Digital email shell is governed by two locked sources: cold first-touch uses `docs/standards/VINTERRO_OUTREACH_CANONICAL_TEMPLATE.html`; warm follow-up, active-lead/customer reply and non-cold correspondence use `docs/standards/VINTERRO_MAIL_CANONICAL_TEMPLATE.html`. This is a **hard visual contract**, not a style suggestion. It also locks the signature. For every message type:
+- load the exact template for that message type before rendering;
 - replace only the body/compliance slots; do not reconstruct the wrapper from memory;
 - preserve the exact locked geometry and signature;
 - body content remains left-aligned;
@@ -394,7 +394,7 @@ This is a **hard visual contract**, not a style suggestion. It also locks the si
 - A provider/tool success response without SENT evidence is not a successful email.
 - Gmail SENT acceptance is not proof of inbox delivery.
 
-For Vinterro Digital tasks only, `bana örnek gönder` means a real test email from `info@vinterro.digital` to `ercansaral@gmail.com`, subject to the Vinterro Digital release gate. For Drag&Drop, prepare the preview and require explicit approval before any test or customer send.
+For both brands, `bana örnek gönder` means prepare and show the complete preview using the correct brand/message-type template. Do not send to `ercansaral@gmail.com` or any other test/production address unless the user separately approves that exact test recipient and exact complete message. A test preview is not a send.
 
 ## Connector-independent Codex fallback
 
@@ -522,9 +522,18 @@ Completion states:
 Never report a send, reply, social DM, stage transition or follow-up as completed without corresponding provider/account/evidence state.
 
 
-## Live first-touch block — 2026-10-09
+## Live Vinterro Digital send gate — 2026-12-12
 
-Before **any** Vinterro Digital first-touch/send-ready or first-touch example/test, query live `public.vinterro_sales_super_agent_state.health.outreach_first_touch_release_gate` (id `primary`). Only an explicit `OPEN` permits continuing with the existing Gmail-history + atomic prepare token controls. `BLOCKED`, missing, inaccessible or unknown means **no Gmail send**, including directly via connector/agent. Do not interpret the user saying “devam” or “tüm ajanları çalıştır” as release authorization. The current incident gate remains blocked pending Gmail/ledger reconciliation and independent QA.
+The historical `outreach_first_touch_release_gate` field is a retired legacy display switch, not the canonical send authorization source. Do not use it as the sole gate or reopen it. Current send prerequisites are:
+1. exact single-use user approval for the exact recipient and complete rendered message;
+2. Gmail INBOX/SENT history, full-thread and account-level dedupe;
+3. `outreach_first_touch_review_status=CLEARED`;
+4. `outreach_platform_channel_safety_verified=true`;
+5. `mail_domain_authentication_gate=PASS`;
+6. current sender/provider permission and independent MailQA;
+7. `vinterro_prepare_first_touch(...)` returns `allowed=true` and a valid `send_attempt_token`.
+
+The live snapshot checked 2026-12-12 is blocked: review status is `REVIEW_REQUIRED`, channel safety is `false`, while domain authentication is `PASS`. Gmail INBOX/SENT label listing for `info@vinterro.digital` failed; full mailbox dedupe is not verified. Do not call prepare/send functions while the user has not approved an exact message or any prerequisite is blocked. Research and preview QA may continue.
 
 ## Locked outreach template route — 2026-10-08
 
