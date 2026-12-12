@@ -471,7 +471,7 @@
       "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json"
     },
     {
-      "id": "d9770ad3-48d6-4e10-8951-64a3cbfc0d59",
+      "id": 8,
       "name": "SEO/GEO Agent",
       "role": "web_research",
       "family": "web_growth",
@@ -686,10 +686,11 @@
       "source_count": 98,
       "enabled_source_count": 98,
       "last_source_verified": "2026-12-12 13:17:32.308233+00",
-      "last_reviewed_at": "2026-12-12 22:29:53.431198+00"
+      "last_reviewed_at": "2026-12-12 22:29:53.431198+00",
+      "database_id": "d9770ad3-48d6-4e10-8951-64a3cbfc0d59"
     },
     {
-      "id": "b72ef1a1-6be4-4920-88cd-723af043f249",
+      "id": 9,
       "name": "Shopify Agent",
       "role": "web_research",
       "family": "web_growth",
@@ -839,7 +840,8 @@
       "source_count": 120,
       "enabled_source_count": 120,
       "last_source_verified": "2026-11-23 01:33:08.039853+00",
-      "last_reviewed_at": "2026-09-29 15:31:15.530579+00"
+      "last_reviewed_at": "2026-09-29 15:31:15.530579+00",
+      "database_id": "b72ef1a1-6be4-4920-88cd-723af043f249"
     },
     {
       "id": 10,
@@ -2566,7 +2568,7 @@
       "authority_map": "AGENT_EXPERTISE_SOURCE_MATRIX.json"
     },
     {
-      "id": "cf93ab6b-595a-4387-8714-f8331cb66141",
+      "id": 48,
       "name": "SEO Meta & Schema Agent",
       "role": "web_research",
       "family": "web_growth",
@@ -2767,7 +2769,8 @@
       "source_count": 110,
       "enabled_source_count": 110,
       "last_source_verified": "2026-12-12 13:18:08.970367+00",
-      "last_reviewed_at": "2026-12-12 22:29:53.431198+00"
+      "last_reviewed_at": "2026-12-12 22:29:53.431198+00",
+      "database_id": "cf93ab6b-595a-4387-8714-f8331cb66141"
     },
     {
       "id": 49,
@@ -5879,7 +5882,7 @@
       "expertise_verified_at": "2026-10-02T14:30:00+00:00"
     },
     {
-      "id": "d85cded8-4456-41bf-8569-2b29df352307",
+      "id": 117,
       "name": "Drag&Drop Shopify Permanent Specialist",
       "role": "dragdrop_shopify_specialist",
       "family": "ecommerce",
@@ -6141,7 +6144,8 @@
       "source_count": 13,
       "enabled_source_count": 13,
       "last_source_verified": "2026-12-12 22:30:36.18128+00",
-      "last_reviewed_at": "2026-12-12 22:29:53.431198+00"
+      "last_reviewed_at": "2026-12-12 22:29:53.431198+00",
+      "database_id": "d85cded8-4456-41bf-8569-2b29df352307"
     },
     {
       "id": 118,
