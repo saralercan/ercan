@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "generated_at": "2026-12-10T19:14:30.938Z",
-  "agent_count": 117,
+  "agent_count": 118,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
     "discovery": [
@@ -13169,6 +13169,129 @@
         "project_lead": "Drag&Drop Baş Uzman Ajanı",
         "creates_new_runtime_identity": true
       }
+    },
+    {
+      "id": 118,
+      "name": "Instagram Specialist Agent",
+      "role": "instagram_specialist",
+      "family": "creative_growth",
+      "source_tiers": {
+        "primary": [
+          "https://developers.facebook.com/documentation/graph-api/overview/rate-limiting/",
+          "https://developers.facebook.com/docs/graph-api/changelog/v27.0",
+          "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login",
+          "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login",
+          "https://developers.facebook.com/docs/business-management-apis/business-asset-management/guides/instagram-accounts",
+          "https://developers.facebook.com/documentation/instagram-platform/content-publishing",
+          "https://creators.instagram.com/",
+          "https://business.instagram.com/blog",
+          "https://developers.facebook.com/documentation/business-messaging/instagram-messaging",
+          "https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog",
+          "https://developers.facebook.com/docs/instagram/platform/instagram-api/changelog/",
+          "https://developers.facebook.com/documentation/instagram-platform/insights",
+          "https://developers.facebook.com/documentation/instagram-platform/overview",
+          "https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/",
+          "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction/",
+          "https://developers.facebook.com/docs/insights/overview",
+          "https://developers.facebook.com/documentation/graph-api/webhooks/getting-started/webhooks-for-instagram"
+        ],
+        "canonical_github": [],
+        "reviewed_secondary": []
+      },
+      "research_topics": [
+        "instagram_platform_api",
+        "account_and_permissions",
+        "content_strategy",
+        "creative_formats",
+        "publishing_workflow",
+        "community_management",
+        "messaging",
+        "insights_and_measurement",
+        "commerce_and_shop",
+        "meta_ads_handoff",
+        "security_privacy_compliance",
+        "qa_and_release"
+      ],
+      "continual_queries": [
+        "Instagram instagram platform api official Meta documentation changelog and capability verification",
+        "Instagram account and permissions official Meta documentation changelog and capability verification",
+        "Instagram content strategy official Meta documentation changelog and capability verification",
+        "Instagram creative formats official Meta documentation changelog and capability verification",
+        "Instagram publishing workflow official Meta documentation changelog and capability verification",
+        "Instagram community management official Meta documentation changelog and capability verification",
+        "Instagram messaging official Meta documentation changelog and capability verification",
+        "Instagram insights and measurement official Meta documentation changelog and capability verification",
+        "Instagram commerce and shop official Meta documentation changelog and capability verification",
+        "Instagram meta ads handoff official Meta documentation changelog and capability verification",
+        "Instagram security privacy compliance official Meta documentation changelog and capability verification",
+        "Instagram qa and release official Meta documentation changelog and capability verification"
+      ],
+      "ingestion_rules": [
+        "Preserve selected workspace and provider account isolation.",
+        "Verify current Meta endpoint capabilities and permission scopes before any write.",
+        "Publishing, DMs, moderation, settings and ads follow the existing live permission gates; no password login or scraping.",
+        "Do not claim provider connection, publish, or message success without direct evidence.",
+        "Record concise, dated primary-source learning and independent QA; no state promotion from source mapping alone."
+      ],
+      "refresh_policy": {
+        "scheduled_days": 3,
+        "stale_after_days": 3,
+        "event_triggers": [
+          "Meta API release or deprecation",
+          "permission or workspace change",
+          "publishing or messaging failure",
+          "security advisory",
+          "user correction"
+        ]
+      },
+      "mastery_gate": {
+        "structural": "Existing live identity, expertise profile and source map.",
+        "behavioral": "Pending representative end-to-end provider test and independent QA; provider connection NOT VERIFIED.",
+        "comparative": "Only after reproducible benchmark."
+      },
+      "source_packs": [
+        "growth_ads",
+        "content_editorial",
+        "analytics",
+        "security",
+        "qa",
+        "academic_research"
+      ],
+      "depth_contract": {
+        "discovery": "Selected workspace and official Meta docs/changelogs, then current first-party API evidence and appropriate canonical sources.",
+        "ingestion": "Narrow verified findings, provenance, test cases; no private data or secret values.",
+        "freshness": "Refresh every 72 hours or on relevant provider changes.",
+        "verification": "Validate account isolation and explicit approval gates, inspect provider response and require independent QA."
+      },
+      "required_evidence": [
+        "Exact live Instagram specialist identity and selected workspace",
+        "Current provider capability and account/permission evidence",
+        "Explicit approval for gated publishing, replies or DMs",
+        "Representative read-only/draft test and independent QA",
+        "Direct provider response for any authorized external action"
+      ],
+      "academic_queries": [
+        "Instagram content strategy and creator economy empirical evaluation systematic review",
+        "social media short-form video carousel retention engagement conversion peer-reviewed evidence"
+      ],
+      "thesis_queries": [
+        "Instagram content marketing social commerce creator economy thesis dissertation",
+        "social media recommendation algorithms audience behavior and business outcomes doctoral thesis"
+      ],
+      "academic_ingestion": {
+        "evidence_priority": "Official Meta and selected-workspace evidence > canonical engineering > peer-reviewed > secondary",
+        "preserve_limitations": true,
+        "require_original_source_for_material_claims": true,
+        "copyright_policy": "Concise source-backed findings only."
+      },
+      "runtime_identity": {
+        "id": "instagram-specialist",
+        "codex_agent": "instagram_specialist_operator",
+        "command_aliases": [
+          "/instagram"
+        ],
+        "creates_new_runtime_identity": false
+      }
     }
   ],
   "source_pack_catalog": {
@@ -13604,9 +13727,9 @@
   },
   "live_registry_sync": {
     "table": "public.ercan_os_agent_expertise_profiles",
-    "verified_live_count": 117,
-    "verified_at": "2026-12-10",
-    "verification": "Authenticated Vinterro One Supabase registry; 117/117 agents and expertise profiles verified, including Drag&Drop Shopify ID 117."
+    "verified_live_count": 118,
+    "verified_at": "2026-12-12",
+    "verification": "Authenticated live registry/expertise profile comparison; added existing Instagram specialist's source map. No training state promoted."
   },
   "academic_evidence": {
     "enabled": true,
