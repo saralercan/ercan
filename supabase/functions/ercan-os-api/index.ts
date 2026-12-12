@@ -31,7 +31,7 @@ type RoutingRule = { rx: RegExp; agents: string[]; weight?: number }
 const ROUTING_RULES: RoutingRule[] = [
   { rx: /\b(finans|finance|fp&a|bütçe|budget|cash flow|nakit ak|marj|margin|unit economics|değerleme|valuation|forecast|tahmin|p&l|gelir tablosu|bilanço)\b/i, agents: ['Finance Expert Agent','Analytics & Attribution Agent','Research Agent'], weight: 10 },
   { rx: /\b(e-?commerce|ecommerce|e-ticaret|eticaret|marketplace|pazar yeri|merchant center|checkout|cart|sepet|catalog|katalog|merchandising|stok|inventory|shipping|kargo|returns?|iade)\b/i, agents: ['E-commerce Expert Agent','Conversion & CRO Agent','Analytics & Attribution Agent','SEO Meta & Schema Agent'], weight: 10 },
-  { rx: /\b(shopify|liquid|collection|koleksiyon|product|ürün|pdp|plp)\b/i, agents: ['Shopify Agent','Shopify Theme Developer','E-commerce Expert Agent'], weight: 9 },
+  { rx: /\b(shopify|liquid|collection|koleksiyon|product|ürün|pdp|plp)\b/i, agents: ['Drag&Drop Shopify Permanent Specialist','Shopify Agent','Shopify Theme Developer','E-commerce Expert Agent'], weight: 10 },
   { rx: /\b(wordpress|woocommerce|wp|plugin|tema|theme)\b/i, agents: ['WordPress Agent','WordPress Plugin Developer','E-commerce Expert Agent'], weight: 9 },
   { rx: /\b(seo|geo|schema|canonical|search console|index|sitemap|hreflang|merchant feed)\b/i, agents: ['SEO/GEO Agent','SEO Meta & Schema Agent','Web SEO/GEO Intelligence Agent'], weight: 9 },
   { rx: /\b(research|araştır|benchmark|rakip|competitor|trend|kaynak|source)\b/i, agents: ['Research Agent','GitHub Web Intelligence Agent','Competitive & Trend Intelligence Agent'], weight: 8 },
@@ -40,7 +40,7 @@ const ROUTING_RULES: RoutingRule[] = [
   { rx: /\b(içerik|content|caption|metin|copy|blog|editorial|newsletter|email copy)\b/i, agents: ['Content Agent','Content & SEO Editor','Content Distribution Agent'], weight: 8 },
   { rx: /\b(kod|code|api|bug|hata|frontend|backend|javascript|typescript|react|next\.js|supabase|firebase)\b/i, agents: ['Developer Agent','Debugger','Next.js + Supabase Engineer','Language Freshness Agent'], weight: 9 },
   { rx: /\b(qa|test|verify|doğrula|kontrol|e2e|browser|responsive|accessibility|performance)\b/i, agents: ['QA Agent','QA Auditor','Browser QA','Accessibility Agent','Performance Agent','Responsive QA Agent'], weight: 8 },
-  { rx: /\b(social|sosyal medya|instagram|facebook|pinterest|reels|story|caption)\b/i, agents: ['Social Media Director','Social Media Intelligence Agent','Social Creative Agent'], weight: 8 },
+  { rx: /\b(social|sosyal medya|instagram|facebook|pinterest|reels|story|caption)\b/i, agents: ['Instagram Specialist Agent','Social Media Director','Social Media Intelligence Agent','Social Creative Agent'], weight: 10 },
   { rx: /\b(ad|ads|reklam|meta ads|google ads|paid media|campaign|kampanya)\b/i, agents: ['Paid Media Intelligence Agent','Campaign Creative Intelligence Agent','Analytics & Attribution Agent','Marketing Compliance Agent'], weight: 9 },
   { rx: /\b(agent|ajan|mcp|tool|runtime|sandbox|permission|policy|supply chain)\b/i, agents: ['Agent Lifecycle Agent','Capability Risk Agent','MCP Risk Scanner Agent','Runtime Guard Agent','Supply Chain Guard Agent'], weight: 8 },
   { rx: /\b(security|güvenlik|auth|authorization|rls|secret|credential|ssrf|injection)\b/i, agents: ['Security Auditor','Security & License Agent','Runtime Guard Agent','Policy Engine Agent'], weight: 10 },
@@ -137,13 +137,15 @@ function selectAgentPod(
   const activeAgents = agents.filter((a: any) => a.status === 'active')
   const byName = new Map(activeAgents.map((a: any) => [a.name, a]))
   const scores = new Map<string, number>()
+  const masterMode = MASTER_TRIGGER.test(task)
+  const project = resolveProject(task, projects, explicitProjectId)
   const add = (name: string, score: number) => {
-    if (!byName.has(name)) return
+    const candidate: any = byName.get(name)
+    if (!candidate) return
+    if (candidate.project_id && candidate.project_id !== project?.id) return
     scores.set(name, Math.max(scores.get(name) || 0, score))
   }
 
-  const masterMode = MASTER_TRIGGER.test(task)
-  const project = resolveProject(task, projects, explicitProjectId)
   const projectAgents = project
     ? activeAgents.filter((a: any) => a.project_id === project.id)
     : []
