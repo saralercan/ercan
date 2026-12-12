@@ -26,8 +26,12 @@
     "registry_source": "public.ercan_os_agents and ercan_os_agent_expertise_health",
     "manifest_blob": "04fae74fc76ac184f936e92ec1ff02d993b24f0c",
     "expertise_matrix_blob": "b89935f8be639767e4805970050c11be30320cf1",
-    "first_learning_pending": 7,
-    "stale_learning": 111
+    "first_learning_pending": 6,
+    "stale_learning": 111,
+    "updated_on": "2026-12-12",
+    "current": 1,
+    "completed_source_refreshes": 1,
+    "behavioral_tests_run": 0
   },
   "jobs": [
     {
@@ -36,9 +40,9 @@
       "role": "mail_agent",
       "stable_id": null,
       "portable_profile_id": 105,
-      "observed_learning_state": "READY_TO_LEARN",
-      "verified_learning_records": 0,
-      "registered_sources": 8,
+      "observed_learning_state": "CURRENT",
+      "verified_learning_records": 3,
+      "registered_sources": 14,
       "minimum_independent_sources": 2,
       "refresh_hours": 72,
       "focus": [
@@ -62,9 +66,14 @@
         "empty BCC",
         "same returned thread id"
       ],
-      "training_status": "PENDING",
+      "training_status": "SOURCE_REFRESHED",
       "behavioral_test_status": "NOT_RUN",
-      "independent_qa_status": "NOT_RUN"
+      "independent_qa_status": "NOT_RUN",
+      "last_learning_at": "2026-12-12T11:53:50Z",
+      "evidence_refs": [
+        "docs/research/agent-learning/DRAGDROP_MAIL_AGENT_GMAIL_REFRESH_2026-12-12.md",
+        "docs/evals/DRAGDROP_MAIL_AGENT_REGRESSION.md"
+      ]
     },
     {
       "sequence": 2,
@@ -4114,5 +4123,11 @@
       "behavioral_test_status": "NOT_RUN",
       "independent_qa_status": "NOT_RUN"
     }
-  ]
+  ],
+  "progress": {
+    "source_refreshes_completed": 1,
+    "behavioral_tests_passed": 0,
+    "independent_qa_passed": 0,
+    "next_agent": "Drag&Drop Müşteri Temsilcisi Ajanı"
+  }
 }
