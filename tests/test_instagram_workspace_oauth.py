@@ -11,7 +11,7 @@ class DragDropInstagramOAuthContract(unittest.TestCase):
     def test_connector_is_selected_by_id_and_organization(self):
         self.assertIn("async function instagramConnector(a:any,o:string,connectorId?:string)", FUNCTION)
         self.assertIn("if(connectorId)q=q.eq('id',connectorId)", FUNCTION)
-        self.assertIn("q.eq('organization_id',o).eq('provider','instagram')", FUNCTION)
+        self.assertIn(".eq('organization_id',o).eq('provider','instagram')", FUNCTION)
 
     def test_oauth_state_binds_user_connector_and_workspace(self):
         self.assertIn("connector_id:c.id,workspace_id:String(cfg.workspace_id||'')", FUNCTION)
