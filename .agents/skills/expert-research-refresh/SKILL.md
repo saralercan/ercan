@@ -1,3 +1,8 @@
+---
+name: expert-research-refresh
+description: Refresh Vinterro One expert knowledge against current authoritative sources, record narrow verified learning, and update applicable regression checks without unauthorized side effects.
+---
+
 # Skill: expert-research-refresh
 
 ## Purpose
