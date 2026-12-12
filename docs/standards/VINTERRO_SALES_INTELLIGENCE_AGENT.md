@@ -1,7 +1,7 @@
 # Vinterro One — Sales Intelligence Agent Standard
 
 Status: active  
-Version: 1.1.0  
+Version: 1.2.0  
 Date: 2026-12-12
 
 ## Identity
@@ -188,6 +188,15 @@ The site also displays 20+ projects, 10+ brands, 1M+ reach and 10K customers. Th
 - WCAG 2.2 is the current W3C accessibility reference for observable issues; report only concrete findings, not a compliance certification from a quick scan.
 - Website state used in an outreach claim must be rechecked within 24 hours of production outreach.
 
+## Current Google performance-data and accessibility contract (2026-12-12)
+
+- Google’s PageSpeed Insights API onboarding page currently states that it plans to stop including CrUX real-world field data in the PSI API and recommends the dedicated CrUX API or CrUX History API. Do not treat the PSI API as the durable field-data source.
+- PSI/Lighthouse lab data remains useful for a dated simulated diagnostic. Record the exact URL, device/form factor, date, lab environment, score/category and concrete issue. It is not real traffic or conversion evidence.
+- For real-user field data, use the dedicated CrUX API (page or origin granularity, form factor, 28-day rolling aggregate, daily best-effort update) or CrUX History API (up to six months of history, overlapping 28-day periods). Record source, page/origin granularity, form factor, collection period and percentile/distribution.
+- If page-level CrUX data is unavailable, do not silently substitute origin-level data. If an origin fallback is used, label it explicitly; if neither exists, record NO_FIELD_DATA. Missing data is not a bad performance score and says nothing by itself about traffic volume.
+- Search Console URL Inspection requires authorization for the exact verified property and appropriate OAuth scope. Sales Intelligence cannot inspect a prospect’s private Search Console property. Public search non-appearance does not prove non-indexation.
+- WCAG 2.2 is the current W3C Recommendation (12 December 2024 revision). Report only specific observed barriers and criteria checked; a quick passive scan is not a WCAG conformance audit/certification.
+- Do not infer traffic, revenue, conversion loss, ranking penalty, SEO penalty or business outcomes from PSI/Lighthouse/CrUX or a quick accessibility scan.
 ## Public business identity, contact and privacy
 
 - Resolve the business/legal identity using its official website, official social profile and relevant official government/chamber/tourism registry where available.
