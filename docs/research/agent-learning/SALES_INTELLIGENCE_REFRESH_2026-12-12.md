@@ -58,7 +58,7 @@ Sales Intelligence remains research and qualification only. It does not send ema
 
 ## Persisted learning
 
-Six verified learning events were recorded:
+Eight verified learning events are now recorded in the live control plane:
 1. `public_business_identity_and_contact_provenance`
 2. `passive_website_audit_and_status_classification`
 3. `vinterro_digital_service_fit_and_claim_discipline`
@@ -66,7 +66,7 @@ Six verified learning events were recorded:
 5. `qualification_scoring_and_handoff`
 6. `jurisdiction_and_recipient_type_flags`
 
-Twenty new official/project source records were added and five existing sources were refreshed. Live expertise health reports 26 enabled authority sources, six verified learning events and a 24-hour refresh interval.
+The current live expertise health view reports 33 enabled authority sources, 8 verified learning events and a 24-hour refresh interval.
 
 ## Regression suite
 
