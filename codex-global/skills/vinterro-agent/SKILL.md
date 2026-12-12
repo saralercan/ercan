@@ -46,6 +46,12 @@ Keep one owner per file and serialize overlapping changes. The performance audit
 - No production deployment, live Shopify/WordPress mutation, paid API call, advertising spend, outbound email, destructive database change or replay of old queued work without the required explicit authorization.
 - If a capability, credential, source mapping or executor is missing, continue safe work and report the exact blocker.
 
+## Quota-efficient execution
+- Follow the execution efficiency section of docs/standards/QUALIFIED_AGENT_ROUTING.md. Preserve model/reasoning and all required specialist and QA contracts.
+- Coordinate in the main thread when qualified, assign one owner per distinct workstream, await active owners, and reuse valid completed evidence. Do not spawn a redundant relay/coordinator or a duplicate worker.
+- Use authorized deterministic batches for repetitive Shopify/Gmail/catalog checks, report exceptions and compact evidence, and independently verify results. Use available Context Mode only for permitted data. Preserve mail, publication and release gates.
+- Report observed usage separately from estimated data savings; never claim quota reduction without provider measurements.
+
 ## Evidence
 Use VERIFIED, PARTIAL, BLOCKED or NOT VERIFIED accurately. A registered agent, heartbeat, scheduled tick, mock test, successful build or HTTP 200 is not proof of model execution or end-user success. Require immutable execution evidence for provider-backed execution and independent verification for high-risk work.
 
