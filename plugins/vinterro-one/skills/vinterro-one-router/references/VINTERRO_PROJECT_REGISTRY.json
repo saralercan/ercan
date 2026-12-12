@@ -99,8 +99,8 @@
       "canonical_slug": "vinterro-social-os",
       "name": "Vinterro Social OS",
       "lead_agent": "Vinterro Social OS Baş Uzman Ajanı",
-      "adapter": "projects/_runtime",
-      "adapter_type": "runtime_fallback"
+      "adapter": "projects/vinterro-social-os",
+      "adapter_type": "dedicated"
     },
     {
       "runtime_slug": "forme",

@@ -4,6 +4,19 @@ on:
   pull_request:
     paths:
       - '.codex/config.toml'
+      - '.agents/skills/instagram-specialist/**'
+      - 'docs/standards/INSTAGRAM_AGENT.md'
+      - 'docs/standards/INSTAGRAM_AGENT_REGISTRATION.json'
+      - 'docs/standards/VINTERRO_PROJECT_REGISTRY.json'
+      - 'docs/evals/INSTAGRAM_AGENT_REGRESSION.md'
+      - 'projects/vinterro-social-os/**'
+      - 'supabase/migrations/20261210_instagram_agent_118.sql'
+      - 'scripts/validate_instagram_agent.py'
+      - '.codex/agents/instagram-agent.toml'
+      - 'codex-global/agents/instagram-agent.toml'
+      - 'codex-global/agents/vinterro-master.toml'
+      - 'codex-global/skills/vinterro-agent/SKILL.md'
+      - 'plugins/vinterro-one/skills/vinterro-one-router/SKILL.md'
       - 'docs/standards/AGENT_REGISTRY.md'
       - 'AGENTS.md'
       - 'CLAUDE.md'
@@ -46,6 +59,19 @@ on:
       - 'docs/standards/PORTABLE_AGENT_RUNTIME.md'
       - 'docs/standards/VINTERRO_RUNTIME_AGENT_MANIFEST.json'
       - '.codex/config.toml'
+      - '.agents/skills/instagram-specialist/**'
+      - 'docs/standards/INSTAGRAM_AGENT.md'
+      - 'docs/standards/INSTAGRAM_AGENT_REGISTRATION.json'
+      - 'docs/standards/VINTERRO_PROJECT_REGISTRY.json'
+      - 'docs/evals/INSTAGRAM_AGENT_REGRESSION.md'
+      - 'projects/vinterro-social-os/**'
+      - 'supabase/migrations/20261210_instagram_agent_118.sql'
+      - 'scripts/validate_instagram_agent.py'
+      - '.codex/agents/instagram-agent.toml'
+      - 'codex-global/agents/instagram-agent.toml'
+      - 'codex-global/agents/vinterro-master.toml'
+      - 'codex-global/skills/vinterro-agent/SKILL.md'
+      - 'plugins/vinterro-one/skills/vinterro-one-router/SKILL.md'
       - 'docs/standards/AGENT_REGISTRY.md'
       - 'AGENTS.md'
       - 'docs/standards/AGENCY_EXCELLENCE_STANDARD.md'
@@ -77,3 +103,5 @@ jobs:
           python-version: '3.12'
       - name: Validate stable + live-runtime agent excellence coverage
         run: python3 scripts/validate_agency_excellence.py
+      - name: Validate pending Instagram specialist contract
+        run: python3 scripts/validate_instagram_agent.py
