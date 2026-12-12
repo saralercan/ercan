@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-12T12:22:00.000Z",
+  "generated_at": "2026-12-12T12:30:00.000Z",
   "agent_count": 118,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
@@ -13122,7 +13122,33 @@
           "official owned business websites and digital properties",
           "official business social profiles",
           "official government/chamber/tourism/business directories",
-          "connected Vinterro Keşif, AutoGTM, CRM and Gmail history"
+          "connected Vinterro Keşif, AutoGTM, CRM and Gmail history",
+          "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32002L0058",
+          "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+          "https://developers.google.com/workspace/gmail/api/guides/handle-errors",
+          "https://developers.google.com/workspace/gmail/api/guides/list-messages",
+          "https://developers.google.com/workspace/gmail/api/guides/threads",
+          "https://developers.google.com/workspace/gmail/api/guides/filtering",
+          "https://developers.google.com/workspace/gmail/api/guides/sending",
+          "https://developers.google.com/speed/docs/insights/rest",
+          "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "https://developers.google.com/search/docs/monitor-debug/search-console-start",
+          "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/",
+          "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/how-do-we-comply-with-the-pecr-electronic-mail-marketing-rules/",
+          "https://www.rfc-editor.org/rfc/rfc9110",
+          "https://iys.org.tr/iys/sss",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/sales-intelligence-discovery/SKILL.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/sales-intelligence-handoff/SKILL.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/sales-lead-qualification/SKILL.md",
+          "https://github.com/saralercan/ercan/blob/master/.agents/skills/sales-intelligence-discovery/SKILL.md",
+          "https://github.com/saralercan/ercan/blob/master/docs/standards/VINTERRO_SALES_INTELLIGENCE_AGENT.md",
+          "https://vinterro.digital/",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/projects/vinterro-digital/AGENTS.md",
+          "https://github.com/saralercan/ercan/blob/master/AGENTS.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/VINTERRO_SALES_INTELLIGENCE_AGENT.md",
+          "https://www.w3.org/TR/WCAG22/",
+          "https://web.dev/articles/vitals",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/website-opportunity-audit/SKILL.md"
         ],
         "canonical_github": [
           "saralercan/ercan",
@@ -13141,13 +13167,31 @@
         "public business contact provenance",
         "passive website availability and commercial-journey audit",
         "account-level dedupe",
-        "lead qualification/scoring and outreach evidence handoff"
+        "lead qualification/scoring and outreach evidence handoff",
+        "Vinterro Digital current service/offer positioning and one-service-to-one-observed-need fit",
+        "Agency website metrics as unverified marketing claims until first-party substantiation",
+        "HTTP 403/WAF/5xx/redirect classification and two-modality passive verification",
+        "PageSpeed Insights lab versus field data, Core Web Vitals and WCAG 2.2 evidence limits",
+        "Third-party Search Console URL Inspection access restrictions",
+        "Official public business identity and contact provenance; no guessed emails or private contact enrichment",
+        "Gmail INBOX/SENT label, search, pagination and full-thread dedupe completeness",
+        "Recipient type/country and downstream IYS/PECR/ePrivacy/GDPR flags",
+        "Lead scoring hard gates, OUTREACH_READY eligibility and complete handoff evidence"
       ],
       "continual_queries": [
         "business official website contact location current",
         "business no owned website official social public email",
         "domain redirect TLS homepage booking contact current status",
-        "B2B prospect qualification website digital maturity sales signal"
+        "B2B prospect qualification website digital maturity sales signal",
+        "Vinterro Digital current service offer, free Digital Storefront Audit and source-page freshness",
+        "Google Search Central SEO Starter Guide and Search Console URL Inspection property authorization",
+        "PageSpeed Insights current field/lab data availability, Lighthouse and Core Web Vitals",
+        "W3C WCAG 2.2 current accessibility success criteria",
+        "RFC 9110 HTTP status and redirect semantics; WAF/403 ambiguity",
+        "Gmail API alias search, pagination and full-thread dedupe behavior",
+        "Official public business identity and contact verification in country-specific registers",
+        "Current IYS, UK PECR, EU ePrivacy and GDPR direct-marketing recipient-type guidance",
+        "Sales Intelligence scoring hard gates and OUTREACH_READY handoff evidence"
       ],
       "ingestion_rules": [
         "Use public business data and authorized connected state only.",
@@ -13155,7 +13199,16 @@
         "Credit-consuming third-party enrichment requires prior explicit user approval.",
         "Website checks are passive normal-user only; no intrusion.",
         "A different email/domain never creates a fresh account.",
-        "Recheck website state within 24 hours of production outreach."
+        "Recheck website state within 24 hours of production outreach.",
+        "Match one current Vinterro Digital service to one observed prospect need; recheck the official offer before handoff.",
+        "Do not repeat 20+ projects, 10+ brands, 1M+ reach or 10K customers as independently verified proof without first-party evidence, dates, definitions and permission.",
+        "403/WAF/CAPTCHA/geo/tool block is UNKNOWN until normal-user access independently confirms failure; one 5xx/timeout is not permanent downtime.",
+        "PageSpeed/Lighthouse do not prove traffic, revenue or conversion loss; record test URL/device/date/data type. Search Console URL Inspection requires authorized property access.",
+        "Website evidence used in outreach must be rechecked within 24 hours.",
+        "Use exact public contact source; never guess email or enrich private personal contacts.",
+        "Gmail profile is not proof of INBOX/SENT/search coverage; if any required history access fails, dedupe NOT_VERIFIED and do not mark OUTREACH_READY.",
+        "Record recipient country/type and suppression flags; downstream compliance owner decides legal basis.",
+        "No send, draft, CRM/campaign mutation or silent enrichment-credit spend."
       ],
       "refresh_policy": {
         "scheduled_days": 1,
@@ -13164,13 +13217,19 @@
           "website-state campaign",
           "contact/domain change",
           "Gmail/CRM history change",
-          "user correction"
+          "user correction",
+          "Vinterro Digital service/offer page changes",
+          "website state used in outreach older than 24 hours",
+          "Google Search Central, PageSpeed, Core Web Vitals or WCAG change",
+          "Gmail/CRM/AutoGTM connector or dedupe failure",
+          "IYS/PECR/ePrivacy/GDPR or recipient-type guidance change",
+          "user correction or qualification regression"
         ],
-        "stale_after_days": 2
+        "stale_after_days": 1
       },
       "mastery_gate": {
         "structural": "discovery + website audit + dedupe + scoring + handoff contracts present",
-        "behavioral": "pass VINTERRO_SALES_INTELLIGENCE_REGRESSION with independent reviewer",
+        "behavioral": "PENDING: actual runtime must complete a source-backed prospect audit, exact account-level Gmail/CRM/AutoGTM dedupe, qualification hard gates and handoff packet with independent QA.",
         "comparative": "only after reproducible precision/recall and lead-quality benchmark"
       },
       "source_packs": [
@@ -13180,13 +13239,16 @@
         "web",
         "mail",
         "qa",
-        "academic_research"
+        "academic_research",
+        "seo",
+        "analytics",
+        "security"
       ],
       "depth_contract": {
-        "discovery": "Search enough public/official sources to resolve account identity and opportunity without pretending bounded coverage is exhaustive.",
-        "ingestion": "Store only evidence-backed business/contact/web-state claims with provenance and confidence.",
-        "freshness": "Recheck volatile website/contact/account state at task time and within 24h of outreach.",
-        "verification": "Independent QA checks material identity, opportunity, contact and dedupe claims before OUTREACH_READY."
+        "discovery": "Official prospect website/social/registry, current Vinterro Digital offer, Google Search Central/PageSpeed, W3C/RFC, Gmail/CRM/AutoGTM evidence and jurisdiction-specific public regulatory sources.",
+        "ingestion": "Only current, source-linked public business facts; distinguish observation, inference and unknown. Do not turn diagnostics into business outcome claims.",
+        "freshness": "Website evidence <=24h for outreach; refresh official standards and connector health at least daily or on change.",
+        "verification": "OUTREACH_READY requires identity, concrete opportunity, public contact provenance, exact account-level dedupe, suppression state and independent QA; profile/label failure blocks dedupe."
       },
       "required_evidence": [
         "canonical business identity and location",
@@ -13195,7 +13257,17 @@
         "public business contact provenance",
         "Gmail/CRM/AutoGTM account dedupe state",
         "visible score components and qualification reason",
-        "recommended language and outreach angle"
+        "recommended language and outreach angle",
+        "canonical business identity and official source URL/date",
+        "exact public business contact and source; recipient type/country flag",
+        "website state enum, final URL, status evidence, two-modality check and <=24h timestamp",
+        "one concrete observed opportunity and one matched Vinterro Digital service",
+        "PageSpeed/Lighthouse test URL/device/date/data type and limitations",
+        "no unsupported agency outcome claims",
+        "Gmail INBOX/SENT search pagination and full-thread dedupe; CRM/AutoGTM result",
+        "bounce/opt-out/suppression/active-thread status",
+        "score components and hard-gate decision",
+        "complete evidence handoff packet and independent QA"
       ],
       "academic_queries": [
         "sales intelligence B2B prospect qualification entity resolution data quality lead scoring peer reviewed",
@@ -13995,7 +14067,7 @@
     "table": "public.ercan_os_agent_expertise_profiles",
     "verified_live_count": 118,
     "verified_at": "2026-12-12",
-    "verification": "Live registry/profile reconciled; Drag&Drop Outreach 2026 EDPB Version 2.0 and consolidated ePrivacy Article13 source refresh persisted. Behavioral QA remains pending."
+    "verification": "Live registry/profile reconciled; current Vinterro Digital offer, public website evidence, Google/PageSpeed/WCAG/RFC and recipient compliance sources added. Gmail label/search coverage remains NOT_VERIFIED; behavioral QA pending."
   },
   "academic_evidence": {
     "enabled": true,
