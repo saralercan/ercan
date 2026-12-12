@@ -123,8 +123,8 @@
       "stable_id": null,
       "portable_profile_id": 113,
       "observed_learning_state": "CURRENT",
-      "verified_learning_records": 5,
-      "registered_sources": 20,
+      "verified_learning_records": 6,
+      "registered_sources": 23,
       "minimum_independent_sources": 3,
       "refresh_hours": 168,
       "focus": [
@@ -151,12 +151,12 @@
       "training_status": "SOURCE_REFRESHED",
       "behavioral_test_status": "NOT_RUN",
       "independent_qa_status": "NOT_RUN",
-      "last_learning_at": "2026-12-12T12:07:02Z",
+      "last_learning_at": "2026-12-12T12:19:53Z",
       "evidence_refs": [
-        "docs/research/agent-learning/DRAGDROP_OUTREACH_REFRESH_2026-12-12.md",
-        "docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html",
+        "docs/research/agent-learning/DRAGDROP_OUTREACH_COMPLIANCE_REFRESH_2026-12-12.md",
         ".agents/skills/dragdrop-outreach-intro/SKILL.md",
-        "docs/evals/DRAGDROP_OUTREACH_REGRESSION.md"
+        "docs/evals/DRAGDROP_OUTREACH_REGRESSION.md",
+        "docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html"
       ]
     },
     {
