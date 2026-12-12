@@ -32,6 +32,11 @@ require(agent.get("id") == 118 and agent.get("version") == "1.1.0" and agent.get
 require(agent.get("expertise_state") == "STRUCTURALLY_READY" and agent.get("behavioral_status") == "NOT_RUN", "structural readiness is not misrepresented as behavioral mastery")
 require(agent.get("tools") == ["web", "github_research", "knowledge", "content", "analytics", "project_orchestration"], "manifest lists only tools actually registered for this agent")
 require("instagram_api" not in agent.get("tools", []), "no unimplemented Instagram API tool is advertised")
+expertise = agent.get("expertise_profile", {})
+login_default = expertise.get("new_integration_default", "")
+require("Instagram Login" in login_default and "Page-linked Facebook Login" in login_default and "Unified Login" not in login_default, "default login flow uses verified Meta paths and excludes unverified Unified Login")
+require(agent.get("source_freshness_status") == "CURRENT", "Instagram authority sources are current")
+
 permissions = agent.get("permissions", {})
 require(permissions.get("can_auto_publish") is False and permissions.get("can_auto_send_dm") is False, "automatic publishing and DM sending remain disabled")
 require("explicit_user_approval" in permissions.get("dm_send", "") and "current_message_window" in permissions.get("dm_send", ""), "DM requires explicit approval and current-window preflight")
