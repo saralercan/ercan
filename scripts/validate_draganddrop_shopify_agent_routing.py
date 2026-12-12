@@ -87,6 +87,7 @@ def main():
     req(len(plugin_hits)==1,"plugin manifest must contain exactly one specialist",fail)
     runtime_router=read("supabase/functions/ercan-os-api/index.ts",fail)
     req("agents: ['Drag&Drop Shopify Permanent Specialist','Shopify Agent','Shopify Theme Developer','E-commerce Expert Agent']" in runtime_router,"live API router dispatches Drag&Drop Shopify specialist",fail)
+    req("const dragDropCommand = /(?:^|\\\\s)\\\\/(?:draganddrop|shopify)(?=$|[\\\\s,;])/i.test(String(task || ''))" in runtime_router,"/shopify command resolves the Drag&Drop project before specialist scope filtering",fail)
     req("if (candidate.project_id && candidate.project_id !== project?.id) return" in runtime_router,"live API router enforces selected-project scope for project-bound specialists",fail)
     wf=read(".github/workflows/vinterro-global-codex-install.yml",fail)
     req("scripts/validate_draganddrop_shopify_agent_routing.py" in wf,"workflow validator not referenced",fail)
