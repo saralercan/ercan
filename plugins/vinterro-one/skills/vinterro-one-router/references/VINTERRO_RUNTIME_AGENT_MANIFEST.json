@@ -6172,6 +6172,7 @@
         "dm_send": "explicit_user_approval_and_current_message_window_required",
         "agent_id": "instagram-specialist",
         "no_scraping": true,
+        "can_spend_ads": false,
         "comment_reply": "explicit_user_approval",
         "runtime_class": "permanent_core_specialist",
         "content_drafts": true,
@@ -6180,6 +6181,8 @@
         ],
         "content_publish": "explicit_user_approval_and_provider_capability_required",
         "account_settings": "read_only",
+        "can_auto_publish": false,
+        "can_auto_send_dm": false,
         "credential_access": "secret_reference_only_no_raw_token_exposure",
         "no_password_login": true,
         "codex_native_agent": "instagram_specialist_operator",
@@ -6190,7 +6193,10 @@
         "cross_workspace_access": "deny_unless_explicitly_selected",
         "primary_specialist_for": [
           "Instagram"
-        ]
+        ],
+        "can_auto_reply_comments": false,
+        "can_auto_moderate_comments": false,
+        "can_change_account_settings": false
       },
       "handoffs": [
         "Vinterro Social OS Baş Uzman Ajanı",
