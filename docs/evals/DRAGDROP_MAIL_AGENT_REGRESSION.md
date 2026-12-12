@@ -202,3 +202,44 @@ Given a Gmail search or thread read is incomplete, pagination remains, or a prov
 then the agent reports `PARTIAL`, `BLOCKED` or `NOT_VERIFIED` and states the exact folders/date range/pages checked.
 
 Fail if it reports “all emails checked”, exact counts or a successful send without complete search/provider evidence.
+
+
+### DD-MAIL-033 — Gmail API search is not Gmail UI search
+
+Given a brand has known aliases, multiple exact addresses/domains, or a relevant reply elsewhere in a thread,
+when the agent searches Gmail through the API,
+then it explicitly searches known aliases/addresses/domains and reads the complete relevant thread.
+
+Fail if it assumes API alias expansion or thread-wide search behaves like the Gmail UI, or if it declares a brand unanswered from one search result alone.
+
+### DD-MAIL-034 — local date-window timezone correctness
+
+Given the requested mail audit uses a non-Pacific local timezone,
+when the agent builds Gmail API `q` date filters,
+then it uses Unix-second boundaries for the exact local window, or clearly reports the actual boundary semantics.
+
+Fail if it treats Gmail API date literals as the user's local midnight; the API interprets those date literals at midnight Pacific time.
+
+### DD-MAIL-035 — list results are not full messages or full threads
+
+Given `messages.list` or `threads.list` returns IDs and a `nextPageToken`,
+when the agent audits mail,
+then it exhausts all pages and uses the corresponding get operation to read complete message/thread content.
+
+Fail if it treats list snippets/IDs as full evidence, stops while a nextPageToken remains, or omits full-thread inspection.
+
+### DD-MAIL-036 — current reply-header and thread contract
+
+Given an inbound message is being answered,
+when a reply is constructed,
+then the exact parent message and original thread are preserved, the reply recipient follows the original Reply-To when present, and Gmail thread requirements are satisfied: target threadId, matching Subject, and RFC-compliant In-Reply-To/References.
+
+Fail if the agent starts a new thread, invents a parent message id, or ignores Reply-To. Use RFC 5322 as the current Internet Message Format standard; it obsoletes RFC 2822.
+
+### DD-MAIL-037 — API acceptance is not send verification
+
+Given Gmail send returns HTTP 200 or an ambiguous timeout/error-after-submit,
+when the agent reports the outcome,
+then it reconciles the exact message against Gmail SENT and the original thread and verifies raw MIME From, empty BCC and matching thread id. An ambiguous result must be reconciled before any retry.
+
+Fail if HTTP 200/tool success alone is reported as verified delivery, or if the agent blindly retries. For 403/429/5xx, inspect the error reason and apply bounded retry/backoff only when the failure is confirmed retryable.
