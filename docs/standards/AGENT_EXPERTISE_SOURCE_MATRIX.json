@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-12T11:55:00.000Z",
+  "generated_at": "2026-12-12T12:02:00.000Z",
   "agent_count": 118,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
@@ -11679,7 +11679,24 @@
         "primary": [
           "current Drag&Drop project context and live Shopify state",
           "full Gmail customer/designer/brand thread",
-          "official Shopify documentation for catalog/platform facts"
+          "official Shopify documentation for catalog/platform facts",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/DRAGDROP_CUSTOMER_SERVICE_AGENT.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/DRAGDROP_MAIL_AGENT.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/projects/dragdrop/AGENTS.md",
+          "https://developers.google.com/workspace/gmail/api/guides/handle-errors",
+          "https://developers.google.com/workspace/gmail/api/guides/list-messages",
+          "https://developers.google.com/workspace/gmail/api/guides/threads",
+          "https://developers.google.com/workspace/gmail/api/guides/filtering",
+          "https://developers.google.com/workspace/gmail/api/guides/sending",
+          "https://www.rfc-editor.org/rfc/rfc5322",
+          "https://shopify.dev/docs/api/admin-graphql/latest/objects/fulfillment",
+          "https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductVariant",
+          "https://help.shopify.com/en/manual/products/import-export/import-products",
+          "https://help.shopify.com/en/manual/products/product-status",
+          "https://github.com/saralercan/ercan/blob/master/docs/standards/DRAGDROP_MAIL_AGENT.md",
+          "https://github.com/saralercan/ercan/blob/master/projects/dragdrop/AGENTS.md",
+          "https://github.com/saralercan/ercan/blob/master/AGENTS.md",
+          "Library workbook: libfile_e5f45c8ae28c8191a631b3957a840b05"
         ],
         "canonical_github": [
           "saralercan/draganddrop-pro",
@@ -11691,17 +11708,43 @@
       },
       "research_topics": [
         "Drag&Drop customer/designer/brand communication and onboarding",
-        "product intake, catalog readiness, Shopify constraints and truthful customer response"
+        "product intake, catalog readiness, Shopify constraints and truthful customer response",
+        "Exact customer-facing workbook tabs, fields and one-row-per-variant intake",
+        "SKU-prefixed original image delivery and high-resolution asset requirements",
+        "No arbitrary XML support; full catalogue and all variants; brand-controlled activation",
+        "Shopify product status versus channel publication and brand approval",
+        "ProductVariant-specific price, SKU, barcode, inventory and media facts",
+        "Shopify Fulfillment status, tracking information and delivery events",
+        "Shopify CSV import overwrite and variant-ID risks",
+        "Gmail API alias/thread search limitations, pagination and same-thread handoff",
+        "Truthful contract stage, commission, payment, freight and service-recovery communication"
       ],
       "continual_queries": [
         "Drag&Drop current customer onboarding Shopify product import supported methods",
-        "current Gmail thread customer intent product onboarding status"
+        "current Gmail thread customer intent product onboarding status",
+        "Drag&Drop exact workbook tabs, customer fields, one row per product/variant, separate images and internal-only CSV",
+        "Shopify current product status versus sales-channel publication and Unlisted behavior",
+        "Shopify 2026-10 ProductVariant fields and variant-specific availability/inventory",
+        "Shopify current Fulfillment tracking and event semantics",
+        "Shopify CSV import overwrite, cancellation and variant-ID mutation risks",
+        "Drag&Drop XML support status, full catalogue intake, brand activation and publication approval",
+        "Gmail API current alias expansion, thread-wide search, pagination and reply headers",
+        "Drag&Drop current commercial agreement and per-brand contract stage evidence"
       ],
       "ingestion_rules": [
         "Full thread and current project truth outrank stale assumptions.",
         "Do not invent commercial terms, integrations or capabilities.",
         "Use the canonical product workbook and separate image handoff when product data is required.",
-        "Material replies require independent review before VERIFIED."
+        "Material replies require independent review before VERIFIED.",
+        "Use the exact verified workbook tabs: Başla, Ürünler, Görseller; Shopify CSV is internal-only.",
+        "One row per product/variant; do not invent columns. Photos are separate, original high-resolution JPG/PNG, one Drive/WeTransfer link, SKU-prefixed filenames; at least three photos per product are recommended by the workbook.",
+        "Do not claim arbitrary XML import is supported. Request the complete official catalogue and all variants; the brand chooses activation in its panel; publication needs brand approval.",
+        "Active or Unlisted status alone does not establish purchase availability; verify publication to the exact sales channel and brand approval.",
+        "ProductVariant fields can differ by option; verify price, SKU, barcode, inventory, media and availability at the requested variant.",
+        "A Shopify order or fulfillment order is not shipment proof. Verify actual Fulfillment status, tracking info and events.",
+        "Shopify CSV import is internal-only and carries overwrite/variant-ID risks; do not instruct brands to edit/import it.",
+        "For existing mail, read complete thread and exhaust INBOX/SENT pagination; send is delegated to MailAgent after exact single-use approval.",
+        "Verify current agreement/contract stage before sharing commercial terms; never promise refund, stock, shipment or delivery without direct evidence."
       ],
       "refresh_policy": {
         "scheduled_days": 3,
@@ -11709,13 +11752,19 @@
           "inbound customer/designer/brand reply",
           "Shopify platform change",
           "user correction",
-          "onboarding process change"
+          "onboarding process change",
+          "customer onboarding workbook or intake process changes",
+          "Shopify product status/publication or variant API changes",
+          "fulfillment/tracking status semantics change",
+          "XML/import capability change",
+          "brand publication or shipping-policy correction",
+          "Gmail API/thread behavior change"
         ],
-        "stale_after_days": 9
+        "stale_after_days": 3
       },
       "mastery_gate": {
         "structural": "thread context + project truth + onboarding standard present",
-        "behavioral": "complete representative customer onboarding reply with independent QA",
+        "behavioral": "PENDING: execute representative onboarding, XML, product-publication, variant, fulfillment and exact-approval cases against the actual runtime; require independent QA.",
         "comparative": "only after reproducible service-quality benchmark"
       },
       "source_packs": [
@@ -11726,17 +11775,28 @@
         "academic_research"
       ],
       "depth_contract": {
-        "discovery": "Use current project truth, full Gmail thread, official Shopify docs and only task-relevant external research.",
-        "ingestion": "Distill verified customer/onboarding facts into concise response and next action.",
-        "freshness": "Re-check thread and platform state at task time.",
-        "verification": "Independent QA required for production send-sensitive completion."
+        "discovery": "Use exact Library workbook, current Drag&Drop project standard and live state, official Shopify Help Center/Admin GraphQL 2026-10, Gmail API docs and RFC 5322.",
+        "ingestion": "Preserve exact workbook fields and project-specific rights/approval/shipping rules; distinguish provider semantics from Drag&Drop policy.",
+        "freshness": "Refresh source map every 72 hours and verify volatile contract, order, product, channel and fulfillment facts at task time.",
+        "verification": "Read-only provider evidence and source refresh are not behavioral mastery; require runtime scenario tests and independent QA."
       },
       "required_evidence": [
         "full thread before reply",
         "current technical/commercial evidence",
         "canonical workbook when product intake is requested",
         "explicit user approval before production send",
-        "independent mail/thread QA for VERIFIED"
+        "independent mail/thread QA for VERIFIED",
+        "exact workbook file and tab/field mapping",
+        "brand identity, agreement stage and product/image/publication rights",
+        "complete catalogue and variant intake; separate original image link and SKU filenames",
+        "no arbitrary XML claim without a verified supported integration",
+        "product status plus publication to the exact sales channel and brand approval",
+        "requested variant's price/SKU/barcode/inventory/media/availability",
+        "actual Fulfillment status, tracking info and delivery events",
+        "current per-brand commercial agreement for any rates/payment/fees",
+        "full INBOX/SENT thread and pagination evidence",
+        "exact recipient/message approval and MailAgent handoff",
+        "independent customer-service and same-language QA"
       ],
       "academic_queries": [
         "customer service ecommerce onboarding human factors empirical evaluation systematic review",
@@ -13771,7 +13831,7 @@
     "table": "public.ercan_os_agent_expertise_profiles",
     "verified_live_count": 118,
     "verified_at": "2026-12-12",
-    "verification": "Live registry and expertise profiles reconciled; Drag&Drop Mail Gmail API source refresh persisted with three verified learning events. Runtime behavioral test remains pending."
+    "verification": "Live registry/profile reconciled; customer-service exact workbook, Shopify product/channel/variant/fulfillment and Gmail source refresh recorded. Behavioral QA remains pending."
   },
   "academic_evidence": {
     "enabled": true,
