@@ -61,14 +61,14 @@ Read-only Gmail connector checks:
 
 ## Persisted learning
 
-Five verified learning events were recorded:
+Six verified learning events are now recorded in the live control plane:
 1. `canonical_template_and_copy_limits`
 2. `gmail_dedupe_and_suppression_integrity`
 3. `turkey_iys_recipient_and_optout_compliance`
 4. `eu_eprivacy_gdpr_and_recent_case_law`
 5. `per_recipient_approval_and_test_preview`
 
-Fifteen new official/project source records were added. The agent now has 20 enabled authority sources and a 168-hour refresh interval. Live expertise health should report `CURRENT` freshness after source/event recomputation.
+The current live expertise health view reports 23 enabled authority sources, 6 verified learning events and a 48-hour refresh interval.
 
 ## Regression suite
 
