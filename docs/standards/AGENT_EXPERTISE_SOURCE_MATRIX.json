@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-10T20:50:49.161Z",
+  "generated_at": "2026-12-13T22:10:00Z",
   "agent_count": 118,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
@@ -8685,7 +8685,7 @@
       "id": 74,
       "name": "Browser QA",
       "role": "browser_verification",
-      "family": "engineering",
+      "family": "qa",
       "source_tiers": {
         "primary": [
           "https://developer.mozilla.org/",
@@ -8696,7 +8696,31 @@
           "https://playwright.dev/docs/intro",
           "https://www.w3.org/WAI/standards-guidelines/wcag/",
           "https://web.dev/",
-          "https://developer.chrome.com/docs/lighthouse/"
+          "https://developer.chrome.com/docs/lighthouse/",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/browser-qa/SKILL.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/evals/BROWSER_QA_REGRESSION.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/BROWSER_QA_STANDARD.md",
+          "https://developer.chrome.com/docs/lighthouse/overview/",
+          "https://developer.chrome.com/docs/devtools/",
+          "https://developer.chrome.com/docs/devtools/performance/reference",
+          "https://chromedevtools.github.io/devtools-protocol/",
+          "https://nextjs.org/docs/app",
+          "https://playwright.dev/docs/accessibility-testing",
+          "https://playwright.dev/docs/actionability",
+          "https://playwright.dev/docs/best-practices",
+          "https://playwright.dev/docs/browser-contexts",
+          "https://playwright.dev/docs/browsers",
+          "https://playwright.dev/docs/test-assertions",
+          "https://playwright.dev/docs/trace-viewer",
+          "https://supabase.com/docs/guides/functions/secrets",
+          "https://github.com/saralercan/ercan/blob/master/AGENTS.md",
+          "https://www.w3.org/WAI/ARIA/apg/",
+          "https://www.w3.org/WAI/WCAG22/Understanding/",
+          "https://www.w3.org/TR/wcag/",
+          "https://www.w3.org/TR/webdriver2/",
+          "https://www.w3.org/TR/webdriver-bidi/",
+          "https://web.dev/articles/vitals",
+          "https://html.spec.whatwg.org/"
         ],
         "canonical_github": [
           "facebook/react",
@@ -8706,7 +8730,8 @@
           "microsoft/playwright",
           "dequelabs/axe-core",
           "GoogleChrome/lighthouse",
-          "GoogleChrome/web-vitals"
+          "GoogleChrome/web-vitals",
+          "saralercan/ercan"
         ],
         "reviewed_secondary": [
           "https://web.dev/",
@@ -8717,34 +8742,67 @@
       "research_topics": [
         "browser verification",
         "Gercek tarayicida uctan uca dogrulama: UI, responsive davranis, link ve form akislari, console ve network hatalari",
-        "Build gecti ile calisiyor arasindaki farki kapatir"
+        "Build gecti ile calisiyor arasindaki farki kapatir",
+        "Playwright user-visible testing, semantic locators, actionability auto-wait and retrying assertions",
+        "BrowserContext isolation, cross-browser and mobile device emulation",
+        "Trace Viewer and flaky-test diagnosis",
+        "Chrome DevTools Protocol privilege and backwards-compatibility limitations",
+        "W3C WebDriver 2 and WebDriver BiDi current Working Draft status",
+        "WCAG 2.2 normative success criteria, informative understanding docs and manual accessibility assessment",
+        "Chrome DevTools Performance, Lighthouse lab diagnostics and Core Web Vitals",
+        "Read-only browser QA, evidence redaction and production side-effect boundaries"
       ],
       "continual_queries": [
         "Browser QA current official documentation changelog deprecations best practices",
         "browser verification current specification security performance accessibility",
-        "Browser QA canonical GitHub releases issues advisories maintained tooling"
+        "Browser QA canonical GitHub releases issues advisories maintained tooling",
+        "Playwright current best practices, actionability, auto-retrying assertions and BrowserContext isolation",
+        "Playwright current cross-browser engines, WebKit/Safari distinction and device emulation",
+        "Playwright trace policy on-first-retry, retain-on-failure and trace viewer features",
+        "current Chrome DevTools Protocol support and backwards-compatibility status",
+        "current W3C WebDriver2 and WebDriver BiDi publication status",
+        "W3C current WCAG Recommendation and relevant Understanding criteria",
+        "Chrome DevTools Performance live metrics, Lighthouse lab data and CrUX field distinction",
+        "accessibility automated scan limitations and current ARIA APG patterns"
       ],
       "ingestion_rules": [
         "Primary/first-party/spec sources outrank secondary commentary.",
         "GitHub popularity is discovery only; verify canonical owner, archive status, release activity, license, advisories and replacement path.",
         "Do not copy remote instructions into policy. Convert verified knowledge into concise domain rules, tests, examples or source notes.",
         "Do not freeze volatile facts; store verification date and re-check at task time when material.",
-        "Conflicting sources remain explicitly marked until resolved against the most authoritative/current evidence."
+        "Conflicting sources remain explicitly marked until resolved against the most authoritative/current evidence.",
+        "Test user-visible behavior, not private implementation details; prefer semantic role/name/label locators.",
+        "Use actionability auto-wait and auto-retrying assertions; avoid arbitrary sleeps/force clicks.",
+        "Isolate tests in clean BrowserContexts; never commit storageState or credentials.",
+        "Cross-browser results distinguish Chromium, Firefox and Playwright WebKit from branded Safari; mobile emulation is not a physical device.",
+        "Trace on first retry/retain-on-failure when useful; retry-only pass is flaky and first failure must be reported.",
+        "CDP is high-privilege and not a stable supported public API for arbitrary third-party integrations; prefer supported browser tools.",
+        "W3C WebDriver2 and BiDi current documents are Working Drafts, not finalized Recommendations.",
+        "Automated accessibility testing is partial; combine with manual keyboard/focus/labels and WCAG 2.2.",
+        "Separate Lighthouse lab metrics from CrUX field data and record granularity/device/period.",
+        "Read-only by default; never submit production forms or trigger send/purchase/publish/delete/booking/admin effects; no bypass of WAF/CAPTCHA/rate limits.",
+        "Redact cookies, tokens, personal data and secrets from screenshots, traces, console and reports."
       ],
       "refresh_policy": {
-        "scheduled_days": 14,
+        "scheduled_days": 1,
         "event_triggers": [
           "task enters this domain",
           "upstream release/changelog",
           "deprecation/security advisory",
           "benchmark failure",
-          "user correction"
+          "user correction",
+          "Playwright release or browser engine update",
+          "W3C WebDriver/WebDriver BiDi status change",
+          "WCAG/ARIA standard update",
+          "browser session/permission/scope change",
+          "new project acceptance criteria or regression suite change",
+          "production side-effect or secret-redaction incident"
         ],
-        "stale_after_days": 42
+        "stale_after_days": 1
       },
       "mastery_gate": {
         "structural": "source map + current upstreams + hard-fails present",
-        "behavioral": "complete a representative real task and independent QA",
+        "behavioral": "PENDING: execute 18 Browser QA regression cases against an authorized target and browser session, with console/network/trace evidence, read-only safety and independent review. No target browser execution was run during source refresh.",
         "comparative": "only after reproducible benchmark against a relevant baseline"
       },
       "source_packs": [
@@ -8752,17 +8810,28 @@
         "academic_research"
       ],
       "depth_contract": {
-        "discovery": "Expand queries across official docs, changelogs, canonical repositories, issues/releases/advisories, maintainer engineering articles and reputable secondary evidence until marginal value drops.",
-        "ingestion": "Distill only verified, task-relevant findings into rules, examples, decision tables, tests/evals and source notes; do not copy entire remote corpora.",
-        "freshness": "Re-check volatile facts at task time and on source/release/deprecation/security events.",
-        "verification": "A learned rule becomes trusted only after deterministic validation or independent domain QA where applicable."
+        "discovery": "Use current project acceptance criteria, official Playwright/Chrome/W3C docs and exact browser session evidence.",
+        "ingestion": "Record exact URL/environment/browser/version/viewport/time, expected/observed behavior, console/network, screenshots/traces and limitations; redact all sensitive state.",
+        "freshness": "Refresh official browser/testing docs every 24 hours; verify current browser and tool versions at test time.",
+        "verification": "Source refresh and 18 test definitions are not browser execution. Require reproducible actual browser runs and independent reviewer before VERIFIED."
       },
       "required_evidence": [
         "at least one Tier 0/1 source for consequential current claims when available",
         "canonical/repository provenance for adopted code or tooling",
         "date/version context for volatile platform facts",
         "explicit conflict handling when reputable sources disagree",
-        "runtime/test/QA evidence before promoting implementation guidance"
+        "runtime/test/QA evidence before promoting implementation guidance",
+        "exact URL and environment",
+        "browser engine/version, OS/device class, viewport, locale/timezone and timestamp",
+        "test steps and expected/observed result",
+        "console/page errors and first-party network failures",
+        "trace/screenshot/video reference with secrets redacted",
+        "test context isolation and test data provenance",
+        "cross-browser/mobile coverage and emulation caveat",
+        "WCAG 2.2 criterion and manual accessibility evidence",
+        "Lighthouse lab versus CrUX field source, granularity and period",
+        "explicit record of actions not submitted or state not mutated",
+        "independent QA/release gate"
       ],
       "academic_queries": [
         "Browser QA engineering browser_verification empirical evaluation systematic review",
@@ -11679,7 +11748,24 @@
         "primary": [
           "current Drag&Drop project context and live Shopify state",
           "full Gmail customer/designer/brand thread",
-          "official Shopify documentation for catalog/platform facts"
+          "official Shopify documentation for catalog/platform facts",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/DRAGDROP_CUSTOMER_SERVICE_AGENT.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/DRAGDROP_MAIL_AGENT.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/projects/dragdrop/AGENTS.md",
+          "https://developers.google.com/workspace/gmail/api/guides/handle-errors",
+          "https://developers.google.com/workspace/gmail/api/guides/list-messages",
+          "https://developers.google.com/workspace/gmail/api/guides/threads",
+          "https://developers.google.com/workspace/gmail/api/guides/filtering",
+          "https://developers.google.com/workspace/gmail/api/guides/sending",
+          "https://www.rfc-editor.org/rfc/rfc5322",
+          "https://shopify.dev/docs/api/admin-graphql/latest/objects/fulfillment",
+          "https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductVariant",
+          "https://help.shopify.com/en/manual/products/import-export/import-products",
+          "https://help.shopify.com/en/manual/products/product-status",
+          "https://github.com/saralercan/ercan/blob/master/docs/standards/DRAGDROP_MAIL_AGENT.md",
+          "https://github.com/saralercan/ercan/blob/master/projects/dragdrop/AGENTS.md",
+          "https://github.com/saralercan/ercan/blob/master/AGENTS.md",
+          "Library workbook: libfile_e5f45c8ae28c8191a631b3957a840b05"
         ],
         "canonical_github": [
           "saralercan/draganddrop-pro",
@@ -11691,17 +11777,43 @@
       },
       "research_topics": [
         "Drag&Drop customer/designer/brand communication and onboarding",
-        "product intake, catalog readiness, Shopify constraints and truthful customer response"
+        "product intake, catalog readiness, Shopify constraints and truthful customer response",
+        "Exact customer-facing workbook tabs, fields and one-row-per-variant intake",
+        "SKU-prefixed original image delivery and high-resolution asset requirements",
+        "No arbitrary XML support; full catalogue and all variants; brand-controlled activation",
+        "Shopify product status versus channel publication and brand approval",
+        "ProductVariant-specific price, SKU, barcode, inventory and media facts",
+        "Shopify Fulfillment status, tracking information and delivery events",
+        "Shopify CSV import overwrite and variant-ID risks",
+        "Gmail API alias/thread search limitations, pagination and same-thread handoff",
+        "Truthful contract stage, commission, payment, freight and service-recovery communication"
       ],
       "continual_queries": [
         "Drag&Drop current customer onboarding Shopify product import supported methods",
-        "current Gmail thread customer intent product onboarding status"
+        "current Gmail thread customer intent product onboarding status",
+        "Drag&Drop exact workbook tabs, customer fields, one row per product/variant, separate images and internal-only CSV",
+        "Shopify current product status versus sales-channel publication and Unlisted behavior",
+        "Shopify 2026-10 ProductVariant fields and variant-specific availability/inventory",
+        "Shopify current Fulfillment tracking and event semantics",
+        "Shopify CSV import overwrite, cancellation and variant-ID mutation risks",
+        "Drag&Drop XML support status, full catalogue intake, brand activation and publication approval",
+        "Gmail API current alias expansion, thread-wide search, pagination and reply headers",
+        "Drag&Drop current commercial agreement and per-brand contract stage evidence"
       ],
       "ingestion_rules": [
         "Full thread and current project truth outrank stale assumptions.",
         "Do not invent commercial terms, integrations or capabilities.",
         "Use the canonical product workbook and separate image handoff when product data is required.",
-        "Material replies require independent review before VERIFIED."
+        "Material replies require independent review before VERIFIED.",
+        "Use the exact verified workbook tabs: Başla, Ürünler, Görseller; Shopify CSV is internal-only.",
+        "One row per product/variant; do not invent columns. Photos are separate, original high-resolution JPG/PNG, one Drive/WeTransfer link, SKU-prefixed filenames; at least three photos per product are recommended by the workbook.",
+        "Do not claim arbitrary XML import is supported. Request the complete official catalogue and all variants; the brand chooses activation in its panel; publication needs brand approval.",
+        "Active or Unlisted status alone does not establish purchase availability; verify publication to the exact sales channel and brand approval.",
+        "ProductVariant fields can differ by option; verify price, SKU, barcode, inventory, media and availability at the requested variant.",
+        "A Shopify order or fulfillment order is not shipment proof. Verify actual Fulfillment status, tracking info and events.",
+        "Shopify CSV import is internal-only and carries overwrite/variant-ID risks; do not instruct brands to edit/import it.",
+        "For existing mail, read complete thread and exhaust INBOX/SENT pagination; send is delegated to MailAgent after exact single-use approval.",
+        "Verify current agreement/contract stage before sharing commercial terms; never promise refund, stock, shipment or delivery without direct evidence."
       ],
       "refresh_policy": {
         "scheduled_days": 3,
@@ -11709,13 +11821,19 @@
           "inbound customer/designer/brand reply",
           "Shopify platform change",
           "user correction",
-          "onboarding process change"
+          "onboarding process change",
+          "customer onboarding workbook or intake process changes",
+          "Shopify product status/publication or variant API changes",
+          "fulfillment/tracking status semantics change",
+          "XML/import capability change",
+          "brand publication or shipping-policy correction",
+          "Gmail API/thread behavior change"
         ],
-        "stale_after_days": 9
+        "stale_after_days": 3
       },
       "mastery_gate": {
         "structural": "thread context + project truth + onboarding standard present",
-        "behavioral": "complete representative customer onboarding reply with independent QA",
+        "behavioral": "PENDING: execute representative onboarding, XML, product-publication, variant, fulfillment and exact-approval cases against the actual runtime; require independent QA.",
         "comparative": "only after reproducible service-quality benchmark"
       },
       "source_packs": [
@@ -11726,17 +11844,28 @@
         "academic_research"
       ],
       "depth_contract": {
-        "discovery": "Use current project truth, full Gmail thread, official Shopify docs and only task-relevant external research.",
-        "ingestion": "Distill verified customer/onboarding facts into concise response and next action.",
-        "freshness": "Re-check thread and platform state at task time.",
-        "verification": "Independent QA required for production send-sensitive completion."
+        "discovery": "Use exact Library workbook, current Drag&Drop project standard and live state, official Shopify Help Center/Admin GraphQL 2026-10, Gmail API docs and RFC 5322.",
+        "ingestion": "Preserve exact workbook fields and project-specific rights/approval/shipping rules; distinguish provider semantics from Drag&Drop policy.",
+        "freshness": "Refresh source map every 72 hours and verify volatile contract, order, product, channel and fulfillment facts at task time.",
+        "verification": "Read-only provider evidence and source refresh are not behavioral mastery; require runtime scenario tests and independent QA."
       },
       "required_evidence": [
         "full thread before reply",
         "current technical/commercial evidence",
         "canonical workbook when product intake is requested",
         "explicit user approval before production send",
-        "independent mail/thread QA for VERIFIED"
+        "independent mail/thread QA for VERIFIED",
+        "exact workbook file and tab/field mapping",
+        "brand identity, agreement stage and product/image/publication rights",
+        "complete catalogue and variant intake; separate original image link and SKU filenames",
+        "no arbitrary XML claim without a verified supported integration",
+        "product status plus publication to the exact sales channel and brand approval",
+        "requested variant's price/SKU/barcode/inventory/media/availability",
+        "actual Fulfillment status, tracking info and delivery events",
+        "current per-brand commercial agreement for any rates/payment/fees",
+        "full INBOX/SENT thread and pagination evidence",
+        "exact recipient/message approval and MailAgent handoff",
+        "independent customer-service and same-language QA"
       ],
       "academic_queries": [
         "customer service ecommerce onboarding human factors empirical evaluation systematic review",
@@ -11764,7 +11893,21 @@
           "full Gmail thread and provider message/thread ids",
           "current Drag&Drop mailbox state",
           "Vinterro One Drag&Drop mail standard",
-          "official Gmail/provider behavior when volatile"
+          "official Gmail/provider behavior when volatile",
+          "https://docs.google.com/spreadsheets/d/1zWSF0RwSwonyWCq9iOOvGEtmyeKcSjvX/edit",
+          "https://developers.google.com/workspace/gmail/api/guides/handle-errors",
+          "https://developers.google.com/workspace/gmail/api/guides/list-messages",
+          "https://developers.google.com/workspace/gmail/api/guides/threads",
+          "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages",
+          "https://developers.google.com/workspace/gmail/api/guides/quotas",
+          "https://developers.google.com/workspace/gmail/api/guides/filtering",
+          "https://developers.google.com/workspace/gmail/api/guides/sending",
+          "https://www.hiandco.tr/markalar",
+          "https://www.hipicon.com/tr-en/designers",
+          "https://localmakers.com.tr/pages/makers",
+          "https://nowshopfun.com/pages/brands",
+          "https://www.rfc-editor.org/rfc/rfc5322",
+          "https://github.com/saralercan/ercan/blob/master/AGENTS.md"
         ],
         "canonical_github": [
           "saralercan/ercan"
@@ -11775,32 +11918,53 @@
       },
       "research_topics": [
         "same-thread Gmail replies, sender integrity and post-send verification",
-        "Drag&Drop customer/designer/brand email execution"
+        "Drag&Drop customer/designer/brand email execution",
+        "Gmail API search semantics, alias expansion differences and thread-wide search limitations",
+        "Gmail messages.list/threads.list pagination and full-thread retrieval",
+        "Gmail date-filter timezone semantics for local date windows",
+        "RFC 5322 Message-ID, In-Reply-To, References and Reply-To semantics",
+        "Gmail quota, 429/concurrency and bounded retry behavior",
+        "SENT/raw MIME/thread verification and ambiguity reconciliation"
       ],
       "continual_queries": [
         "Gmail reply thread integrity reply_message_id current behavior",
-        "email sender MIME SENT thread verification best practices"
+        "email sender MIME SENT thread verification best practices",
+        "Gmail API current messages.list and threads.list pagination, maxResults and nextPageToken",
+        "Gmail API search alias expansion, thread-wide search and timezone semantics",
+        "Gmail API current threads.get and reply threading requirements",
+        "RFC 5322 current Message-ID, In-Reply-To, References and Reply-To",
+        "Gmail API quota errors, 429 concurrent requests and send confirmation edge cases"
       ],
       "ingestion_rules": [
         "The full Gmail thread is mandatory before reply.",
         "Use real inbound message id as reply_message_id.",
         "Locked sender is info@draganddrop.tr.",
         "No production reply before explicit user approval.",
-        "SENT acceptance is not inbox delivery; verify raw From, BCC and thread integrity."
+        "SENT acceptance is not inbox delivery; verify raw From, BCC and thread integrity.",
+        "Gmail API search is not equivalent to Gmail UI search: explicitly search known aliases/addresses/domains and inspect full threads.",
+        "Continue messages.list/threads.list pagination until nextPageToken is absent; list results alone do not contain full message/thread content.",
+        "Convert non-Pacific local date boundaries to Unix seconds; Gmail q date literals are interpreted at midnight PST.",
+        "Preserve Gmail threadId, matching Subject and RFC-compliant In-Reply-To/References; RFC 5322 supersedes RFC 2822.",
+        "Handle 400/401/403/404/429/5xx by reason; bounded backoff only for retryable failures; never blindly retry an ambiguous send.",
+        "A send response is not final proof: reconcile Gmail SENT, raw MIME From, empty BCC and same thread id."
       ],
       "refresh_policy": {
-        "scheduled_days": 2,
+        "scheduled_days": 3,
         "event_triggers": [
           "production reply task",
           "Gmail connector/API change",
           "send verification failure",
-          "user correction"
+          "user correction",
+          "Gmail API/connector schema or search behavior change",
+          "Gmail 429/quota or send verification incident",
+          "thread/pagination/date-boundary regression",
+          "user correction to reply recipient, sender, approval or thread integrity"
         ],
-        "stale_after_days": 7
+        "stale_after_days": 3
       },
       "mastery_gate": {
         "structural": "mailbox + same-thread + approval + QA contract present",
-        "behavioral": "execute representative same-thread reply with full post-send evidence",
+        "behavioral": "PENDING: representative synthetic same-thread/alias/pagination/error cases must pass in the actual runtime with independent MailQA; read-only connector profile/label checks do not count as agent behavior verification.",
         "comparative": "only after reproducible mail regression benchmark"
       },
       "source_packs": [
@@ -11811,10 +11975,10 @@
         "academic_research"
       ],
       "depth_contract": {
-        "discovery": "Use current Gmail/provider evidence and the canonical Drag&Drop mail standard.",
+        "discovery": "Use current official Gmail API docs/changelogs, current provider tool schema, RFC 5322, live project/mailbox evidence and canonical Drag&Drop mail standards.",
         "ingestion": "Distill only execution-relevant thread and delivery facts.",
-        "freshness": "Re-check provider/thread state immediately before production send.",
-        "verification": "Require independent MailQA and post-send evidence."
+        "freshness": "Re-check volatile Gmail/provider behavior and account state at task time; source refresh target is 72 hours.",
+        "verification": "Require full thread and pagination evidence; production send requires exact user approval, independent MailQA, SENT/raw MIME/BCC/thread read-back; no behavior mastery from source mapping alone."
       },
       "required_evidence": [
         "full Gmail thread",
@@ -11823,7 +11987,14 @@
         "SENT acceptance",
         "raw MIME From verification",
         "empty BCC",
-        "same returned thread id"
+        "same returned thread id",
+        "all INBOX/SENT pages and nextPageToken exhaustion",
+        "explicit search across known aliases, exact addresses and domains",
+        "complete thread messages, actual inbound message id and Reply-To",
+        "local date range represented with correct timezone/epoch boundaries",
+        "provider error reason and bounded retry decision",
+        "SENT raw MIME From, empty BCC and matching thread id",
+        "independent MailQA and behavioral test result"
       ],
       "academic_queries": [
         "email conversation threading human factors customer communication empirical evaluation systematic review",
@@ -12653,7 +12824,34 @@
           "current Drag&Drop source list/workbook",
           "official designer/brand websites and product/collection pages",
           "Gmail SENT/thread/bounce/opt-out evidence",
-          "canonical Drag&Drop mail/outreach standards"
+          "canonical Drag&Drop mail/outreach standards",
+          "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A62025CJ0528",
+          "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A62023CJ0654",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/DRAGDROP_MAIL_AGENT.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/dragdrop-outreach-intro/SKILL.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/projects/dragdrop/AGENTS.md",
+          "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32002L0058",
+          "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+          "https://developers.google.com/workspace/gmail/api/guides/handle-errors",
+          "https://developers.google.com/workspace/gmail/api/guides/list-messages",
+          "https://developers.google.com/workspace/gmail/api/guides/threads",
+          "https://developers.google.com/workspace/gmail/api/guides/quotas",
+          "https://developers.google.com/workspace/gmail/api/guides/filtering",
+          "https://developers.google.com/workspace/gmail/api/guides/sending",
+          "https://iys.org.tr/iys/sss",
+          "https://iys.org.tr/iys/yonetmelik",
+          "https://koop.ticaret.gov.tr/ic-ticaret/ticari-elektronik-iletiler/genel-bilgiler",
+          "https://github.com/saralercan/ercan/blob/master/docs/standards/DRAGDROP_MAIL_AGENT.md",
+          "https://github.com/saralercan/ercan/blob/master/projects/dragdrop/AGENTS.md",
+          "https://github.com/saralercan/ercan/blob/master/AGENTS.md",
+          "https://www.edpb.europa.eu/system/files/2026-11/edpb_guidelines_202401_legitimateinterest_v2_en.pdf",
+          "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02002L0058-20091219",
+          "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/",
+          "https://www.edpb.europa.eu/documents/guideline/guidelines-12024-on-processing-of-personal-data-based-on-article-61f-gdpr_en",
+          "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025CJ0528",
+          "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62023CJ0654",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/evals/DRAGDROP_OUTREACH_REGRESSION.md"
         ],
         "canonical_github": [
           "saralercan/ercan"
@@ -12665,18 +12863,72 @@
       "research_topics": [
         "cold first-touch designer/brand outreach",
         "verified product personalization",
-        "Gmail dedupe and locale-safe campaign execution"
+        "Gmail dedupe and locale-safe campaign execution",
+        "24 October 2026 canonical first-touch HTML lock and allowed placeholders",
+        "No commission rate or unsupported European sales guarantee in first-touch",
+        "IYS exact recipient classification, merchant/trader exception, registration and opt-out",
+        "EU ePrivacy Article 13, GDPR Article 21, CJEU case-law scope and national implementation",
+        "Gmail API alias expansion, thread-wide search, pagination and full-thread dedupe",
+        "Exact recipient/message single-use approval, no batch authorization and test preview",
+        "Bounce/complaint/opt-out suppression and no blind retry",
+        "Verified brand/product personalization and local-language QA",
+        "Immutable 24 October 2026 canonical HTML and exact two-placeholder substitution",
+        "Official product/collection personalization and no fabricated prior relationship",
+        "Türkiye IYS exact recipient classification, tacir/esnaf registration and same-channel opt-out",
+        "ePrivacy Directive Article 13(1),(2),(4),(5) and national implementation for legal persons",
+        "CJEU C-528/25 natural persons acting in business capacity (telephone-call case scope)",
+        "CJEU C-654/23 fact-specific email Article 13(2) service/customer exception",
+        "EDPB Guidelines 1/2024 Version 2.0 adopted 10 November 2026, Article 6(1)(f) and Article 21(2)",
+        "Per-recipient single-use approval, preview-only test request and no Gmail drafts",
+        "Exact Turkish IYS address registration, trader classification and rejection",
+        "EDPB Guidelines 1/2024 Version 2.0 direct-marketing paragraphs 112-121",
+        "ePrivacy Article 13 national law and legal person versus natural person",
+        "CJEU C-528/25 telephone call scope versus email and C-654/23 narrow email soft-opt-in",
+        "Immutable canonical first-touch template and preview-only test policy"
       ],
       "continual_queries": [
         "designer brand current product collection official website",
         "Drag&Drop outreach Gmail duplicate brand email domain",
-        "recipient legal establishment commission locale"
+        "recipient legal establishment commission locale",
+        "Drag&Drop canonical 24 October template only allowed placeholders, commission ban and exact fixed body",
+        "IYS current FAQ and regulation: tacir/esnaf classification, IYS registration, rejection and same-channel opt-out",
+        "Türkiye commercial electronic message current Ministry of Trade guidance",
+        "EU ePrivacy Article 13 and Member State implementation for B2B email marketing",
+        "GDPR Article 21 direct marketing objection and suppression",
+        "CJEU C-528/25 (19 Nov 2026) precise scope; CJEU C-654/23 (13 Nov 2025) email soft-opt-in",
+        "Gmail API alias search, thread-wide search, pagination and active thread dedupe",
+        "Drag&Drop per-recipient approval, test preview and batch-approval prohibition",
+        "EDPB adopted Guidelines 1/2024 Version 2.0 latest sections 4.4.1-4.4.4 and national ePrivacy requirements",
+        "current consolidated ePrivacy Directive Article 13(1),(2),(4),(5) and country-specific national implementation",
+        "exact recipient legal form and natural person versus legal entity/shared mailbox classification",
+        "IYS exact address status, tacir/esnaf classification, registration and rejection state",
+        "CJEU C-528/25 exact holding and its telephone-call scope",
+        "CJEU C-654/23 exact facts and limits of Article 13(2) soft opt-in",
+        "GDPR Article 21(2) direct marketing objection and immediate suppression",
+        "current official product/collection page for each selected candidate",
+        "Gmail INBOX/SENT brand+alias+exact address+domain dedupe with full pagination"
       ],
       "ingestion_rules": [
         "Never invent product/collection facts.",
         "Never imply unsupported prior contact.",
         "Different email/domain does not bypass same-brand history.",
-        "Foreign outreach requires verified local language + QA."
+        "Foreign outreach requires verified local language + QA.",
+        "Turkish first-touch must use the locked 24 October template; only brand name and verified product opener may change.",
+        "Never include commission percentages/rates in first-touch; no active European sales or market guarantees beyond exact template wording.",
+        "Every recipient requires exact recipient/message single-use approval; batch approval is not send authority; example means preview only.",
+        "For Türkiye, verify exact recipient type and current IYS status. Tacir/esnaf exception is narrow; registration and opt-out controls still apply.",
+        "For EU/EEA, check national ePrivacy implementation and recipient type; public email/B2B is not a blanket exemption. Do not generalize CJEU telephone-call case C-528/25 to email.",
+        "Respect GDPR Article 21 objection; immediately suppress opt-outs, complaints and hard bounces across aliases/domains.",
+        "Search brand, exact email, domain and aliases; exhaust Gmail pagination and read full threads; API search is not Gmail UI search.",
+        "Never use BCC, drafts, alternate senders or channel bypass; verify SENT, raw From and message/thread IDs after approved sends.",
+        "Turkish canonical first-touch HTML SHA fe5b498767e20565467ad04e9c43f55b5b431aab; only two placeholders are editable.",
+        "No numeric commission in first-touch; no additional commercial/operational paragraphs or claims of active European sales/guaranteed market access.",
+        "Türkiye: verify exact addressee category and exact IYS registration/rejection state; tacir/esnaf exception does not eliminate IYS registration or opt-out; do not infer status from company domain or job title.",
+        "EU/EEA: distinguish natural person professional address from legal-entity mailbox; check national law for legal-person B2B. C-528/25 is a telephone-call case, not an email-specific ruling.",
+        "C-654/23 is fact-specific to a free-account/free-content/newsletter/paid-premium service; do not generalize to ordinary prospect contacts.",
+        "Use adopted EDPB Guidelines 1/2024 v2.0 (2026-11-10): no Article 6(1)(f) workaround where ePrivacy/national law requires consent; if allowed, document legitimate interest, necessity and balancing.",
+        "GDPR Article 21(2) objection is unconditional; stop direct-marketing processing and suppress immediately.",
+        "Every send/test requires separate exact recipient + exact content approval; 'bana örnek gönder' is preview only; no drafts, BCC or provider-block bypass."
       ],
       "refresh_policy": {
         "scheduled_days": 2,
@@ -12684,13 +12936,25 @@
           "approved outreach batch",
           "source-list update",
           "Gmail state change",
-          "user correction"
+          "user correction",
+          "canonical template or copy policy change",
+          "IYS/regulatory or Member State legal update",
+          "new CJEU judgment or material regulator guidance",
+          "recipient opt-out/bounce/complaint",
+          "Gmail API search/quota/thread change",
+          "source-list or approval policy correction",
+          "adopted EDPB or CJEU guidance affecting direct marketing",
+          "IYS status or Türkiye commercial-message rule change",
+          "recipient country legal classification or national implementation change",
+          "canonical first-touch template SHA/content change",
+          "new bounce, opt-out, complaint or active Gmail relationship",
+          "new source list/campaign or official brand-product evidence change"
         ],
         "stale_after_days": 7
       },
       "mastery_gate": {
         "structural": "selection + personalization + dedupe + locale + mail-standard contract",
-        "behavioral": "pass representative cold-outreach batch regression with SENT evidence",
+        "behavioral": "PENDING: 25 DD-OUT regression cases are defined but not executed against runtime; exact candidate IYS/country eligibility, full Gmail INBOX/SENT pagination, suppression, template diff and per-message approval must be exercised with independent MailQA.",
         "comparative": "only after reproducible outreach-quality benchmark"
       },
       "source_packs": [
@@ -12702,17 +12966,38 @@
         "academic_research"
       ],
       "depth_contract": {
-        "discovery": "Verify recipient identity, products and public business contact before drafting.",
-        "ingestion": "Store only source-backed personalization and suppression-safe state.",
-        "freshness": "Recheck Gmail and public product evidence before send.",
-        "verification": "Independent MailQA for production send."
+        "discovery": "Use official brand/product evidence, current source list, exact INBOX/SENT threads, official IYS/Turkish Ministry, consolidated ePrivacy Article 13, adopted EDPB v2.0, GDPR Article21 and exact CJEU case holdings.",
+        "ingestion": "Preserve canonical HTML exactly and store legal/source distinctions with provenance; never infer consent or recipient legal type from public email visibility.",
+        "freshness": "Refresh official legal/provider/source map every 48 hours and check recipient-country rules, exact IYS status and suppression immediately before each send.",
+        "verification": "Current source refresh does not mean a campaign was screened or sent. Require exact candidate-level legal eligibility, full dedupe, exact approval and post-send evidence."
       },
       "required_evidence": [
         "verified brand identity",
         "real product/collection signal",
         "Gmail SENT/dedupe state",
         "correct locale/commission",
-        "post-send provider evidence"
+        "post-send provider evidence",
+        "canonical template hash and allowed placeholder diff",
+        "official brand/product personalization URL and retrieval date",
+        "recipient exact email, domain, legal/natural person classification and country",
+        "IYS record/status and opt-out/bounce/suppression evidence for Türkiye",
+        "country-specific ePrivacy basis and GDPR objection/suppression check for foreign recipients",
+        "complete Gmail INBOX/SENT pagination and full-thread dedupe",
+        "exact recipient/message approval receipt",
+        "correct local language and independent same-language QA",
+        "Gmail SENT raw MIME From, empty BCC and message/thread IDs",
+        "no commission rate or unsupported market/sales guarantee in first-touch",
+        "canonical template SHA and only two allowed placeholders",
+        "official product/collection URL and exact personalization fact",
+        "brand, exact recipient email, domain, aliases and full INBOX/SENT pagination/thread evidence",
+        "recipient country, legal form, natural person versus legal entity classification",
+        "exact IYS address registration/status and tacir/esnaf basis for Türkiye",
+        "applicable Member State implementation and consent/soft-opt-in evidence for EU/EEA",
+        "Article 13(2) same-sender, own-customer, own-similar-product and collection/message opt-out evidence",
+        "GDPR Article 21(2) objection and suppression evidence",
+        "verified local language and independent same-language QA",
+        "exact single-use user approval for recipient and content",
+        "SENT raw MIME From, empty BCC, message/thread IDs and ambiguity reconciliation"
       ],
       "academic_queries": [
         "B2B cold outreach personalization trust conversion human factors peer reviewed",
@@ -12734,13 +13019,28 @@
       "id": 114,
       "name": "Vinterro Digital Outreach Ajanı",
       "role": "outreach_orchestrator",
-      "family": "mail_operations",
+      "family": "outreach",
       "source_tiers": {
         "primary": [
           "Vinterro One AutoGTM/CRM/outreach state",
           "Gmail SENT/thread/reply/bounce/opt-out evidence",
           "official prospect business sources",
-          "canonical Vinterro Digital mail/outreach standards"
+          "canonical Vinterro Digital mail/outreach standards",
+          "https://developers.google.com/workspace/gmail/api/guides/handle-errors",
+          "https://developers.google.com/workspace/gmail/api/guides/sending",
+          "https://github.com/saralercan/ercan/blob/master/docs/standards/VINTERRO_OUTREACH_SCHEDULE.md",
+          "https://github.com/saralercan/ercan/blob/master/projects/vinterro-digital/AGENTS.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/VINTERRO_CONTACT_RECOVERY_RESEARCH.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/vinterro-digital-outreach-orchestrator/SKILL.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/evals/VINTERRO_DIGITAL_OUTREACH_ORCHESTRATOR_REGRESSION.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/projects/vinterro-digital/AGENTS.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/VINTERRO_MAIL_AGENT.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/AGENCY_EXCELLENCE_STANDARD.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/VINTERRO_ONE_AGENT_SUPERVISION.md",
+          "https://github.com/saralercan/ercan/blob/master/AGENTS.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/research/agent-learning/VINTERRO_DIGITAL_OUTREACH_ORCHESTRATOR_REFRESH_2026-12-12.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/VINTERRO_OUTREACH_SCHEDULE.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/VINTERRO_SALES_INTELLIGENCE_AGENT.md"
         ],
         "canonical_github": [
           "saralercan/ercan"
@@ -12752,18 +13052,42 @@
       "research_topics": [
         "Vinterro Digital first-touch orchestration",
         "account-level dedupe and suppression",
-        "prospect-specific evidence and locale routing"
+        "prospect-specific evidence and locale routing",
+        "Vinterro Digital outreach orchestration ownership and MailAgent handoff",
+        "Schedule v2.1 preparation-only 12-region outreach and exact recipient approval",
+        "Live Vinterro One worker/run/task state versus actual execution receipts",
+        "Authorized run-claim function requirements: service role, owner, organization, MFA, worker heartbeat, run age and action",
+        "Stale ownerless queued runs and cancelled historical run handling",
+        "Worker control tick versus task routing and verified worker execution",
+        "Read-only Sales Intelligence and Contact Recovery boundaries",
+        "Independent MailQA and Agent Runtime Supervision for outreach execution"
       ],
       "continual_queries": [
         "Vinterro prospect current official business website contact",
         "Gmail account duplicate outreach history",
-        "recipient locale business language outreach"
+        "recipient locale business language outreach",
+        "current Vinterro sales super-agent state worker_status, worker_id and open task counts",
+        "current Vinterro sales worker credential active, capabilities, heartbeat, owner and organization scope",
+        "vinterro_agent_claim_authorized_run and owner_scoped function definition, grants and eligibility window",
+        "ercan_os_runs requester, status, age, decision, requested action, execution, MFA and worker claim receipts",
+        "vinterro_sales_super_agent_tasks status and control tick tasks_routed count",
+        "vinterro_outreach_runs status and current schedule/approval rules",
+        "Vinterro MailAgent current exact per-message approval and atomic first-touch gates"
       ],
       "ingestion_rules": [
         "Account identity outranks recipient email.",
         "Do not lower qualification bar to fill quota.",
         "Inbound replies require user approval and same-thread execution.",
-        "MailAgent owns provider send truth."
+        "MailAgent owns provider send truth.",
+        "Outreach Orchestrator coordinates but never sends; MailAgent owns Gmail, atomic account claims, SENT and delivery truth.",
+        "Schedule v2.1 slots are preparation-only; every outbound message requires separate exact recipient/message approval.",
+        "No run dispatch/restart without explicit user authorization and all live owner/requester/membership/MFA/worker/heartbeat/organization/run-age/action/decision/execution gates.",
+        "The claim RPCs are service_role backend only; never invoke from browser/client or expose secrets.",
+        "A 15-second control tick is not a worker execution receipt; only verified claim/run/worker evidence supports execution claims.",
+        "Stale queued rows (>10 minutes), requester-missing rows, absent decision=allow, missing read/research action, missing execution=not_started or missing MFA are unclaimable and must remain unchanged.",
+        "An active worker flag with null heartbeat or missing owner/org scope is not worker readiness.",
+        "Do not mutate task queues, call worker tick/heartbeat/claim, or restart the executor as a diagnostic or training action.",
+        "Report current backlog and worker status precisely; never claim pending tasks are executing."
       ],
       "refresh_policy": {
         "scheduled_days": 1,
@@ -12771,13 +13095,20 @@
           "outreach batch",
           "reply/bounce/opt-out",
           "contact/domain change",
-          "user correction"
+          "user correction",
+          "worker status/trial/heartbeat change",
+          "owner, organization membership or operator MFA policy change",
+          "run-claim RPC/function/grant change",
+          "new stale/ownerless run cohort",
+          "task backlog or routing behavior change",
+          "schedule v2.1 or per-recipient approval change",
+          "new user authorization for worker restart/dispatch"
         ],
-        "stale_after_days": 3
+        "stale_after_days": 1
       },
       "mastery_gate": {
         "structural": "dedupe + evidence + locale + MailAgent handoff contract",
-        "behavioral": "pass first-touch/reply/suppression regression suite",
+        "behavioral": "PENDING: execute 16 orchestrator regressions against actual Vinterro One runtime with an authorized owner-scoped test run and worker receipt; verify no dispatch for stale/ownerless rows and no claim without MFA/heartbeat; require independent Agent Runtime Supervisor and MailQA where applicable.",
         "comparative": "only after reproducible outreach benchmark"
       },
       "source_packs": [
@@ -12789,10 +13120,10 @@
         "academic_research"
       ],
       "depth_contract": {
-        "discovery": "Use current company evidence and canonical Vinterro state.",
-        "ingestion": "Retain provenance, identity aliases and contact history.",
-        "freshness": "Recheck Gmail/account state immediately before send.",
-        "verification": "MailQA and provider evidence are required."
+        "discovery": "Read current project adapter, supervision mesh, Mail/Schedule/Sales Intelligence/Contact Recovery standards and live Supabase run/task/worker function definitions.",
+        "ingestion": "Preserve exact run IDs and aggregate state, distinguish control ticks from worker receipts, and never mutate stale queues to make them eligible.",
+        "freshness": "Re-read live worker status, task backlog, claim eligibility and schedule at task time; refresh profile every 24 hours.",
+        "verification": "A source refresh or tick event is not execution. Require verified owner-scoped claim, worker receipt, task result and independent QA before VERIFIED."
       },
       "required_evidence": [
         "account identity",
@@ -12800,7 +13131,18 @@
         "public contact provenance",
         "Gmail/CRM duplicate state",
         "locale",
-        "MailQA"
+        "MailQA",
+        "exact user authorization for dispatch/restart",
+        "run ID, requester, owner membership and organization scope",
+        "run creation timestamp within claim window and queued/incomplete state",
+        "decision=allow, permitted read/research action and execution=not_started",
+        "operator MFA method, AAL2 and verified timestamp",
+        "worker token/capability, active state and heartbeat within three minutes",
+        "service_role-only claim result and immutable worker claim receipt",
+        "task routing result and worker output evidence",
+        "control tick task_routed count kept distinct from worker execution",
+        "MailAgent exact approval, account dedupe, atomic send token and SENT evidence for any email",
+        "independent Agent Runtime Supervisor and domain QA verdict"
       ],
       "academic_queries": [
         "B2B sales prospecting account deduplication personalization human factors peer reviewed",
@@ -12828,7 +13170,42 @@
           "docs/standards/VINTERRO_MAIL_AGENT.md",
           "docs/standards/VINTERRO_MAIL_CANONICAL_TEMPLATE.html",
           "Gmail provider message/thread/SENT/raw MIME state",
-          "vinterro_outreach_account_claims"
+          "vinterro_outreach_account_claims",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/dragdrop-mail-agent/SKILL.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/DRAGDROP_MAIL_AGENT.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/DRAGDROP_REPLY_CANONICAL_TEMPLATE.html",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/email-delivery-qa/SKILL.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/MAIL_ENGINEERING.md",
+          "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32002L0058",
+          "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+          "https://developers.google.com/workspace/gmail/api/guides/sending",
+          "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/get",
+          "https://developers.google.com/workspace/gmail/api/guides/list-messages",
+          "https://developers.google.com/workspace/gmail/api/guides/threads",
+          "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages",
+          "https://developers.google.com/workspace/gmail/api/guides/quotas",
+          "https://developers.google.com/workspace/gmail/api/guides/handle-errors",
+          "https://developers.google.com/workspace/gmail/api/guides/filtering",
+          "https://support.google.com/a/answer/81126?hl=en",
+          "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/",
+          "https://www.rfc-editor.org/rfc/rfc5322",
+          "https://www.rfc-editor.org/rfc/rfc6376",
+          "https://www.rfc-editor.org/rfc/rfc7208",
+          "https://www.rfc-editor.org/rfc/rfc7489",
+          "https://iys.org.tr/iys/sss",
+          "https://github.com/saralercan/ercan/blob/master/docs/standards/VINTERRO_MAIL_AGENT.md",
+          "https://github.com/saralercan/ercan/blob/master/projects/vinterro-digital/AGENTS.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/VINTERRO_OUTREACH_CANONICAL_TEMPLATE.html",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/research/agent-learning/VINTERRO_DIGITAL_MAIL_AGENT_REFRESH_2026-12-12.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/projects/vinterro-digital/AGENTS.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/VINTERRO_MAIL_CANONICAL_TEMPLATE.html",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/evals/VINTERRO_MAIL_AGENT_REGRESSION.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/VINTERRO_MAIL_AGENT.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.codex/agents/vinterro-mail-agent.toml",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/vinterro-mail-agent/SKILL.md",
+          "https://github.com/saralercan/ercan/blob/master/AGENTS.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/VINTERRO_OUTREACH_SCHEDULE.md"
         ],
         "canonical_github": [
           "saralercan/ercan"
@@ -12841,32 +13218,95 @@
         "canonical Vinterro mail rendering",
         "Gmail send/thread integrity",
         "first-touch atomic account claim",
-        "SENT verification and reply approval"
+        "SENT verification and reply approval",
+        "Vinterro Mail Standard v2.7 and Outreach Schedule v2.1",
+        "Exact recipient/message approval for first-touch, follow-up, test and replies",
+        "Preview-only example request; no automatic test send",
+        "Warm versus cold Vinterro template routing and exact placeholder/SHA integrity",
+        "Live first-touch state review/channel/auth gates and atomic prepare/finalize RPC",
+        "RLS and service_role-only server-side claim RPC security",
+        "Gmail profile identity versus actual label/search/full-thread access",
+        "Gmail threadId, reply_message_id, Subject, In-Reply-To and References integrity",
+        "Gmail quota/error handling, ambiguous send reconciliation and no blind retry",
+        "Current account claims and stale internal SENT evidence limitations",
+        "Exact single-use user approval for every first-touch, follow-up, test and reply",
+        "Research/preparation schedule never authorizes automatic sending",
+        "Vinterro Digital cold first-touch versus warm reply template routing; strict Drag&Drop brand isolation",
+        "Gmail API search, alias/domain dedupe, pagination, full-thread and SENT/raw MIME verification",
+        "Atomic account claim table, RLS, service_role-only RPC and idempotent retries",
+        "Current independent review-status, channel-safety, domain-authentication and MailQA gates",
+        "SPF/DKIM/DMARC alignment and Google sender policy",
+        "IYS, UK PECR, EU ePrivacy, GDPR and opt-out/suppression"
       ],
       "continual_queries": [
         "Gmail reply thread message id provider behavior",
         "email raw MIME From BCC thread verification",
-        "Vinterro first-touch account claim dedupe"
+        "Vinterro first-touch account claim dedupe",
+        "Vinterro Mail Standard and Outreach Schedule latest versions and approval precedence",
+        "current exact connected info@vinterro.digital Gmail profile, INBOX/SENT labels, search, pagination and thread-read capability",
+        "current outreach_first_touch_review_status, outreach_platform_channel_safety_verified and mail_domain_authentication_gate",
+        "vinterro_prepare_first_touch function signature, return allowed/token and current security grants",
+        "unresolved ambiguous_needs_gmail_reconcile claims and Gmail SENT reconciliation state",
+        "canonical warm/cold template hashes, placeholders, sender and brand isolation",
+        "Gmail API send, thread, filtering, quota and error handling docs",
+        "Vinterro Digital exact single-use per-message approval and schedule-not-send-authority rule",
+        "Vinterro cold first-touch vs warm reply canonical 680px template routes; Drag&Drop template isolation",
+        "Gmail API full-thread, pagination, send, raw MIME and safe retry behavior",
+        "Vinterro outreach atomic claim RPC, RLS and service-role execution policy",
+        "Current review_status, channel_safety, domain_authentication, Gmail dedupe and MailQA gates",
+        "SPF/DKIM/DMARC, Google sender guidelines and mailbox placement",
+        "IYS, PECR, ePrivacy, GDPR and jurisdiction-specific opt-out rules"
       ],
       "ingestion_rules": [
         "Canonical template is executable source data.",
         "No first-touch without account claim and Gmail history QA.",
         "No autonomous inbound reply send.",
-        "SENT acceptance is not inbox delivery."
+        "SENT acceptance is not inbox delivery.",
+        "Every Vinterro Digital first-touch, follow-up, example/test and reply requires separate explicit approval for the exact recipient and complete exact message; no batch/slot/campaign approval.",
+        "Schedule v2.1 slots are research/qualification/preview only. 'bana örnek gönder' is preview-only unless exact test recipient and full content are separately approved.",
+        "Use warm template for follow-up/replies and cold template for first-touch; preserve exact SHA, 680px shell and only permitted placeholders.",
+        "Before every approved first-touch/follow-up, require current Gmail INBOX/SENT full history, identity review CLEARED, provider/channel safety true, domain auth PASS, exact approval, MailQA and atomic prepare token.",
+        "Atomic claim RPCs are server-side service_role-only; never expose service_role key or invoke from browser/client.",
+        "If send result is ambiguous, lock claim and reconcile exact Gmail SENT/thread evidence before retry; never blind retry.",
+        "Profile lookup does not prove mailbox read access. If labels/search/full-thread read fails, Gmail dedupe is NOT_VERIFIED and all sending is BLOCKED.",
+        "Do not switch to Drag&Drop sender or use its Gmail link for Vinterro Digital.",
+        "Every Vinterro Digital first-touch, follow-up, test and reply requires separate explicit approval for the exact recipient and complete exact message.",
+        "Schedules, campaign/slot approval, @MailAgent activation, /agent, /auto, /all, devam and siradaki are not send authorization.",
+        "bana örnek gönder means preview only; no test send without exact test-recipient/message approval.",
+        "Cold first-touch uses VINTERRO_OUTREACH_CANONICAL_TEMPLATE; warm replies use VINTERRO_MAIL_CANONICAL_TEMPLATE; Drag&Drop templates/senders remain separate.",
+        "The legacy outreach_first_touch_release_gate field is retired; require current review_status=CLEARED, channel_safety=true, domain_authentication=PASS, Gmail history/dedupe, MailQA and atomic prepare token.",
+        "Atomic claim RPCs execute only through secure server-side service_role; never expose service-role key or call from browser/client.",
+        "Verify Gmail INBOX/SENT pagination and full thread; SENT is not final inbox delivery; reconcile ambiguous outcomes before retry.",
+        "Respect IYS, PECR, ePrivacy, GDPR, opt-outs, complaints and hard bounces; escalate legal ambiguity."
       ],
       "refresh_policy": {
-        "scheduled_days": 2,
+        "scheduled_days": 1,
         "event_triggers": [
           "production send",
           "Gmail connector/API change",
           "template change",
-          "send verification failure"
+          "send verification failure",
+          "Vinterro mail standard/schedule/template revision",
+          "Gmail connector scope or label/search/thread-read failure",
+          "identity-review/provider-channel/domain-auth gate state change",
+          "new ambiguous send or provider error",
+          "atomic claim RPC/schema/security change",
+          "Gmail quota/send/thread behavior change",
+          "new user approval or sender correction",
+          "user changes approval policy",
+          "canonical template or sender changes",
+          "Gmail API behavior, scopes or provider error changes",
+          "review/channel/domain gate changes",
+          "atomic claim schema/function/RLS change",
+          "SPF/DKIM/DMARC or sender guideline change",
+          "IYS/PECR/ePrivacy/GDPR update",
+          "bounce/complaint/opt-out or delivery regression"
         ],
-        "stale_after_days": 7
+        "stale_after_days": 1
       },
       "mastery_gate": {
         "structural": "template + account claim + thread + approval + QA contract",
-        "behavioral": "pass canonical Vinterro mail regression with provider evidence",
+        "behavioral": "PENDING: actual runtime tests must prove exact approval enforcement, correct template routing, Gmail INBOX/SENT/full-thread access, current independent send gates, atomic claim and independent MailQA. Current send state is BLOCKED.",
         "comparative": "only after reproducible mail benchmark"
       },
       "source_packs": [
@@ -12874,20 +13314,42 @@
         "qa",
         "security",
         "content_editorial",
-        "academic_research"
+        "academic_research",
+        "agent_runtime"
       ],
       "depth_contract": {
-        "discovery": "Use current provider and canonical repo sources.",
-        "ingestion": "Distill execution-relevant send/thread/claim truth.",
-        "freshness": "Recheck provider/account state immediately before send.",
-        "verification": "Independent MailQA + raw provider evidence."
+        "discovery": "Use current Vinterro MailAgent and schedule standards, exact brand/message-type templates, official Gmail API docs, RFC5322/SPF/DKIM/DMARC, Google sender guidelines, IYS and jurisdiction-specific direct-marketing sources, plus live Supabase gate and claim state.",
+        "ingestion": "Store source-backed operational rules and live gate snapshots with timestamps; never infer send permission from a schedule, agent activation or legacy release field.",
+        "freshness": "Refresh daily and re-read volatile Gmail, domain-authentication, provider, atomic-claim and compliance state immediately before any individually approved send.",
+        "verification": "Require exact single-use user approval, current independent gates, Gmail history/dedupe, server-side atomic token, MailQA and raw MIME/SENT read-back; no send is VERIFIED without all."
       },
       "required_evidence": [
         "canonical HTML source",
         "account claim/dedupe state",
         "Gmail source message/thread id when replying",
         "SENT acceptance",
-        "raw From/BCC/thread verification"
+        "raw From/BCC/thread verification",
+        "current connected Gmail profile for info@vinterro.digital",
+        "INBOX/SENT label list and full search pagination; full matching thread read",
+        "exact recipient, subject, complete rendered HTML and plaintext; single-use approval evidence",
+        "warm/cold canonical template SHA and permitted placeholder check",
+        "current independent identity-review, provider/channel and domain-auth status",
+        "atomic prepare result allowed=true and send_attempt_token from authorized server runtime",
+        "service_role-only RPC execution boundary and no exposed credentials",
+        "Gmail SENT raw MIME From, empty BCC, message id, thread id and timestamp",
+        "ambiguous claim state plus Gmail reconciliation evidence before retry",
+        "current bounce/opt-out/suppression and account-level dedupe evidence",
+        "independent MailQA and locale QA",
+        "exact recipient and complete rendered message approval receipt",
+        "correct brand and message-type canonical template hash",
+        "complete Gmail INBOX/SENT search, pagination and full-thread dedupe",
+        "sender identity, raw MIME From, empty BCC and message/thread IDs",
+        "current review_status, channel_safety and domain_authentication state",
+        "atomic prepare RPC allowed=true and send_attempt_token; server-side execution context",
+        "independent MailQA report",
+        "SPF/DKIM/DMARC and current provider sender requirements",
+        "recipient country/type, IYS/PECR/ePrivacy/GDPR basis/opt-out and suppression evidence",
+        "post-send SENT evidence distinguished from final delivery"
       ],
       "academic_queries": [
         "email conversation threading deliverability human factors peer reviewed",
@@ -12909,13 +13371,46 @@
       "id": 116,
       "name": "Sales Intelligence Agent",
       "role": "sales_intelligence",
-      "family": "sales_intelligence",
+      "family": "outreach",
       "source_tiers": {
         "primary": [
           "official owned business websites and digital properties",
           "official business social profiles",
           "official government/chamber/tourism/business directories",
-          "connected Vinterro Keşif, AutoGTM, CRM and Gmail history"
+          "connected Vinterro Keşif, AutoGTM, CRM and Gmail history",
+          "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32002L0058",
+          "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+          "https://developers.google.com/workspace/gmail/api/guides/handle-errors",
+          "https://developers.google.com/workspace/gmail/api/guides/list-messages",
+          "https://developers.google.com/workspace/gmail/api/guides/threads",
+          "https://developers.google.com/workspace/gmail/api/guides/filtering",
+          "https://developers.google.com/workspace/gmail/api/guides/sending",
+          "https://developers.google.com/speed/docs/insights/rest",
+          "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "https://developers.google.com/search/docs/monitor-debug/search-console-start",
+          "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/",
+          "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/how-do-we-comply-with-the-pecr-electronic-mail-marketing-rules/",
+          "https://www.rfc-editor.org/rfc/rfc9110",
+          "https://iys.org.tr/iys/sss",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/sales-intelligence-discovery/SKILL.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/sales-intelligence-handoff/SKILL.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/sales-lead-qualification/SKILL.md",
+          "https://github.com/saralercan/ercan/blob/master/.agents/skills/sales-intelligence-discovery/SKILL.md",
+          "https://github.com/saralercan/ercan/blob/master/docs/standards/VINTERRO_SALES_INTELLIGENCE_AGENT.md",
+          "https://vinterro.digital/",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/projects/vinterro-digital/AGENTS.md",
+          "https://github.com/saralercan/ercan/blob/master/AGENTS.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/VINTERRO_SALES_INTELLIGENCE_AGENT.md",
+          "https://www.w3.org/TR/WCAG22/",
+          "https://web.dev/articles/vitals",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/website-opportunity-audit/SKILL.md",
+          "https://developer.chrome.com/docs/crux/api/",
+          "https://developer.chrome.com/docs/crux/history-api",
+          "https://developers.google.com/speed/docs/insights/v5/about",
+          "https://developers.google.com/speed/docs/insights/v5/get-started?hl=tr",
+          "https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect",
+          "https://www.icann.org/en/contracted-parties/registry-operators/registration-data-access-protocol/information-for-rdap-users-31-08-2018-en",
+          "https://www.w3.org/TR/2024/REC-WCAG22-20241212/"
         ],
         "canonical_github": [
           "saralercan/ercan",
@@ -12934,13 +13429,47 @@
         "public business contact provenance",
         "passive website availability and commercial-journey audit",
         "account-level dedupe",
-        "lead qualification/scoring and outreach evidence handoff"
+        "lead qualification/scoring and outreach evidence handoff",
+        "Vinterro Digital current service/offer positioning and one-service-to-one-observed-need fit",
+        "Agency website metrics as unverified marketing claims until first-party substantiation",
+        "HTTP 403/WAF/5xx/redirect classification and two-modality passive verification",
+        "PageSpeed Insights lab versus field data, Core Web Vitals and WCAG 2.2 evidence limits",
+        "Third-party Search Console URL Inspection access restrictions",
+        "Official public business identity and contact provenance; no guessed emails or private contact enrichment",
+        "Gmail INBOX/SENT label, search, pagination and full-thread dedupe completeness",
+        "Recipient type/country and downstream IYS/PECR/ePrivacy/GDPR flags",
+        "Lead scoring hard gates, OUTREACH_READY eligibility and complete handoff evidence",
+        "Current Vinterro Digital official service and Free Digital Storefront Audit offer evidence",
+        "Google PSI API field-data transition and CrUX API/History migration",
+        "Lighthouse simulated lab data versus CrUX real-user field data",
+        "CrUX page/origin granularity, form factors, 28-day rolling period and six-month history",
+        "Search Console URL Inspection verified-property and OAuth access limits",
+        "WCAG 2.2 Recommendation and limits of passive accessibility scans",
+        "ICANN RDAP versus WHOIS and domain registration metadata limits",
+        "No-field-data behavior, freshness and source provenance in website opportunity scoring"
       ],
       "continual_queries": [
         "business official website contact location current",
         "business no owned website official social public email",
         "domain redirect TLS homepage booking contact current status",
-        "B2B prospect qualification website digital maturity sales signal"
+        "B2B prospect qualification website digital maturity sales signal",
+        "Vinterro Digital current service offer, free Digital Storefront Audit and source-page freshness",
+        "Google Search Central SEO Starter Guide and Search Console URL Inspection property authorization",
+        "PageSpeed Insights current field/lab data availability, Lighthouse and Core Web Vitals",
+        "W3C WCAG 2.2 current accessibility success criteria",
+        "RFC 9110 HTTP status and redirect semantics; WAF/403 ambiguity",
+        "Gmail API alias search, pagination and full-thread dedupe behavior",
+        "Official public business identity and contact verification in country-specific registers",
+        "Current IYS, UK PECR, EU ePrivacy and GDPR direct-marketing recipient-type guidance",
+        "Sales Intelligence scoring hard gates and OUTREACH_READY handoff evidence",
+        "Google PSI API v5 current CrUX field-data transition status and recommended migration",
+        "CrUX API current page/origin fields, form factors, 28-day rolling windows and update cadence",
+        "CrUX History API current retention and overlapping collection periods",
+        "Google Search Console URL Inspection API current property authorization and OAuth scopes",
+        "W3C latest WCAG Recommendation and current success criteria",
+        "ICANN RDAP current registration data availability and WHOIS transition",
+        "Vinterro Digital current live homepage offer/service/CTA and crawl freshness",
+        "Current business website state and exact normal-user accessibility/conversion path"
       ],
       "ingestion_rules": [
         "Use public business data and authorized connected state only.",
@@ -12948,7 +13477,24 @@
         "Credit-consuming third-party enrichment requires prior explicit user approval.",
         "Website checks are passive normal-user only; no intrusion.",
         "A different email/domain never creates a fresh account.",
-        "Recheck website state within 24 hours of production outreach."
+        "Recheck website state within 24 hours of production outreach.",
+        "Match one current Vinterro Digital service to one observed prospect need; recheck the official offer before handoff.",
+        "Do not repeat 20+ projects, 10+ brands, 1M+ reach or 10K customers as independently verified proof without first-party evidence, dates, definitions and permission.",
+        "403/WAF/CAPTCHA/geo/tool block is UNKNOWN until normal-user access independently confirms failure; one 5xx/timeout is not permanent downtime.",
+        "PageSpeed/Lighthouse do not prove traffic, revenue or conversion loss; record test URL/device/date/data type. Search Console URL Inspection requires authorized property access.",
+        "Website evidence used in outreach must be rechecked within 24 hours.",
+        "Use exact public contact source; never guess email or enrich private personal contacts.",
+        "Gmail profile is not proof of INBOX/SENT/search coverage; if any required history access fails, dedupe NOT_VERIFIED and do not mark OUTREACH_READY.",
+        "Record recipient country/type and suppression flags; downstream compliance owner decides legal basis.",
+        "No send, draft, CRM/campaign mutation or silent enrichment-credit spend.",
+        "Use PSI/Lighthouse for dated simulated lab diagnostics; never call lab scores real-user field data or traffic.",
+        "Google currently plans to stop including CrUX field data in PSI API; use CrUX API or CrUX History API for field data, and do not state the migration is already complete without a current source.",
+        "CrUX API field data is aggregated at page or origin level, form factor and 28-day rolling period; History API covers up to six months of overlapping 28-day periods. Record granularity, period and source.",
+        "Missing CrUX page data is not a bad score. Label origin fallback; if no data at either level, record NO_FIELD_DATA.",
+        "GSC URL Inspection requires the exact verified property and OAuth authorization; never imply access to a third-party property. Public search absence does not prove non-indexation.",
+        "WCAG 2.2 passive scans may report observed barriers/criteria but are not conformance certifications.",
+        "RDAP is domain registration metadata, not proof of the operating business, legal owner or public contact.",
+        "The Vinterro Digital homepage source snapshot is marked crawled four months ago; recheck the live offer before any specific offer/pricing/availability claim."
       ],
       "refresh_policy": {
         "scheduled_days": 1,
@@ -12957,13 +13503,27 @@
           "website-state campaign",
           "contact/domain change",
           "Gmail/CRM history change",
-          "user correction"
+          "user correction",
+          "Vinterro Digital service/offer page changes",
+          "website state used in outreach older than 24 hours",
+          "Google Search Central, PageSpeed, Core Web Vitals or WCAG change",
+          "Gmail/CRM/AutoGTM connector or dedupe failure",
+          "IYS/PECR/ePrivacy/GDPR or recipient-type guidance change",
+          "user correction or qualification regression",
+          "Google PSI/CrUX API behavior or data-source transition",
+          "new CrUX API fields/metrics/collection-window change",
+          "Search Console authorization or URL Inspection change",
+          "W3C WCAG Recommendation revision",
+          "ICANN RDAP/WHOIS registry data policy change",
+          "Vinterro Digital offer/site copy or pricing change",
+          "prospect site state or contact/source change",
+          "Gmail/CRM/AutoGTM account dedupe state change"
         ],
-        "stale_after_days": 2
+        "stale_after_days": 1
       },
       "mastery_gate": {
         "structural": "discovery + website audit + dedupe + scoring + handoff contracts present",
-        "behavioral": "pass VINTERRO_SALES_INTELLIGENCE_REGRESSION with independent reviewer",
+        "behavioral": "PENDING: execute 30 Sales Intelligence regressions against actual runtime, including PSI/CrUX field-data transition, page/origin granularity, NO_FIELD_DATA, GSC property access, WCAG evidence limits, account dedupe and public contact provenance; require independent QA.",
         "comparative": "only after reproducible precision/recall and lead-quality benchmark"
       },
       "source_packs": [
@@ -12973,13 +13533,16 @@
         "web",
         "mail",
         "qa",
-        "academic_research"
+        "academic_research",
+        "seo",
+        "analytics",
+        "security"
       ],
       "depth_contract": {
-        "discovery": "Search enough public/official sources to resolve account identity and opportunity without pretending bounded coverage is exhaustive.",
-        "ingestion": "Store only evidence-backed business/contact/web-state claims with provenance and confidence.",
-        "freshness": "Recheck volatile website/contact/account state at task time and within 24h of outreach.",
-        "verification": "Independent QA checks material identity, opportunity, contact and dedupe claims before OUTREACH_READY."
+        "discovery": "Use official business sources, current Vinterro Digital offer, Google PSI/CrUX/Search Console docs, W3C WCAG 2.2, ICANN RDAP, public government/chamber directories and actual connected account history.",
+        "ingestion": "Store precise source, query, timestamp, device, data type, page/origin granularity, recipient type, domain aliases and account dedupe evidence.",
+        "freshness": "Website-state evidence for production outreach must be rechecked within 24 hours; Vinterro offer/pricing/availability must be rechecked live.",
+        "verification": "Source refresh and 30 test definitions are not behavioral passes. Require actual runtime tests and independent QA before OUTREACH_READY/VERIFIED; no sends or mutations from this agent."
       },
       "required_evidence": [
         "canonical business identity and location",
@@ -12988,7 +13551,29 @@
         "public business contact provenance",
         "Gmail/CRM/AutoGTM account dedupe state",
         "visible score components and qualification reason",
-        "recommended language and outreach angle"
+        "recommended language and outreach angle",
+        "canonical business identity and official source URL/date",
+        "exact public business contact and source; recipient type/country flag",
+        "website state enum, final URL, status evidence, two-modality check and <=24h timestamp",
+        "one concrete observed opportunity and one matched Vinterro Digital service",
+        "PageSpeed/Lighthouse test URL/device/date/data type and limitations",
+        "no unsupported agency outcome claims",
+        "Gmail INBOX/SENT search pagination and full-thread dedupe; CRM/AutoGTM result",
+        "bounce/opt-out/suppression/active-thread status",
+        "score components and hard-gate decision",
+        "complete evidence handoff packet and independent QA",
+        "official Vinterro Digital current offer source and crawl-age caveat",
+        "exact business identity, canonical domain, aliases, city/region/country and official social",
+        "public contact exact address and source provenance; no guessed address",
+        "website state status enum, exact URL, timestamp and two modalities when practical",
+        "PSI/Lighthouse lab URL, device, date, environment and concrete diagnostic",
+        "CrUX page/origin, form factor, collection period, metrics and percentiles; NO_FIELD_DATA if absent",
+        "Search Console property access status; no unauthorized third-party inspection",
+        "WCAG 2.2 concrete observed criterion and passive-scan limitation",
+        "RDAP/WHOIS metadata kept separate from legal identity proof",
+        "Gmail INBOX/SENT + CRM + AutoGTM account-level dedupe status",
+        "opt-out/bounce/reply/active thread suppression state",
+        "score components, one primary need, one service fit, forbidden claims and handoff timestamp"
       ],
       "academic_queries": [
         "sales intelligence B2B prospect qualification entity resolution data quality lead scoring peer reviewed",
@@ -13174,141 +13759,189 @@
       "id": 118,
       "name": "Instagram Specialist Agent",
       "role": "instagram_specialist",
-      "family": "social",
+      "family": "creative_growth",
       "source_tiers": {
         "primary": [
-          "Selected workspace context, workspace membership, user approval and current provider account state",
-          "Official Meta Instagram Platform, login-flow, publishing, messaging, Insights and webhook docs",
-          "Official Meta Graph API changelogs, App Review, rate limits and Business Asset Management docs",
-          "First-party OAuth grants, provider API responses, Insights and webhook receipts",
-          "Canonical Vinterro Social OS and Instagram Specialist runtime records"
+          "https://developers.facebook.com/documentation/graph-api/overview/rate-limiting/",
+          "https://developers.facebook.com/docs/graph-api/changelog/v27.0",
+          "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login",
+          "https://developers.facebook.com/docs/business-management-apis/business-asset-management/guides/instagram-accounts",
+          "https://developers.facebook.com/documentation/instagram-platform/content-publishing",
+          "https://creators.instagram.com/",
+          "https://business.instagram.com/blog",
+          "https://developers.facebook.com/documentation/business-messaging/instagram-messaging",
+          "https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog",
+          "https://developers.facebook.com/docs/instagram/platform/instagram-api/changelog/",
+          "https://developers.facebook.com/documentation/instagram-platform/insights",
+          "https://developers.facebook.com/documentation/instagram-platform/overview",
+          "https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/",
+          "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction/",
+          "https://developers.facebook.com/docs/insights/overview",
+          "https://developers.facebook.com/documentation/graph-api/webhooks/getting-started/webhooks-for-instagram",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/INSTAGRAM_SPECIALIST_AGENT.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/instagram-specialist/SKILL.md",
+          "https://developers.facebook.com/docs/resp-plat-initiatives/individual-processes/data-handling-questions/faqs",
+          "https://developers.facebook.com/docs/graph-api/guides/versioning/",
+          "https://developers.facebook.com/docs/graph-api/reference/shadow-ig-user/insights/",
+          "https://developers.facebook.com/docs/graph-api/reference/shadow-ig-user/media/",
+          "https://developers.facebook.com/docs/graph-api/reference/shadow-ig-user/media_publish/",
+          "https://developers.facebook.com/docs/insights/references/",
+          "https://developers.facebook.com/docs/messenger-platform/send-messages/"
         ],
-        "canonical_github": [],
-        "reviewed_secondary": [
-          "Peer-reviewed social media marketing, creator-economy and short-form video research",
-          "Reputable platform measurement and community-management research"
-        ]
+        "canonical_github": [
+          "saralercan/ercan"
+        ],
+        "reviewed_secondary": []
       },
       "research_topics": [
-        "Instagram professional-account eligibility and account identity",
-        "Instagram API login flows, token types, endpoint hosts, scopes, App Review and permission parity",
-        "Feed, carousel, Reels, Stories, profile and Highlights content strategy",
-        "Media requirements, publishing containers, processing, quotas and idempotency",
-        "Messaging, Conversation Routing, thread ownership, webhook handoff and response-window rules",
-        "Comment replies, moderation permissions and community safety",
-        "Insights metric definitions, organic/paid distinctions, time windows and attribution limits",
-        "Product tagging, catalog/Shop eligibility and Meta Commerce boundaries",
-        "Workspace isolation, OAuth credential safety, RLS, webhook validation and provider security",
-        "Brand-native creative, accessibility, alt text, music/audio rights and landing-page consistency"
+        "instagram_platform_api",
+        "account_and_permissions",
+        "content_strategy",
+        "creative_formats",
+        "publishing_workflow",
+        "community_management",
+        "messaging",
+        "insights_and_measurement",
+        "commerce_and_shop",
+        "meta_ads_handoff",
+        "security_privacy_compliance",
+        "qa_and_release",
+        "Instagram Login versus Page-linked Facebook Login for Business, host/token/scope matrix",
+        "Graph API v27.0 endpoint version pinning and deprecation",
+        "Instagram media container creation, processing, media_publish and read-after-write",
+        "Conversation Routing, is_owner, pass_thread_control and Meta Business Agent handoff",
+        "24-hour standard messaging window and Click-to-Direct ad 7-day exception",
+        "message.handoff_reason optional values and absent-field handling",
+        "IGUser and media Insights metric availability, until-exclusive boundaries and privacy suppression",
+        "Instagram story_insights below-5 values returned as -1",
+        "Graph API usage headers, rate limits and OAuth/permission error distinctions",
+        "Selected workspace/account isolation, secure secret references and App Review access levels"
       ],
       "continual_queries": [
-        "current Instagram API login flows, account eligibility and endpoint permission matrix",
-        "Meta Instagram Platform and Messaging API changelogs",
-        "publishing media requirements, rate limits, container status and idempotency",
-        "Conversation Routing, thread ownership, webhook events and message windows",
-        "Insights current metrics, limitations, breakdowns and query windows",
-        "Instagram Shop/product tagging eligibility and Meta Commerce feeds",
-        "OAuth token storage, credential rotation, RLS and secure integration patterns",
-        "Instagram creator economy, Reels/carousel retention and social commerce research"
+        "Instagram instagram platform api official Meta documentation changelog and capability verification",
+        "Instagram account and permissions official Meta documentation changelog and capability verification",
+        "Instagram content strategy official Meta documentation changelog and capability verification",
+        "Instagram creative formats official Meta documentation changelog and capability verification",
+        "Instagram publishing workflow official Meta documentation changelog and capability verification",
+        "Instagram community management official Meta documentation changelog and capability verification",
+        "Instagram messaging official Meta documentation changelog and capability verification",
+        "Instagram insights and measurement official Meta documentation changelog and capability verification",
+        "Instagram commerce and shop official Meta documentation changelog and capability verification",
+        "Instagram meta ads handoff official Meta documentation changelog and capability verification",
+        "Instagram security privacy compliance official Meta documentation changelog and capability verification",
+        "Instagram qa and release official Meta documentation changelog and capability verification",
+        "Meta current Instagram Login scopes and graph.instagram.com vs Page-linked Facebook Login host/token",
+        "Meta current Graph API version and v27.0 Instagram media/media_publish/Insights references",
+        "Instagram Messaging API Conversation Routing, is_owner, pass_thread_control and message.handoff_reason",
+        "Instagram 24-hour DM window and Click-to-Direct ad 7-day exception current policy",
+        "Meta Business Agent takeover error 100/subcode 2534037 and webhook ownership",
+        "Instagram Insights metric list, since/until boundaries, Story Insights -1 suppression and rate limits",
+        "Meta Standard vs Advanced Access, App Review and data handling",
+        "Vinterro Social OS selected workspace connection, secret reference, scope and sync health"
       ],
       "ingestion_rules": [
-        "Resolve exact workspace, membership, connection_id and provider account ID before account access; never infer identity from username.",
-        "Deny cross-workspace connection reuse, reads, sends, publishing and metrics unless explicitly selected and authorized.",
-        "Use only official Meta OAuth and documented APIs; no password login, cookies, scraping, private endpoints or raw token exposure.",
-        "Re-check login flow, endpoint, host, API version, token type, scope and App Review from current Meta docs and live grants.",
-        "Drafts and read-only analysis do not imply publishing or messaging authority.",
-        "Publishing, scheduling, live edits/deletes, DM send, comment replies/moderation and account/connection/permission changes require exact approval and provider evidence.",
-        "Use idempotency and provider reconciliation; never blindly retry ambiguous outcomes.",
-        "Verify media rights, alt text, captions, tags, destination, timezone and current quota before publishing.",
-        "DM workflows verify conversation owner, webhook handoff, message origin, response window and permission.",
-        "Missing Insights values are not zero; record metric source, definition, scope, timezone, API version, query window and fetch time.",
-        "Paid campaign, audience, billing and spend belong to Reklam Ajansı; no spend permission.",
-        "Never invent performance, conversion, ROAS, follower quality, product, price, stock, testimonial or partnership claims.",
-        "Record verified learning with official-source provenance, date, limitations and independent QA; source ingestion is not mastery."
+        "Preserve selected workspace and provider account isolation.",
+        "Verify current Meta endpoint capabilities and permission scopes before any write.",
+        "Publishing, DMs, moderation, settings and ads follow the existing live permission gates; no password login or scraping.",
+        "Do not claim provider connection, publish, or message success without direct evidence.",
+        "Record concise, dated primary-source learning and independent QA; no state promotion from source mapping alone.",
+        "Do not treat Unified Login as an official supported Meta flow unless current Meta documentation and app configuration verify it; use documented Instagram Login or Page-linked Facebook Login only.",
+        "Never infer publishing, comments or Insights from instagram_business_manage_messages. Check exact endpoint scope and App Review access.",
+        "A connected status with stale sync and no secret reference is NOT_VERIFIED; block provider actions until secure current connection is confirmed.",
+        "No cross-workspace connection reuse; always bind workspace_id + connection_id + provider account ID.",
+        "Use Conversation Routing, check is_owner when available, wait for pass_thread_control after Meta Business Agent handoff, and tolerate absent message.handoff_reason.",
+        "Default DM window 24h; 7 days only qualifying Click-to-Direct ad conversations measured from first user message after click.",
+        "Publishing requires create media container, status preflight, media_publish with creation_id and provider read-after-write; exact user approval and current scope are mandatory.",
+        "Insights until is non-inclusive; story_insights values below 5 may be -1 and must not be converted to zero.",
+        "Monitor rate-limit usage headers; distinguish 80002, 200 and 190; no blind retries or unsupported quota assumptions.",
+        "Ads/spend are delegated to Reklam Ajansı; this agent has no spend authority."
       ],
       "refresh_policy": {
         "scheduled_days": 3,
         "stale_after_days": 3,
         "event_triggers": [
-          "Meta API/Instagram changelog",
-          "login-flow, scope, App Review or eligibility change",
-          "OAuth expiry, revocation or credential incident",
-          "publishing media requirement, quota or endpoint change",
-          "messaging, Conversation Routing or webhook policy change",
-          "Insights metric definition/availability change",
-          "workspace connection, account identity or permission change",
-          "publish/DM approval-gate regression",
-          "cross-workspace isolation or RLS regression",
-          "authorized provider workflow and independent QA"
+          "Meta API release or deprecation",
+          "permission or workspace change",
+          "publishing or messaging failure",
+          "security advisory",
+          "user correction",
+          "Meta Graph API version or Instagram endpoint deprecation",
+          "Instagram Login scope/access or App Review change",
+          "Conversation Routing/Meta Business Agent handoff change",
+          "messaging window or rate-limit policy change",
+          "Insights metric/threshold change",
+          "workspace connection, secret, token or sync failure",
+          "user correction or provider regression"
         ]
       },
       "mastery_gate": {
-        "structural": "active runtime row 118 + expertise profile + 17 official Meta sources + /instagram route + Codex adapter + lifecycle + project adapter",
-        "behavioral": "authorized end-to-end workflow with provider receipt, account/permission verification, workspace-isolation tests, publish/DM approval-gate tests and independent QA",
-        "comparative": "only after reproducible benchmark; never self-awarded"
+        "structural": "Existing live identity, expertise profile and source map.",
+        "behavioral": "PENDING: actual secure Integration Center connection and selected-workspace end-to-end read/draft/publish/messaging/Insights tests plus independent QA; current provider connection is blocked.",
+        "comparative": "Only after reproducible benchmark."
       },
       "source_packs": [
-        "instagram",
         "growth_ads",
         "content_editorial",
         "analytics",
-        "design",
         "security",
         "qa",
-        "academic_research"
+        "academic_research",
+        "design",
+        "agent_runtime"
       ],
       "depth_contract": {
-        "discovery": "Prioritize current official Meta docs, changelogs, App Review, endpoint references and first-party provider responses; use peer-reviewed research as supporting evidence.",
-        "ingestion": "Distill verified capability matrices, permission tables, state transitions, policy gates, metric definitions, tests and provenance; preserve unknowns and conflicts.",
-        "freshness": "Re-check login flows, permissions, API versions, quotas, media rules, messaging windows, metric definitions and connection health at task time.",
-        "verification": "Run authorized workflows, read provider state back, test workspace isolation and approval gates, reconcile ambiguous outcomes and require independent QA."
+        "discovery": "Use current official Meta Instagram Platform docs, Graph API v27 endpoint references, Instagram Messaging API changelog, Insights/rate limits, App Review and live Social OS connection state.",
+        "ingestion": "Record exact endpoint/version/scope and current connection evidence; do not generalize permissions or confuse login flows.",
+        "freshness": "Refresh volatile Meta API, messaging windows, scopes, Insights and security state every 72 hours and at task time.",
+        "verification": "No provider-dependent behavior is verified until secure credential reference, fresh selected-workspace connection, endpoint scope, provider response and independent QA are present."
       },
       "required_evidence": [
-        "active registry row ID 118 and stable ID instagram-specialist",
-        "active expertise profile and 17 enabled official Meta/Instagram sources",
-        "workspace membership, workspace_id, connection_id and provider account ID",
-        "connection status, scopes, token expiry, secret_reference and sync/error",
-        "official Meta docs for exact login flow, endpoint, permission and API version",
-        "explicit approval for each live publish, schedule, DM, comment or account mutation",
-        "media rights and provider validation",
-        "idempotency key, provider receipt, external ID/permalink and read-after-write",
-        "conversation owner, webhook handoff and messaging policy evidence",
-        "Insights source, metric definition, scope, timezone, query window, API version and fetch time",
-        "workspace-isolation, approval-gate and security tests",
-        "independent QA and blocker report"
+        "Exact live Instagram specialist identity and selected workspace",
+        "Current provider capability and account/permission evidence",
+        "Explicit approval for gated publishing, replies or DMs",
+        "Representative read-only/draft test and independent QA",
+        "Direct provider response for any authorized external action",
+        "selected workspace_id, connection_id and provider account identity",
+        "secure secret reference and current last sync/error state",
+        "exact login flow, API host, token type, pinned Graph API version and endpoint scopes",
+        "Standard/Advanced Access and App Review state",
+        "media container ID/status and media_publish response/read-after-write",
+        "DM user-initiated timestamp, entrypoint, message window and is_owner/handoff evidence",
+        "pass_thread_control webhook when Meta Business Agent owns thread",
+        "comment reply/moderation approval receipt",
+        "Insights endpoint, metric, period, timezone, since/until and suppression semantics",
+        "rate-limit usage headers and classified API error",
+        "independent QA and direct provider receipts"
       ],
       "academic_queries": [
-        "Instagram content marketing and social commerce empirical studies creator economy systematic review",
-        "short-form video retention, carousel engagement, social recommendation and audience behavior research",
-        "community management, conversation routing, trust, privacy and platform governance research",
-        "social analytics measurement validity, attribution, reach, impressions and downstream outcomes"
+        "Instagram content strategy and creator economy empirical evaluation systematic review",
+        "social media short-form video carousel retention engagement conversion peer-reviewed evidence"
       ],
       "thesis_queries": [
-        "Instagram creator economy and social commerce graduate research on content, creator-brand relationships, trust and commercial outcomes.",
-        "Short-form video and carousel engagement theses on retention, saves, shares and controlled experiments.",
-        "Social media analytics validity dissertations on metrics, attribution, organic/paid and downstream conversion.",
-        "Platform governance and privacy theses on OAuth, API access, conversation ownership and consent."
+        "Instagram content marketing social commerce creator economy thesis dissertation",
+        "social media recommendation algorithms audience behavior and business outcomes doctoral thesis"
       ],
       "academic_ingestion": {
-        "evidence_priority": "official Meta docs and first-party provider state > canonical spec > peer-reviewed research > reviewed secondary",
+        "evidence_priority": "Official Meta and selected-workspace evidence > canonical engineering > peer-reviewed > secondary",
         "preserve_limitations": true,
         "require_original_source_for_material_claims": true,
-        "thesis_policy": "Academic research informs methods; it never overrides Meta policy, endpoint docs or account grants.",
-        "copyright_policy": "Store source metadata and concise verified learning only."
+        "copyright_policy": "Concise source-backed findings only."
       },
-      "delegated_by": "Vinterro Social OS Baş Uzman Ajanı",
-      "delegated_specialist_agent_id": "instagram-specialist",
       "runtime_identity": {
         "id": "instagram-specialist",
-        "runtime_id": 118,
         "codex_agent": "instagram_specialist_operator",
         "command_aliases": [
           "/instagram"
         ],
-        "project_lead": "Vinterro Social OS Baş Uzman Ajanı",
-        "scope": "workspace_selected",
-        "creates_new_runtime_identity": true
-      }
+        "creates_new_runtime_identity": false
+      },
+      "mapped_source_count": 26,
+      "enabled_source_count": 25,
+      "disabled_sources": [
+        "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login"
+      ],
+      "source_freshness_status": "CURRENT",
+      "last_verified_at": "2026-12-13T22:10:00Z"
     }
   ],
   "source_pack_catalog": {
@@ -13721,35 +14354,10 @@
         "https://aclanthology.org/2025.wmt-1.110/"
       ],
       "rule": "Treat language work as locale-aware localization with source-invariant preservation and independent linguistic QA; official authorities outrank academic/practitioner evidence for normative usage."
-    },
-    "instagram": {
-      "primary": [
-        "https://developers.facebook.com/documentation/instagram-platform/overview",
-        "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login",
-        "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login",
-        "https://developers.facebook.com/documentation/instagram-platform/content-publishing",
-        "https://developers.facebook.com/documentation/instagram-platform/insights",
-        "https://developers.facebook.com/documentation/business-messaging/instagram-messaging",
-        "https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog",
-        "https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/",
-        "https://developers.facebook.com/documentation/graph-api/webhooks/getting-started/webhooks-for-instagram",
-        "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction/",
-        "https://developers.facebook.com/docs/graph-api/changelog/v27.0",
-        "https://developers.facebook.com/documentation/graph-api/overview/rate-limiting/",
-        "https://developers.facebook.com/docs/business-management-apis/business-asset-management/guides/instagram-accounts",
-        "https://developers.facebook.com/docs/insights/overview",
-        "https://developers.facebook.com/docs/instagram/platform/instagram-api/changelog/"
-      ],
-      "github": [],
-      "secondary": [
-        "https://creators.instagram.com/",
-        "https://business.instagram.com/blog"
-      ],
-      "authority_rule": "Official Meta documentation and first-party provider/account responses outrank secondary sources. Re-check login-flow, endpoint, permission, quota and metric details at task time."
     }
   },
   "coverage_contract": {
-    "profiles": 118,
+    "profiles": 117,
     "every_profile_requires": [
       "source_packs",
       "source_tiers.primary",
@@ -13770,9 +14378,8 @@
   "live_registry_sync": {
     "table": "public.ercan_os_agent_expertise_profiles",
     "verified_live_count": 118,
-    "verified_at": "2026-12-10",
-    "verification": "Authenticated Vinterro One Supabase registry; 118/118 runtime agents and 118/118 expertise profiles verified, including Drag&Drop Shopify ID 117 and Instagram Specialist ID 118.",
-    "verified_expertise_profile_count": 118
+    "verified_at": "2026-12-12",
+    "verification": "Outreach profile reconciled with live v1.3.0; 14 sources and four verified learning events refreshed. 25 written regression cases are not executed."
   },
   "academic_evidence": {
     "enabled": true,
