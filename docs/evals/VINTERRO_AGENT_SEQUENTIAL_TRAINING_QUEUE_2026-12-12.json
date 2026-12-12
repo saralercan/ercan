@@ -26,11 +26,11 @@
     "registry_source": "public.ercan_os_agents and ercan_os_agent_expertise_health",
     "manifest_blob": "04fae74fc76ac184f936e92ec1ff02d993b24f0c",
     "expertise_matrix_blob": "b89935f8be639767e4805970050c11be30320cf1",
-    "first_learning_pending": 4,
+    "first_learning_pending": 3,
     "stale_learning": 111,
     "updated_on": "2026-12-12",
-    "current": 3,
-    "completed_source_refreshes": 3,
+    "current": 4,
+    "completed_source_refreshes": 4,
     "behavioral_tests_run": 0
   },
   "jobs": [
@@ -165,9 +165,9 @@
       "role": "instagram_specialist",
       "stable_id": "instagram-specialist",
       "portable_profile_id": 118,
-      "observed_learning_state": "READY_TO_LEARN",
-      "verified_learning_records": 0,
-      "registered_sources": 17,
+      "observed_learning_state": "CURRENT",
+      "verified_learning_records": 5,
+      "registered_sources": 25,
       "minimum_independent_sources": 3,
       "refresh_hours": 72,
       "focus": [
@@ -192,9 +192,16 @@
         "Representative read-only/draft test and independent QA",
         "Direct provider response for any authorized external action"
       ],
-      "training_status": "PENDING",
-      "behavioral_test_status": "NOT_RUN",
-      "independent_qa_status": "NOT_RUN"
+      "training_status": "SOURCE_REFRESHED_PROVIDER_BLOCKED",
+      "behavioral_test_status": "BLOCKED_PROVIDER_CONNECTION",
+      "independent_qa_status": "NOT_RUN",
+      "last_learning_at": "2026-12-12T12:15:55Z",
+      "evidence_refs": [
+        "docs/research/agent-learning/INSTAGRAM_SPECIALIST_REFRESH_2026-12-12.md",
+        "docs/standards/INSTAGRAM_SPECIALIST_AGENT.md",
+        ".agents/skills/instagram-specialist/SKILL.md",
+        "docs/evals/INSTAGRAM_SPECIALIST_REGRESSION.md"
+      ]
     },
     {
       "sequence": 5,
@@ -4139,9 +4146,10 @@
     }
   ],
   "progress": {
-    "source_refreshes_completed": 3,
+    "source_refreshes_completed": 4,
     "behavioral_tests_passed": 0,
     "independent_qa_passed": 0,
-    "next_agent": "Instagram Specialist Agent"
+    "provider_blocked": 1,
+    "next_agent": "Sales Intelligence Agent"
   }
 }
