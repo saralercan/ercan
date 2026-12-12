@@ -25,6 +25,7 @@ skill = (ROOT / ".agents/skills/instagram-specialist/SKILL.md").read_text(encodi
 regression = (ROOT / "docs/evals/INSTAGRAM_SPECIALIST_REGRESSION.md").read_text(encoding="utf-8")
 routing = (ROOT / "docs/standards/QUALIFIED_AGENT_ROUTING.md").read_text(encoding="utf-8")
 bridge = (ROOT / "docs/standards/CODEX_NATIVE_AGENT_BRIDGE.md").read_text(encoding="utf-8")
+runtime_router = (ROOT / "supabase/functions/ercan-os-api/index.ts").read_text(encoding="utf-8")
 
 require(manifest.get("runtime_agent_count") == 118 == len(manifest["agents"]), "runtime manifest contains all 118 registered agents")
 require(manifest.get("active_agent_count") == 118, "live registry snapshot records 118 active agents")
@@ -60,5 +61,7 @@ require("no Instagram, Shopify, web-browser" in skill, "skill accurately describ
 require("10/10 PASS" in regression and "NOT RUN" in regression, "regression report distinguishes policy checks from behavioral tests")
 require("/instagram" in routing.lower(), "qualified routing includes Instagram command")
 require("instagram-specialist" in bridge.lower(), "Codex native bridge registers the Instagram specialist role")
+require("agents: ['Instagram Specialist Agent','Social Media Director','Social Media Intelligence Agent','Social Creative Agent']" in runtime_router, "live API router dispatches Instagram specialist")
+require("if (candidate.project_id && candidate.project_id !== project?.id) return" in runtime_router, "live API router enforces selected-project scope for project-bound specialists")
 
 print("PASS: Instagram Specialist structural contract validated.")
