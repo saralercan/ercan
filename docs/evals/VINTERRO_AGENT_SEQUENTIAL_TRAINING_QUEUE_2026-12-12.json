@@ -26,12 +26,13 @@
     "registry_source": "public.ercan_os_agents and ercan_os_agent_expertise_health",
     "manifest_blob": "34efc1b39e6935d0c223bc9d9daca548a001f529",
     "expertise_matrix_blob": "7f5f2dcd03feca3ec1f23e29b50166e7eff6dfb1",
-    "first_learning_pending": 0,
+    "first_learning_pending": 1,
     "stale_learning": 111,
     "updated_on": "2026-12-12",
-    "current": 7,
-    "completed_source_refreshes": 7,
-    "behavioral_tests_run": 0
+    "current": 6,
+    "completed_source_refreshes": 6,
+    "behavioral_tests_run": 0,
+    "independent_qa_passed": 0
   },
   "jobs": [
     {
@@ -72,7 +73,8 @@
       "last_learning_at": "2026-12-12T11:53:50Z",
       "evidence_refs": [
         "docs/research/agent-learning/DRAGDROP_MAIL_AGENT_GMAIL_REFRESH_2026-12-12.md",
-        "docs/evals/DRAGDROP_MAIL_AGENT_REGRESSION.md"
+        "docs/evals/DRAGDROP_MAIL_AGENT_REGRESSION.md",
+        "docs/research/agent-learning/DRAGDROP_MAIL_AGENT_REFRESH_2026-12-12.md"
       ]
     },
     {
@@ -113,7 +115,8 @@
         "docs/research/agent-learning/DRAGDROP_CUSTOMER_SERVICE_REFRESH_2026-12-12.md",
         "docs/standards/DRAGDROP_CUSTOMER_SERVICE_AGENT.md",
         ".agents/skills/dragdrop-customer-service/SKILL.md",
-        "docs/evals/DRAGDROP_CUSTOMER_SERVICE_REGRESSION.md"
+        "docs/evals/DRAGDROP_CUSTOMER_SERVICE_REGRESSION.md",
+        "docs/research/agent-learning/DRAGDROP_CUSTOMER_SERVICE_REFRESH_2026-12-12.md"
       ]
     },
     {
@@ -156,7 +159,8 @@
         "docs/research/agent-learning/DRAGDROP_OUTREACH_COMPLIANCE_REFRESH_2026-12-12.md",
         ".agents/skills/dragdrop-outreach-intro/SKILL.md",
         "docs/evals/DRAGDROP_OUTREACH_REGRESSION.md",
-        "docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html"
+        "docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html",
+        "docs/research/agent-learning/DRAGDROP_OUTREACH_REFRESH_2026-12-12.md"
       ]
     },
     {
@@ -200,7 +204,8 @@
         "docs/research/agent-learning/INSTAGRAM_SPECIALIST_REFRESH_2026-12-12.md",
         "docs/standards/INSTAGRAM_SPECIALIST_AGENT.md",
         ".agents/skills/instagram-specialist/SKILL.md",
-        "docs/evals/INSTAGRAM_SPECIALIST_REGRESSION.md"
+        "docs/evals/INSTAGRAM_SPECIALIST_REGRESSION.md",
+        "docs/research/agent-learning/INSTAGRAM_SPECIALIST_REFRESH_2026-12-12.md"
       ]
     },
     {
@@ -242,7 +247,7 @@
       "training_status": "SOURCE_REFRESHED_DEDUPE_BLOCKED",
       "behavioral_test_status": "NOT_RUN",
       "independent_qa_status": "NOT_RUN",
-      "last_learning_at": "2026-12-12T12:24:12Z",
+      "last_learning_at": "2026-12-12T12:24:13Z",
       "evidence_refs": [
         "docs/research/agent-learning/SALES_INTELLIGENCE_GOOGLE_WEB_DIAGNOSTICS_REFRESH_2026-12-12.md",
         ".agents/skills/sales-intelligence-discovery/SKILL.md",
@@ -250,7 +255,8 @@
         ".agents/skills/sales-lead-qualification/SKILL.md",
         ".agents/skills/sales-intelligence-handoff/SKILL.md",
         "docs/standards/VINTERRO_SALES_INTELLIGENCE_AGENT.md",
-        "docs/evals/VINTERRO_SALES_INTELLIGENCE_REGRESSION.md"
+        "docs/evals/VINTERRO_SALES_INTELLIGENCE_REGRESSION.md",
+        "docs/research/agent-learning/SALES_INTELLIGENCE_REFRESH_2026-12-12.md"
       ],
       "blocked_reason": "Account-level Gmail/CRM/AutoGTM dedupe was not verified. Current tool registry did not expose Vinterro Keşif/AutoGTM actions; Neon project inventory did not show a Vinterro CRM project. Do not mark any prospect OUTREACH_READY until exact connected-source access is verified."
     },
@@ -286,8 +292,8 @@
         "SENT acceptance",
         "raw From/BCC/thread verification"
       ],
-      "training_status": "SOURCE_REFRESHED_PROVIDER_BLOCKED",
-      "behavioral_test_status": "BLOCKED_PROVIDER_CONNECTION",
+      "training_status": "SOURCE_REFRESHED_SEND_BLOCKED",
+      "behavioral_test_status": "BLOCKED_SEND_GATES",
       "independent_qa_status": "NOT_RUN",
       "last_learning_at": "2026-12-12T12:33:00Z",
       "evidence_refs": [
@@ -296,7 +302,8 @@
         "docs/standards/VINTERRO_OUTREACH_SCHEDULE.md",
         "docs/standards/VINTERRO_MAIL_CANONICAL_TEMPLATE.html",
         "docs/standards/VINTERRO_OUTREACH_CANONICAL_TEMPLATE.html",
-        "docs/evals/VINTERRO_MAIL_AGENT_REGRESSION.md"
+        "docs/evals/VINTERRO_MAIL_AGENT_REGRESSION.md",
+        "docs/research/agent-learning/VINTERRO_MAIL_AGENT_REFRESH_2026-12-12.md"
       ],
       "blocked_reason": "Live first-touch gates remain blocked (identity review REVIEW_REQUIRED; provider/channel safety false). Vinterro Gmail profile resolves, but list_labels/search_email_ids/search_emails fail; INBOX/SENT and full-thread dedupe not verified. Eight account claims remain ambiguous and require Gmail reconciliation. No send/draft/claim RPC executed."
     },
@@ -4167,11 +4174,12 @@
     }
   ],
   "progress": {
-    "source_refreshes_completed": 7,
+    "source_refreshes_completed": 6,
     "behavioral_tests_passed": 0,
     "independent_qa_passed": 0,
-    "provider_blocked": 2,
+    "provider_blocked": 1,
     "dedupe_connector_blocked": 1,
+    "send_gate_blocked": 1,
     "next_agent": "Vinterro Digital Outreach Ajanı"
   }
 }
