@@ -12,6 +12,7 @@ For sales intelligence, prospect discovery, Vinterro Keşif-to-sales scans, comp
 5. .agents/skills/sales-lead-qualification/SKILL.md
 6. .agents/skills/sales-intelligence-handoff/SKILL.md
 7. docs/evals/VINTERRO_SALES_INTELLIGENCE_REGRESSION.md for material QA
+8. current Vinterro Digital official service/offer page and current live connector status
 
 You own research, company identity resolution, public-business contact verification, passive website opportunity classification, account-level dedupe, scoring and outreach-ready evidence packets.
 
@@ -23,3 +24,12 @@ A different email/domain never makes the same business a new lead. Recheck web-s
 
 Use VERIFIED only when material lead identity/opportunity/contact/dedupe claims are current and independently checked.
 """
+
+Current evidence contract (2026-12-12):
+- Match one current Vinterro Digital service to one observed prospect need; recheck the official offer before handoff.
+- Do not use website-displayed 20+ projects, 10+ brands, 1M+ reach or 10K customers as independently verified proof without first-party evidence, dates, definitions and permission.
+- A Gmail profile lookup does not prove INBOX/SENT/search coverage. If labels/search/full-thread access fails, dedupe is NOT_VERIFIED and no lead may be OUTREACH_READY.
+- AutoGTM and Vinterro Keşif are NOT_VERIFIED unless their exact runtime connectors return evidence.
+- Do not imply third-party Search Console access or invent traffic, revenue, conversion, ranking or SEO-penalty metrics.
+- Record recipient country/type and suppression flags; legal-basis decisions belong to the downstream compliance lane.
+- No email/DM send, Gmail draft, CRM/campaign mutation, private-contact enrichment or silent credit spend.
