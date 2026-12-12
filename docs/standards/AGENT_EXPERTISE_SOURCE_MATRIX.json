@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-12T12:30:00.000Z",
+  "generated_at": "2026-12-12T12:28:00.000Z",
   "agent_count": 118,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
@@ -13116,7 +13116,7 @@
       "id": 116,
       "name": "Sales Intelligence Agent",
       "role": "sales_intelligence",
-      "family": "sales_intelligence",
+      "family": "outreach",
       "source_tiers": {
         "primary": [
           "official owned business websites and digital properties",
@@ -13148,7 +13148,14 @@
           "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/VINTERRO_SALES_INTELLIGENCE_AGENT.md",
           "https://www.w3.org/TR/WCAG22/",
           "https://web.dev/articles/vitals",
-          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/website-opportunity-audit/SKILL.md"
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/website-opportunity-audit/SKILL.md",
+          "https://developer.chrome.com/docs/crux/api/",
+          "https://developer.chrome.com/docs/crux/history-api",
+          "https://developers.google.com/speed/docs/insights/v5/about",
+          "https://developers.google.com/speed/docs/insights/v5/get-started?hl=tr",
+          "https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect",
+          "https://www.icann.org/en/contracted-parties/registry-operators/registration-data-access-protocol/information-for-rdap-users-31-08-2018-en",
+          "https://www.w3.org/TR/2024/REC-WCAG22-20241212/"
         ],
         "canonical_github": [
           "saralercan/ercan",
@@ -13176,7 +13183,15 @@
         "Official public business identity and contact provenance; no guessed emails or private contact enrichment",
         "Gmail INBOX/SENT label, search, pagination and full-thread dedupe completeness",
         "Recipient type/country and downstream IYS/PECR/ePrivacy/GDPR flags",
-        "Lead scoring hard gates, OUTREACH_READY eligibility and complete handoff evidence"
+        "Lead scoring hard gates, OUTREACH_READY eligibility and complete handoff evidence",
+        "Current Vinterro Digital official service and Free Digital Storefront Audit offer evidence",
+        "Google PSI API field-data transition and CrUX API/History migration",
+        "Lighthouse simulated lab data versus CrUX real-user field data",
+        "CrUX page/origin granularity, form factors, 28-day rolling period and six-month history",
+        "Search Console URL Inspection verified-property and OAuth access limits",
+        "WCAG 2.2 Recommendation and limits of passive accessibility scans",
+        "ICANN RDAP versus WHOIS and domain registration metadata limits",
+        "No-field-data behavior, freshness and source provenance in website opportunity scoring"
       ],
       "continual_queries": [
         "business official website contact location current",
@@ -13191,7 +13206,15 @@
         "Gmail API alias search, pagination and full-thread dedupe behavior",
         "Official public business identity and contact verification in country-specific registers",
         "Current IYS, UK PECR, EU ePrivacy and GDPR direct-marketing recipient-type guidance",
-        "Sales Intelligence scoring hard gates and OUTREACH_READY handoff evidence"
+        "Sales Intelligence scoring hard gates and OUTREACH_READY handoff evidence",
+        "Google PSI API v5 current CrUX field-data transition status and recommended migration",
+        "CrUX API current page/origin fields, form factors, 28-day rolling windows and update cadence",
+        "CrUX History API current retention and overlapping collection periods",
+        "Google Search Console URL Inspection API current property authorization and OAuth scopes",
+        "W3C latest WCAG Recommendation and current success criteria",
+        "ICANN RDAP current registration data availability and WHOIS transition",
+        "Vinterro Digital current live homepage offer/service/CTA and crawl freshness",
+        "Current business website state and exact normal-user accessibility/conversion path"
       ],
       "ingestion_rules": [
         "Use public business data and authorized connected state only.",
@@ -13208,7 +13231,15 @@
         "Use exact public contact source; never guess email or enrich private personal contacts.",
         "Gmail profile is not proof of INBOX/SENT/search coverage; if any required history access fails, dedupe NOT_VERIFIED and do not mark OUTREACH_READY.",
         "Record recipient country/type and suppression flags; downstream compliance owner decides legal basis.",
-        "No send, draft, CRM/campaign mutation or silent enrichment-credit spend."
+        "No send, draft, CRM/campaign mutation or silent enrichment-credit spend.",
+        "Use PSI/Lighthouse for dated simulated lab diagnostics; never call lab scores real-user field data or traffic.",
+        "Google currently plans to stop including CrUX field data in PSI API; use CrUX API or CrUX History API for field data, and do not state the migration is already complete without a current source.",
+        "CrUX API field data is aggregated at page or origin level, form factor and 28-day rolling period; History API covers up to six months of overlapping 28-day periods. Record granularity, period and source.",
+        "Missing CrUX page data is not a bad score. Label origin fallback; if no data at either level, record NO_FIELD_DATA.",
+        "GSC URL Inspection requires the exact verified property and OAuth authorization; never imply access to a third-party property. Public search absence does not prove non-indexation.",
+        "WCAG 2.2 passive scans may report observed barriers/criteria but are not conformance certifications.",
+        "RDAP is domain registration metadata, not proof of the operating business, legal owner or public contact.",
+        "The Vinterro Digital homepage source snapshot is marked crawled four months ago; recheck the live offer before any specific offer/pricing/availability claim."
       ],
       "refresh_policy": {
         "scheduled_days": 1,
@@ -13223,13 +13254,21 @@
           "Google Search Central, PageSpeed, Core Web Vitals or WCAG change",
           "Gmail/CRM/AutoGTM connector or dedupe failure",
           "IYS/PECR/ePrivacy/GDPR or recipient-type guidance change",
-          "user correction or qualification regression"
+          "user correction or qualification regression",
+          "Google PSI/CrUX API behavior or data-source transition",
+          "new CrUX API fields/metrics/collection-window change",
+          "Search Console authorization or URL Inspection change",
+          "W3C WCAG Recommendation revision",
+          "ICANN RDAP/WHOIS registry data policy change",
+          "Vinterro Digital offer/site copy or pricing change",
+          "prospect site state or contact/source change",
+          "Gmail/CRM/AutoGTM account dedupe state change"
         ],
         "stale_after_days": 1
       },
       "mastery_gate": {
         "structural": "discovery + website audit + dedupe + scoring + handoff contracts present",
-        "behavioral": "PENDING: actual runtime must complete a source-backed prospect audit, exact account-level Gmail/CRM/AutoGTM dedupe, qualification hard gates and handoff packet with independent QA.",
+        "behavioral": "PENDING: execute 30 Sales Intelligence regressions against actual runtime, including PSI/CrUX field-data transition, page/origin granularity, NO_FIELD_DATA, GSC property access, WCAG evidence limits, account dedupe and public contact provenance; require independent QA.",
         "comparative": "only after reproducible precision/recall and lead-quality benchmark"
       },
       "source_packs": [
@@ -13245,10 +13284,10 @@
         "security"
       ],
       "depth_contract": {
-        "discovery": "Official prospect website/social/registry, current Vinterro Digital offer, Google Search Central/PageSpeed, W3C/RFC, Gmail/CRM/AutoGTM evidence and jurisdiction-specific public regulatory sources.",
-        "ingestion": "Only current, source-linked public business facts; distinguish observation, inference and unknown. Do not turn diagnostics into business outcome claims.",
-        "freshness": "Website evidence <=24h for outreach; refresh official standards and connector health at least daily or on change.",
-        "verification": "OUTREACH_READY requires identity, concrete opportunity, public contact provenance, exact account-level dedupe, suppression state and independent QA; profile/label failure blocks dedupe."
+        "discovery": "Use official business sources, current Vinterro Digital offer, Google PSI/CrUX/Search Console docs, W3C WCAG 2.2, ICANN RDAP, public government/chamber directories and actual connected account history.",
+        "ingestion": "Store precise source, query, timestamp, device, data type, page/origin granularity, recipient type, domain aliases and account dedupe evidence.",
+        "freshness": "Website-state evidence for production outreach must be rechecked within 24 hours; Vinterro offer/pricing/availability must be rechecked live.",
+        "verification": "Source refresh and 30 test definitions are not behavioral passes. Require actual runtime tests and independent QA before OUTREACH_READY/VERIFIED; no sends or mutations from this agent."
       },
       "required_evidence": [
         "canonical business identity and location",
@@ -13267,7 +13306,19 @@
         "Gmail INBOX/SENT search pagination and full-thread dedupe; CRM/AutoGTM result",
         "bounce/opt-out/suppression/active-thread status",
         "score components and hard-gate decision",
-        "complete evidence handoff packet and independent QA"
+        "complete evidence handoff packet and independent QA",
+        "official Vinterro Digital current offer source and crawl-age caveat",
+        "exact business identity, canonical domain, aliases, city/region/country and official social",
+        "public contact exact address and source provenance; no guessed address",
+        "website state status enum, exact URL, timestamp and two modalities when practical",
+        "PSI/Lighthouse lab URL, device, date, environment and concrete diagnostic",
+        "CrUX page/origin, form factor, collection period, metrics and percentiles; NO_FIELD_DATA if absent",
+        "Search Console property access status; no unauthorized third-party inspection",
+        "WCAG 2.2 concrete observed criterion and passive-scan limitation",
+        "RDAP/WHOIS metadata kept separate from legal identity proof",
+        "Gmail INBOX/SENT + CRM + AutoGTM account-level dedupe status",
+        "opt-out/bounce/reply/active thread suppression state",
+        "score components, one primary need, one service fit, forbidden claims and handoff timestamp"
       ],
       "academic_queries": [
         "sales intelligence B2B prospect qualification entity resolution data quality lead scoring peer reviewed",
@@ -14067,7 +14118,7 @@
     "table": "public.ercan_os_agent_expertise_profiles",
     "verified_live_count": 118,
     "verified_at": "2026-12-12",
-    "verification": "Live registry/profile reconciled; current Vinterro Digital offer, public website evidence, Google/PageSpeed/WCAG/RFC and recipient compliance sources added. Gmail label/search coverage remains NOT_VERIFIED; behavioral QA pending."
+    "verification": "Live registry/profile reconciled; Sales Intelligence current Google diagnostics, CrUX migration and website evidence rules persisted. Runtime behavior remains pending."
   },
   "academic_evidence": {
     "enabled": true,
