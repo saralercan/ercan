@@ -68,7 +68,7 @@ For material storefront generation/modernization, visual editing, localization, 
 
 ## Customer service & mail runtime
 
-For any customer/designer/brand/partner communication task, load `docs/standards/DRAGDROP_MAIL_AGENT.md` and `.agents/skills/dragdrop-mail-agent/SKILL.md`.
+For any customer/designer/brand/partner communication task, load `docs/standards/DRAGDROP_MAIL_AGENT.md`, `docs/standards/DRAGDROP_CUSTOMER_SERVICE_AGENT.md`, `.agents/skills/dragdrop-mail-agent/SKILL.md` and `.agents/skills/dragdrop-customer-service/SKILL.md`.
 
 Runtime owners:
 - `Drag&Drop Outreach Ajanı` — cold first-touch designer/brand selection, alphabetical list progression, Gmail dedupe, verified product personalization and tanışma mail standard owner.
