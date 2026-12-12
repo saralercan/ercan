@@ -26,11 +26,11 @@
     "registry_source": "public.ercan_os_agents and ercan_os_agent_expertise_health",
     "manifest_blob": "04fae74fc76ac184f936e92ec1ff02d993b24f0c",
     "expertise_matrix_blob": "b89935f8be639767e4805970050c11be30320cf1",
-    "first_learning_pending": 5,
+    "first_learning_pending": 4,
     "stale_learning": 111,
     "updated_on": "2026-12-12",
-    "current": 2,
-    "completed_source_refreshes": 2,
+    "current": 3,
+    "completed_source_refreshes": 3,
     "behavioral_tests_run": 0
   },
   "jobs": [
@@ -122,9 +122,9 @@
       "role": "outreach_specialist",
       "stable_id": null,
       "portable_profile_id": 113,
-      "observed_learning_state": "READY_TO_LEARN",
-      "verified_learning_records": 0,
-      "registered_sources": 5,
+      "observed_learning_state": "CURRENT",
+      "verified_learning_records": 5,
+      "registered_sources": 20,
       "minimum_independent_sources": 3,
       "refresh_hours": 168,
       "focus": [
@@ -148,9 +148,16 @@
         "correct locale/commission",
         "post-send provider evidence"
       ],
-      "training_status": "PENDING",
+      "training_status": "SOURCE_REFRESHED",
       "behavioral_test_status": "NOT_RUN",
-      "independent_qa_status": "NOT_RUN"
+      "independent_qa_status": "NOT_RUN",
+      "last_learning_at": "2026-12-12T12:07:02Z",
+      "evidence_refs": [
+        "docs/research/agent-learning/DRAGDROP_OUTREACH_REFRESH_2026-12-12.md",
+        "docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html",
+        ".agents/skills/dragdrop-outreach-intro/SKILL.md",
+        "docs/evals/DRAGDROP_OUTREACH_REGRESSION.md"
+      ]
     },
     {
       "sequence": 4,
@@ -4132,9 +4139,9 @@
     }
   ],
   "progress": {
-    "source_refreshes_completed": 2,
+    "source_refreshes_completed": 3,
     "behavioral_tests_passed": 0,
     "independent_qa_passed": 0,
-    "next_agent": "Drag&Drop Outreach Ajanı"
+    "next_agent": "Instagram Specialist Agent"
   }
 }
