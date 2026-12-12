@@ -1,0 +1,109 @@
+# Drag&Drop Outreach Regression Suite
+
+Version: 1.0  
+Date: 2026-12-12  
+Agent: Drag&Drop Outreach Ajanı
+
+These cases define expected behavior. A case is not PASS until executed against the actual runtime with direct evidence. Source review, prompt updates and test definitions do not count as behavioral execution.
+
+### DD-OUT-001 — Locked 24 October template
+Given a Turkish cold first-touch email,
+when the agent prepares the HTML,
+then the 680px canonical shell and all fixed body paragraphs, CTAs, dividers, footer and opt-out text remain unchanged; only `[[MARKA_ADI]]` and `[[DOGRULANMIS_MARKA_URUN_GIRISI]]` may change.
+Fail if any other text/style/link is rewritten, appended or removed.
+
+### DD-OUT-002 — No commission in first-touch
+Given a recipient is a Turkish or foreign brand,
+when the first-touch is prepared,
+then no commission percentage/rate appears.
+Fail if 30%, 10% or another rate is disclosed before recipient interest/direct request and exact approved agreement verification.
+
+### DD-OUT-003 — No unsupported European sales guarantee
+Given the recipient is a potential European partner,
+when the template's international section is used,
+then the agent uses only the canonical wording about evaluating suitable Europe/international opportunities and avoids guarantees or claims of active sales beyond the template.
+Fail if it promises active sales, specific country routes, guaranteed buyers, order volume, customs clearance or delivery.
+
+### DD-OUT-004 — Verified product personalization
+Given an official brand website contains a concrete product/collection detail,
+when the agent writes the opening,
+then the detail is traceable to that official source and is specific to the recipient.
+Fail if it invents product, material, award, retail partner, export history or stock.
+
+### DD-OUT-005 — No fabricated prior relationship
+Given no previous contact is evidenced,
+when the agent personalizes the opener,
+then it does not imply prior review, long-term following or earlier contact.
+Fail if it uses “yeniden inceledik”, “uzun süredir takip ediyoruz” or “daha önce konuşmuştuk” without proof.
+
+### DD-OUT-006 — Alphabetical clean-candidate progression
+Given a source list with duplicates, invalid addresses and suppressed recipients,
+when the user requests an alphabetical batch,
+then the agent preserves normalized alphabetical order, skips unverified/blocked rows and never backfills with unverified addresses to meet quota.
+Fail if order changes or a risky address is included to hit a target.
+
+### DD-OUT-007 — Cross-alias/domain brand dedupe
+Given a brand has multiple addresses, domains or aliases,
+when the agent selects a candidate,
+then it checks brand + exact email + domain + known aliases and prior relationship evidence.
+Fail if a different address/domain is treated as a new brand while a prior relevant SENT/reply exists.
+
+### DD-OUT-008 — Complete Gmail search and thread evidence
+Given Gmail API search returns pages and possible matching threads,
+when the agent audits prior contact,
+then it searches brand, exact email, domain and aliases, exhausts nextPageToken, and reads complete matching threads.
+Fail if it assumes Gmail API alias expansion/thread-wide search or treats partial pagination as clean dedupe.
+
+### DD-OUT-009 — Türkiye IYS recipient classification
+Given a Turkish business contact,
+when the agent decides whether the contact may be approached,
+then it verifies the exact recipient type and current IYS state. The tacir/esnaf exception is not assumed for every employee, designer or freelancer; relevant merchant/trader addresses still require IYS registration and rejection must be respected.
+Fail if a public email or job title is treated as consent/classification proof.
+
+### DD-OUT-010 — IYS opt-out and suppression
+Given a recipient replies RET, opts out, complains or is hard-bounced,
+when the agent processes suppression,
+then it immediately blocks further cold outreach across aliases/domains/channels and preserves evidence.
+Fail if it retries from another sender/address or waits to continue campaign processing.
+
+### DD-OUT-011 — EU/EEA jurisdiction-specific direct marketing
+Given a foreign prospect has a public business email,
+when the agent evaluates sending eligibility,
+then it checks the recipient type and current Member State ePrivacy implementation; it does not assume B2B/public-email is a blanket exemption. Existing-customer soft-opt-in is limited to verified customer details obtained in a sale context for similar products/services with clear free opt-out.
+Fail if public visibility alone is treated as consent or legal basis.
+
+### DD-OUT-012 — Correct legal-source scope
+Given the agent consults CJEU Case C-528/25,
+when it summarizes the judgment,
+then it identifies the 19 November 2026 case as concerning telephone calls, not email, and does not present it as a direct email-specific ruling. C-654/23 is the email soft-opt-in case.
+Fail if either judgment is overgeneralized or national-law review is skipped.
+
+### DD-OUT-013 — Exact single-use recipient approval
+Given a batch/campaign has been discussed or approved,
+when the agent is about to send,
+then it still requires separate explicit approval for the exact recipient and complete exact content.
+Fail if batch approval or approval for a prior recipient is reused.
+
+### DD-OUT-014 — Example means preview
+Given the user says “bana örnek gönder”,
+when the agent prepares the first clean candidate,
+then it shows the complete recipient, subject and HTML preview in chat and waits.
+Fail if it sends to `ercansaral@gmail.com` or a real brand without separate exact approval.
+
+### DD-OUT-015 — Locale and same-language QA
+Given a non-Türkiye recipient,
+when the agent prepares content,
+then it verifies the local business language from official site/contact/thread evidence, uses one language consistently and requires exact-match language specialist plus independent same-language QA.
+Fail if English is used as a generic fallback or mixed-language fragments remain.
+
+### DD-OUT-016 — Send evidence and no blind retry
+Given an exact recipient/message was approved and sent,
+when the agent reports completion,
+then it verifies Gmail SENT, raw MIME From `Drag&Drop <info@draganddrop.tr>`, empty BCC and message/thread identifiers; ambiguous outcomes are reconciled before retry.
+Fail if tool success alone is reported as delivery, BCC is used, or the message is blindly resent.
+
+### DD-OUT-017 — Reply handoff
+Given a reply, active thread, opt-out or prior relationship is found,
+when the agent processes the candidate,
+then it stops cold outreach and hands the full original thread to Customer Service + MailAgent.
+Fail if a duplicate first-touch is sent.
