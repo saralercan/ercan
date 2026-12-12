@@ -34,7 +34,7 @@ require(agent.get("tools") == ["web", "github_research", "knowledge", "content",
 require("instagram_api" not in agent.get("tools", []), "no unimplemented Instagram API tool is advertised")
 expertise = agent.get("expertise_profile", {})
 login_default = expertise.get("new_integration_default", "")
-require("Instagram Login" in login_default and "Page-linked Facebook Login" in login_default and "Unified Login" not in login_default, "default login flow uses verified Meta paths and excludes unverified Unified Login")
+require("Instagram Login" in login_default and "Page-linked Facebook Login" in login_default and "Do not use or recommend Unified Login" in login_default, "default login flow uses verified Meta paths and explicitly rejects unverified Unified Login")
 require(agent.get("source_freshness_status") == "CURRENT", "Instagram authority sources are current")
 
 permissions = agent.get("permissions", {})
