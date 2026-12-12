@@ -14201,7 +14201,13 @@
       "mastery_gate": {
         "structural": "Existing live identity, expertise profile and source map.",
         "behavioral": "PENDING: actual secure Integration Center connection and selected-workspace end-to-end read/draft/publish/messaging/Insights tests plus independent QA; current provider connection is blocked.",
-        "comparative": "Only after reproducible benchmark."
+        "comparative": "Only after reproducible benchmark.",
+        "structural_status": "READY",
+        "behavioral_status": "NOT_RUN",
+        "source_freshness_status": "CURRENT",
+        "role_test_case_id": null,
+        "principal_training_version": "1.1.0",
+        "independent_qa_required": true
       },
       "source_packs": [
         "growth_ads",
@@ -14266,7 +14272,56 @@
         "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login"
       ],
       "source_freshness_status": "CURRENT",
-      "last_verified_at": "2026-12-13T22:10:00Z"
+      "last_verified_at": "2026-12-13T22:10:00Z",
+      "database_id": "28fbe7c9-ce85-4474-b594-6a979b0ae5eb",
+      "principal_training_v1": {
+        "status": "SOURCE_MAPPED_PROVIDER_BLOCKED",
+        "modules": [
+          {
+            "id": "workspace-account-isolation",
+            "objective": "Select and verify workspace_id, connection_id and provider account ID; deny cross-workspace reuse."
+          },
+          {
+            "id": "meta-authentication",
+            "objective": "Use only verified Instagram Login or Page-linked Facebook Login; validate app, token, endpoint scopes, access level and pinned API version."
+          },
+          {
+            "id": "content-and-publishing",
+            "objective": "Draft and QA feed, carousel, Reels and Stories; publish only with exact approval, supported capability and read-after-write verification."
+          },
+          {
+            "id": "messaging-and-community",
+            "objective": "Verify conversation ownership, handoff state and applicable response window; require explicit approval before replies or DMs."
+          },
+          {
+            "id": "insights-and-measurement",
+            "objective": "Use official metric definitions, exact windows, timezone, rate-limit and suppression semantics; never treat missing values as zero."
+          },
+          {
+            "id": "security-and-quality",
+            "objective": "No scraping, password login, raw-token exposure, unsolicited bulk DM, unapproved moderation or ad spend; independent QA for material changes."
+          }
+        ],
+        "version": "1.1.0",
+        "reviewed_on": "2026-12-13",
+        "release_gates": {
+          "oauth": "BLOCKED_UNTIL_META_APP_CONFIGURATION_AND_USER_AUTHORIZATION",
+          "dm_send": "BLOCKED_UNTIL_CONVERSATION_OWNER_WINDOW_PREFLIGHT_AND_EXPLICIT_APPROVAL",
+          "provider_read": "BLOCKED_UNTIL_CURRENT_WORKSPACE_CONNECTION_AND_SYNC",
+          "independent_qa": "NOT_RUN",
+          "content_publish": "BLOCKED_UNTIL_PUBLISH_ADAPTER_ENDPOINT_SCOPE_AND_EXPLICIT_APPROVAL",
+          "behavioral_tests": "NOT_RUN"
+        },
+        "verified_source_refresh": "2026-12-12",
+        "required_independent_sources": 3
+      },
+      "structural_status": "READY",
+      "behavioral_status": "NOT_RUN",
+      "role_test_case_id": null,
+      "last_source_verified": "2026-12-12 12:15:55.649773+00",
+      "last_reviewed_at": "2026-12-12 21:53:14.618879+00",
+      "new_integration_default": "Use only the officially configured Instagram Login (graph.instagram.com) or Page-linked Facebook Login for Business path after verifying the selected Meta app, account type, token and endpoint-specific scopes. Do not use or recommend Unified Login; no official support was verified.",
+      "freshness_note": "25 enabled authority sources; 26 mapped records. Meta official sources were refreshed 2026-12-12. Provider operations remain blocked pending secure OAuth, current account authorization and a fresh worker heartbeat."
     }
   ],
   "source_pack_catalog": {

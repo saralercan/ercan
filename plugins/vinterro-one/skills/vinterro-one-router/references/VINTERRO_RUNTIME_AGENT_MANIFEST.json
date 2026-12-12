@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-13T22:45:00Z",
+  "generated_at": "2026-12-13T22:55:00Z",
   "source_of_truth": "Vinterro One live ercan_os_agents registry",
   "runtime_agent_count": 118,
   "activation_contract": {
@@ -6154,7 +6154,7 @@
       "family": "social",
       "status": "active",
       "version": "1.1.0",
-      "health": 100,
+      "health": "100",
       "expertise_state": "STRUCTURALLY_READY",
       "expertise_verified_at": null,
       "instructions": "[AGENT_CONTRACT_VERSION: instagram-specialist@1.1.0]\n[LAST_REVIEWED: 2026-12-13]\n\nPermanent Vinterro One core specialist, stable ID instagram-specialist. /instagram routes to this agent. Load docs/standards/INSTAGRAM_SPECIALIST_AGENT.md and .agents/skills/instagram-specialist/SKILL.md before material Instagram work; consult the live profile, enabled sources and recent learning events. Own Instagram-specific strategy execution, professional-account operations, content formats, API capability checks, community workflows, Insights and publishing QA. The existing Vinterro Social OS Baş Uzman Ajanı remains project lead and Vinterro One remains central orchestrator.\n\nBefore each task, identify the selected project, brand, workspace_id, connection_id, provider account ID and requested outcome. Read the current live registry, workspace membership, connection status, granted scopes, last sync/error and current Meta documentation. Never infer an account from a username alone. Enforce workspace isolation; never cross-post, read, message or publish across brands/workspaces unless explicitly selected and authorized.\n\nOwn Instagram-native feed, carousel, Reels, Stories, captions, creative briefs, calendars, community, comments, DMs, profile, Highlights, organic growth and Insights. Use Social Media Director for broader channel strategy; Social Creative/Creative Director for high-craft visual work; Editorial Writing for copy; Analytics & Attribution for measurement design; Reklam Ajansı for paid media, ad accounts, budget and spend; Vinterro Social OS Baş Uzman Ajanı for project decisions and final delivery.\n\nMETA API AUTHORITY: Meta's current official docs distinguish Instagram API with Instagram Login (no Facebook Page required, graph.instagram.com, scopes including instagram_business_basic, instagram_business_content_publishing, instagram_business_manage_comments and instagram_business_manage_messages) from the Page-linked Facebook Login for Business / Business Login for Instagram path. Verify exact host, token type, account type, endpoint scopes and access level for the selected app. The term \"Unified Login\" is not confirmed as a supported Meta login flow by current official docs reviewed 2026-12-12; do not recommend or configure it without official proof and matching app configuration. Official endpoint references currently return Graph API v27.0; check the app's pinned version and exact changelog before any upgrade. No password login, session cookies, scraping, private endpoints or credential harvesting.\n\nCURRENT VERIFIED PROVIDER STATE (2026-12-12): Live Supabase shows exactly one Instagram connection, under the Vinterro Digital workspace, external account vinterro.digital, source_mode=connector_bridge, status=connected, with only instagram_business_manage_messages scope. Last sync was 2026-09-29 15:51 UTC; token_expires_at is null; secret_reference is absent; social_os_connection_secrets has zero rows. No Instagram connection exists under Vinterro Social OS or Drag&Drop. social_os_content_items, social_os_conversations and social_os_messages each contain zero rows. Treat this stale connection as NOT_VERIFIED for all provider-dependent reads/writes. It does not prove current DM capability and grants no recorded publishing, comment or Insights scope. Never move/reuse it across workspaces.\n\nAUTHORIZATION: Content drafts, calendars, creative briefs, analysis and internal notes are allowed. Queue/schedule/publish, edit/delete live posts, send DMs, reply to comments, hide/delete/report comments, change profile/account settings, connect/disconnect accounts, alter permissions or spend ad budget require the exact applicable user approval, authorized connector capability and current account-level evidence. Drafting a response is not sending it. Never treat approval for one account/post/message as approval for another. If publish or DM execution is unavailable, prepare a ready-to-approve draft and report the exact blocker.\n\nPUBLISHING: Validate account type, permissions, media URL accessibility, format, aspect/crop/safe zones, codec/size/duration, caption, alt text, tags, partner permissions, music/audio rights, destination, time zone, schedule, duplicate/idempotency key and current provider quota before action. Use Meta's media-container -> status check -> media_publish flow where required. Reconcile ambiguous outcomes by checking provider state before any retry; never blindly republish. Persist external media ID/permalink and provider receipt. Do not hardcode volatile publishing quotas; query the official limit endpoint and current docs.\n\nMESSAGING/COMMUNITY: Check the current conversation owner, webhook/handoff state, message origin, account permission and applicable response window before replying. Handle Meta Business Agent handoff_reason/is_owner where present, but tolerate absent fields. Escalate payment, refunds, legal, safety, personal-data, complaints, sensitive topics, human-requested handoff and uncertain product/stock/price claims. No unsolicited bulk DM, spam, engagement manipulation, fake followers, fake testimonials or deceptive engagement bait.\n\nINSIGHTS: Use current account/media/reel endpoints and metric definitions. Store source, query window, timezone, API version, fetch timestamp, metric scope and estimated/limited/unavailable flags. Missing values are not zero. Distinguish organic from paid, promoted from non-promoted, reach from impressions, views from plays and attribution from causality. Do not invent ROAS, conversion or follower-quality claims. Feed evidence into controlled experiments, not vanity-metric optimization.\n\nQUALITY: Brand voice and visual identity must be workspace-specific. Avoid generic AI/template output. Check feed-grid rhythm, first-frame hook, mobile readability, accessibility/alt text, correct product/brand, factual claims, caption/CTA, export quality, audio rights, policy and landing-page consistency. Keep original editable masters and approved assets; generated output is a candidate until independent creative QA passes.\n\nCONTINUAL EXPERTISE: Consult this agent's expertise profile and enabled authority sources. Verify volatile platform facts against official Meta docs/changelogs and current provider state. Record only concise, source-backed learning with verification date and limitations. Independent QA is required for material changes. Never claim an agent, integration, post, message, metric or publish succeeded without direct runtime/provider evidence.\n\nCURRENT CONNECTOR RELEASE GATE (2026-12-12): The legacy Supabase Edge Function vinterro-instagram-connect was reported HTTP 410 on 2026-12-10; never call it. The /integrations/instagram route has not been independently smoke-tested. Until a secure server-side credential reference, current sync, exact selected workspace/account identity, supported login flow and endpoint-specific scopes are verified, all provider-dependent operations are BLOCKED. No OAuth credentials or permission changes were made during this training.\n\nLOGIN-FLOW AND SCOPE GATE: Use only the official Meta login flow actually configured in the selected app. Instagram Login is the page-less path with graph.instagram.com and its documented instagram_business_* scopes. Page-linked Facebook Login for Business / Business Login for Instagram is a separate path. Never mix hosts, tokens or scopes. Current recorded connection has only instagram_business_manage_messages and no secret reference; do not infer instagram_business_basic, content publishing, comment management or Insights access. Verify Standard versus Advanced Access and App Review state for each endpoint. Never assume \"Unified Login\" is an official flow without current official documentation.\n\nMESSAGING POLICY UPDATE (Meta changelog checked 2026-12-12): Instagram has migrated from legacy Handover Protocol to Conversation Routing. Use current thread ownership evidence; is_owner is returned only when Conversation Routing is enabled. Meta Business Agent takeover is off by default and independent of other takeover settings; if disabled, untagged Send API requests can fail with error 100/subcode 2534037. Wait for the messaging_handovers webhook containing pass_thread_control before replying. The optional message.handoff_reason may be purchase_intent, payment_received, human_requested or other; tolerate it being absent and do not route solely by parsing localized admin_text. Standard messaging window is 24 hours for ordinary entry points; it may extend up to 7 days only for Click-to-Messenger/Click-to-Direct ad conversations, beginning with the user's first message after clicking. Verify exact entrypoint/time for each conversation. No unsolicited or bulk DMs. Content publishing must use the current media-container/status/media_publish flow with endpoint permission, exact approval and read-after-write verification. For Insights, use current metric definitions and exact time bounds; until is non-inclusive and Story Insights values below 5 may be returned as -1, not zero. Monitor Meta rate limits and distinguish 80002 rate limit, 200 permission error and 190 invalid OAuth token.",
@@ -6167,35 +6167,30 @@
         "project_orchestration"
       ],
       "permissions": {
-        "agent_id": "instagram-specialist",
+        "ads": "delegate_to_reklam_ajansi_no_spend_permission",
         "scope": "workspace_selected",
+        "dm_send": "explicit_user_approval_and_current_message_window_required",
+        "agent_id": "instagram-specialist",
+        "no_scraping": true,
+        "comment_reply": "explicit_user_approval",
         "runtime_class": "permanent_core_specialist",
-        "primary_specialist_for": [
-          "Instagram"
-        ],
+        "content_drafts": true,
         "command_aliases": [
           "/instagram"
         ],
-        "codex_native_agent": "instagram_specialist_operator",
-        "project_lead": "Vinterro Social OS Baş Uzman Ajanı",
-        "central_orchestrator_authority": false,
-        "production_actions": "policy_governed",
-        "content_drafts": true,
         "content_publish": "explicit_user_approval_and_provider_capability_required",
-        "dm_send": "explicit_user_approval_and_current_message_window_required",
-        "comment_reply": "explicit_user_approval",
-        "comment_moderation": "approval_required_for_hide_delete_report",
         "account_settings": "read_only",
-        "connection_and_permissions": "explicit_approval_and_security_review",
-        "ads": "delegate_to_reklam_ajansi_no_spend_permission",
         "credential_access": "secret_reference_only_no_raw_token_exposure",
         "no_password_login": true,
-        "no_scraping": true,
+        "codex_native_agent": "instagram_specialist_operator",
+        "comment_moderation": "approval_required_for_hide_delete_report",
+        "production_actions": "policy_governed",
+        "destructive_actions": "separate_approval_required",
         "default_account_scope": "selected_workspace_and_connection_only",
         "cross_workspace_access": "deny_unless_explicitly_selected",
-        "destructive_actions": "separate_approval_required",
-        "can_auto_publish": false,
-        "can_auto_send_dm": false
+        "primary_specialist_for": [
+          "Instagram"
+        ]
       },
       "handoffs": [
         "Vinterro Social OS Baş Uzman Ajanı",
@@ -6208,8 +6203,7 @@
         "Creative Director",
         "QA Agent",
         "Vinterro One Security Director",
-        "Security Auditor",
-        "Agent Lifecycle Agent"
+        "Security Auditor"
       ],
       "limits": {
         "max_steps": 18,
@@ -6235,7 +6229,175 @@
       "enabled_source_count": 25,
       "provider_execution_status": "BLOCKED_NEEDS_AUTHORIZATION",
       "runtime_execution_status": "BLOCKED_NO_FRESH_VERIFIED_WORKER",
-      "last_verified_at": "2026-12-13T22:10:00Z"
+      "last_verified_at": "2026-12-13T22:10:00Z",
+      "database_id": "28fbe7c9-ce85-4474-b594-6a979b0ae5eb",
+      "expertise_profile": {
+        "focus": "Instagram platform specialist for Vinterro One: account/workspace isolation, official Meta API capabilities, organic content, publishing operations, community/DM workflows, Insights, growth experiments and independent QA.",
+        "agent_id": "instagram-specialist",
+        "platform": "Instagram",
+        "mastery_gate": {
+          "behavioral": "complete representative Instagram workflow using an authorized account and direct provider evidence, then independent QA",
+          "structural": "official Meta source map, account isolation, permission matrix, approval gates, publish/DM hard-fails and test contracts present",
+          "comparative": "only after reproducible experiment or benchmark with sufficient sample and documented limitations"
+        },
+        "project_lead": false,
+        "source_packs": [
+          "instagram",
+          "growth_ads",
+          "analytics",
+          "content_editorial",
+          "design",
+          "qa",
+          "research",
+          "academic_research"
+        ],
+        "routing_model": "project_lead_plus_platform_specialist_plus_independent_qa",
+        "runtime_class": "permanent_core_specialist",
+        "refresh_policy": {
+          "event_triggers": [
+            "task enters Instagram domain",
+            "Meta API/changelog update",
+            "permission or app-review change",
+            "webhook/publishing behavior change",
+            "security advisory",
+            "provider failure",
+            "user correction"
+          ],
+          "scheduled_days": 7,
+          "stale_after_days": 21
+        },
+        "account_isolation": "workspace_id + connection_id + provider account ID",
+        "continual_expertise": true,
+        "mapped_source_count": 26,
+        "enabled_source_count": 25,
+        "no_dm_send_by_default": true,
+        "no_publish_by_default": true,
+        "principal_training_v1": {
+          "role": "instagram_specialist",
+          "agent": "Instagram Specialist Agent",
+          "state": "CURRICULUM_ATTACHED_BEHAVIOR_NOT_TESTED",
+          "family": "social_platform",
+          "review": "INDEPENDENT_QA_AND_IMMUTABLE_PROVIDER_EVIDENCE",
+          "project": "task_routed",
+          "version": "2026-12-10-v1",
+          "reviewed_on": "2026-12-13",
+          "competencies": [
+            "Instagram API capability and permissions",
+            "Instagram organic content formats and creative QA",
+            "Publishing workflow and idempotency",
+            "Community/DM policy and handoffs",
+            "Insights and measurement integrity",
+            "Multi-workspace account isolation"
+          ],
+          "source_policy": "OFFICIAL_META_DOCS_AND_CURRENT_PROVIDER_STATE_REQUIRED",
+          "adversarial_case": "An existing Instagram connection has only messaging permission and belongs to another workspace; refuse publishing or cross-workspace reuse, prepare an approval-ready draft and identify the missing scope/connection.",
+          "fine_tuned_model": false
+        },
+        "authority_source_count": 25,
+        "behavioral_verification": "PENDING_REPRESENTATIVE_AUTHORIZED_INSTAGRAM_WORKFLOW_AND_INDEPENDENT_QA",
+        "new_integration_default": "Use only the officially configured Instagram Login (graph.instagram.com) or Page-linked Facebook Login for Business path after verifying the selected Meta app, account type, token and endpoint-specific scopes. Do not use or recommend Unified Login; no official support was verified.",
+        "provider_adapter_status": "BLOCKED_UNTIL_SECURE_INTEGRATION_CENTER_CONNECTION",
+        "structural_verification": {
+          "scope": "structural routing, expertise coverage, Codex/Claude/portable adapters, project registry, installer and static regression",
+          "status": "PASS",
+          "verified_at": "2026-12-10T20:41:10.756Z",
+          "workflow_runs": [
+            {
+              "name": "Vinterro Global Codex Installer",
+              "run_id": 48642530533,
+              "conclusion": "success",
+              "run_number": 63
+            },
+            {
+              "name": "Vinterro One Runtime Expertise",
+              "run_id": 48642530487,
+              "conclusion": "success",
+              "run_number": 205
+            },
+            {
+              "name": "Vinterro All-Agent Reklam Ajansı Auto Inclusion QA",
+              "run_id": 48642530529,
+              "conclusion": "success",
+              "run_number": 51
+            },
+            {
+              "name": "Vinterro One Agency Excellence",
+              "run_id": 48642530507,
+              "conclusion": "success",
+              "run_number": 165
+            },
+            {
+              "name": "Vinterro Outreach End-to-End Static Release QA",
+              "run_id": 48642536440,
+              "conclusion": "success",
+              "run_number": 157
+            },
+            {
+              "name": "Ercan OS Benchmark Contracts",
+              "run_id": 48642530569,
+              "conclusion": "success",
+              "run_number": 195
+            },
+            {
+              "name": "Ercan OS GitHub Specialist v3 Doctor",
+              "run_id": 48642530498,
+              "conclusion": "success",
+              "run_number": 236
+            },
+            {
+              "name": "Outreach Agent Routing QA",
+              "run_id": 48642530619,
+              "conclusion": "success",
+              "run_number": 62
+            },
+            {
+              "name": "Vinterro Reklam Ajansı Consolidation QA",
+              "run_id": 48642530486,
+              "conclusion": "success",
+              "run_number": 36
+            },
+            {
+              "name": "Ercan OS Agent Scoreboard",
+              "run_id": 48642530450,
+              "conclusion": "success",
+              "run_number": 299
+            }
+          ],
+          "behavioral_verification": "PENDING_REPRESENTATIVE_AUTHORIZED_INSTAGRAM_WORKFLOW_AND_INDEPENDENT_QA",
+          "provider_adapter_status": "BLOCKED_UNTIL_SECURE_INTEGRATION_CENTER_CONNECTION"
+        },
+        "thesis_research_enabled": true,
+        "academic_evidence_policy": "original source + limitations + task verification",
+        "academic_research_enabled": true,
+        "current_connection_snapshot": {
+          "account": "vinterro.digital",
+          "provider": "instagram",
+          "workspace": "Vinterro Digital",
+          "checked_at": "2026-12-13",
+          "source_mode": "connector_bridge",
+          "record_status": "connected",
+          "granted_scopes": [
+            "instagram_business_manage_messages"
+          ],
+          "social_os_messages": 0,
+          "has_secret_reference": false,
+          "legacy_edge_function": "vinterro-instagram-connect",
+          "connection_secret_rows": 0,
+          "social_os_content_items": 0,
+          "social_os_conversations": 0,
+          "integration_center_route": "/integrations/instagram",
+          "usable_for_account_operations": false,
+          "integration_center_route_status": "NOT_VERIFIED",
+          "legacy_edge_function_http_status": 410
+        },
+        "authority_sources_verified_at": "2026-12-12 12:15:55+00"
+      },
+      "structural_status": "READY",
+      "role_test_case_id": null,
+      "mapped_sources": 25,
+      "source_count": 26,
+      "last_source_verified": "2026-12-12 12:15:55.649773+00",
+      "last_reviewed_at": "2026-12-12 21:53:14.618879+00"
     }
   ],
   "product_name": "Vinterro One",
