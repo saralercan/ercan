@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-12T12:02:00.000Z",
+  "generated_at": "2026-12-12T12:12:00.000Z",
   "agent_count": 118,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
@@ -12755,7 +12755,27 @@
           "current Drag&Drop source list/workbook",
           "official designer/brand websites and product/collection pages",
           "Gmail SENT/thread/bounce/opt-out evidence",
-          "canonical Drag&Drop mail/outreach standards"
+          "canonical Drag&Drop mail/outreach standards",
+          "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A62025CJ0528",
+          "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A62023CJ0654",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/DRAGDROP_MAIL_AGENT.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/dragdrop-outreach-intro/SKILL.md",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/projects/dragdrop/AGENTS.md",
+          "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32002L0058",
+          "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+          "https://developers.google.com/workspace/gmail/api/guides/handle-errors",
+          "https://developers.google.com/workspace/gmail/api/guides/list-messages",
+          "https://developers.google.com/workspace/gmail/api/guides/threads",
+          "https://developers.google.com/workspace/gmail/api/guides/quotas",
+          "https://developers.google.com/workspace/gmail/api/guides/filtering",
+          "https://developers.google.com/workspace/gmail/api/guides/sending",
+          "https://iys.org.tr/iys/sss",
+          "https://iys.org.tr/iys/yonetmelik",
+          "https://koop.ticaret.gov.tr/ic-ticaret/ticari-elektronik-iletiler/genel-bilgiler",
+          "https://github.com/saralercan/ercan/blob/master/docs/standards/DRAGDROP_MAIL_AGENT.md",
+          "https://github.com/saralercan/ercan/blob/master/projects/dragdrop/AGENTS.md",
+          "https://github.com/saralercan/ercan/blob/master/AGENTS.md"
         ],
         "canonical_github": [
           "saralercan/ercan"
@@ -12767,32 +12787,62 @@
       "research_topics": [
         "cold first-touch designer/brand outreach",
         "verified product personalization",
-        "Gmail dedupe and locale-safe campaign execution"
+        "Gmail dedupe and locale-safe campaign execution",
+        "24 October 2026 canonical first-touch HTML lock and allowed placeholders",
+        "No commission rate or unsupported European sales guarantee in first-touch",
+        "IYS exact recipient classification, merchant/trader exception, registration and opt-out",
+        "EU ePrivacy Article 13, GDPR Article 21, CJEU case-law scope and national implementation",
+        "Gmail API alias expansion, thread-wide search, pagination and full-thread dedupe",
+        "Exact recipient/message single-use approval, no batch authorization and test preview",
+        "Bounce/complaint/opt-out suppression and no blind retry",
+        "Verified brand/product personalization and local-language QA"
       ],
       "continual_queries": [
         "designer brand current product collection official website",
         "Drag&Drop outreach Gmail duplicate brand email domain",
-        "recipient legal establishment commission locale"
+        "recipient legal establishment commission locale",
+        "Drag&Drop canonical 24 October template only allowed placeholders, commission ban and exact fixed body",
+        "IYS current FAQ and regulation: tacir/esnaf classification, IYS registration, rejection and same-channel opt-out",
+        "Türkiye commercial electronic message current Ministry of Trade guidance",
+        "EU ePrivacy Article 13 and Member State implementation for B2B email marketing",
+        "GDPR Article 21 direct marketing objection and suppression",
+        "CJEU C-528/25 (19 Nov 2026) precise scope; CJEU C-654/23 (13 Nov 2025) email soft-opt-in",
+        "Gmail API alias search, thread-wide search, pagination and active thread dedupe",
+        "Drag&Drop per-recipient approval, test preview and batch-approval prohibition"
       ],
       "ingestion_rules": [
         "Never invent product/collection facts.",
         "Never imply unsupported prior contact.",
         "Different email/domain does not bypass same-brand history.",
-        "Foreign outreach requires verified local language + QA."
+        "Foreign outreach requires verified local language + QA.",
+        "Turkish first-touch must use the locked 24 October template; only brand name and verified product opener may change.",
+        "Never include commission percentages/rates in first-touch; no active European sales or market guarantees beyond exact template wording.",
+        "Every recipient requires exact recipient/message single-use approval; batch approval is not send authority; example means preview only.",
+        "For Türkiye, verify exact recipient type and current IYS status. Tacir/esnaf exception is narrow; registration and opt-out controls still apply.",
+        "For EU/EEA, check national ePrivacy implementation and recipient type; public email/B2B is not a blanket exemption. Do not generalize CJEU telephone-call case C-528/25 to email.",
+        "Respect GDPR Article 21 objection; immediately suppress opt-outs, complaints and hard bounces across aliases/domains.",
+        "Search brand, exact email, domain and aliases; exhaust Gmail pagination and read full threads; API search is not Gmail UI search.",
+        "Never use BCC, drafts, alternate senders or channel bypass; verify SENT, raw From and message/thread IDs after approved sends."
       ],
       "refresh_policy": {
-        "scheduled_days": 2,
+        "scheduled_days": 7,
         "event_triggers": [
           "approved outreach batch",
           "source-list update",
           "Gmail state change",
-          "user correction"
+          "user correction",
+          "canonical template or copy policy change",
+          "IYS/regulatory or Member State legal update",
+          "new CJEU judgment or material regulator guidance",
+          "recipient opt-out/bounce/complaint",
+          "Gmail API search/quota/thread change",
+          "source-list or approval policy correction"
         ],
         "stale_after_days": 7
       },
       "mastery_gate": {
         "structural": "selection + personalization + dedupe + locale + mail-standard contract",
-        "behavioral": "pass representative cold-outreach batch regression with SENT evidence",
+        "behavioral": "PENDING: execute representative template, dedupe, IYS/EU recipient classification, per-message approval and suppression scenarios in actual runtime with independent MailQA.",
         "comparative": "only after reproducible outreach-quality benchmark"
       },
       "source_packs": [
@@ -12804,17 +12854,27 @@
         "academic_research"
       ],
       "depth_contract": {
-        "discovery": "Verify recipient identity, products and public business contact before drafting.",
-        "ingestion": "Store only source-backed personalization and suppression-safe state.",
-        "freshness": "Recheck Gmail and public product evidence before send.",
-        "verification": "Independent MailQA for production send."
+        "discovery": "Verify current brand/product evidence, exact contact and recipient type, live Gmail INBOX/SENT, official IYS/Turkish Ministry sources, EUR-Lex ePrivacy/GDPR/CJEU and current project template.",
+        "ingestion": "Record narrow source-backed rules with exact jurisdiction and case scope; never convert a telephone ruling into an email-specific rule or legal interpretation.",
+        "freshness": "Refresh every 168 hours; re-check recipient-specific IYS/opt-out, country law, Gmail dedupe and product evidence at task time.",
+        "verification": "A preview/source refresh is not send verification. Require exact single-use user approval, provider SENT/raw MIME/thread read-back and independent MailQA."
       },
       "required_evidence": [
         "verified brand identity",
         "real product/collection signal",
         "Gmail SENT/dedupe state",
         "correct locale/commission",
-        "post-send provider evidence"
+        "post-send provider evidence",
+        "canonical template hash and allowed placeholder diff",
+        "official brand/product personalization URL and retrieval date",
+        "recipient exact email, domain, legal/natural person classification and country",
+        "IYS record/status and opt-out/bounce/suppression evidence for Türkiye",
+        "country-specific ePrivacy basis and GDPR objection/suppression check for foreign recipients",
+        "complete Gmail INBOX/SENT pagination and full-thread dedupe",
+        "exact recipient/message approval receipt",
+        "correct local language and independent same-language QA",
+        "Gmail SENT raw MIME From, empty BCC and message/thread IDs",
+        "no commission rate or unsupported market/sales guarantee in first-touch"
       ],
       "academic_queries": [
         "B2B cold outreach personalization trust conversion human factors peer reviewed",
@@ -13831,7 +13891,7 @@
     "table": "public.ercan_os_agent_expertise_profiles",
     "verified_live_count": 118,
     "verified_at": "2026-12-12",
-    "verification": "Live registry/profile reconciled; customer-service exact workbook, Shopify product/channel/variant/fulfillment and Gmail source refresh recorded. Behavioral QA remains pending."
+    "verification": "Live registry/profile reconciled; outreach canonical template, Gmail dedupe, IYS, EU ePrivacy/GDPR and per-recipient approval learning persisted. Behavioral QA remains pending."
   },
   "academic_evidence": {
     "enabled": true,
