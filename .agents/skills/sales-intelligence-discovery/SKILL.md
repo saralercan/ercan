@@ -86,6 +86,15 @@ Every candidate must retain:
 
 A candidate may remain `SOCIAL_ONLY` or `CONTACT_UNRESOLVED`; never fabricate data to fill quota.
 
+## Current diagnostics and offer evidence
+
+For performance/UX opportunity claims, load .agents/skills/website-opportunity-audit/SKILL.md and follow its PSI/CrUX distinction:
+- PSI/Lighthouse is a lab diagnostic; Google plans to stop including CrUX field data in the PSI API and recommends CrUX API/History API for field data.
+- CrUX is aggregated real-user data with page/origin granularity, form factor and a 28-day rolling period; missing data is not a poor result.
+- Do not imply Search Console URL Inspection or property-level index data without verified access to that exact prospect property.
+- WCAG 2.2 observations are not a conformance certification.
+
+The Vinterro Digital homepage currently indexed at https://vinterro.digital/ presents branding, social media, photo/video, SEO/AI search, Google/Meta Ads, Shopify/e-commerce, web/apps/landing pages and operations/automation, and a Free Digital Storefront Audit. The opened page snapshot was marked as crawled four months ago; recheck the live page before using any offer, price, promise or availability in a prospect packet. Website-displayed metrics (20+ projects, 10+ brands, 1M+ reach, 10K customers) are not independently verified proof.
 ## Coverage honesty
 
 A bounded scan is never "all businesses" unless the source itself is a complete bounded registry and every row was processed. State the scan boundary and unresolved gaps.
