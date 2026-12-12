@@ -82,6 +82,10 @@ Eight official/public source records were added: PSI API v5 onboarding, PSI Abou
 
 The Sales Intelligence standard is now version 1.2.0. The four skills were updated for field/lab data separation, CrUX granularity and no-data behavior, GSC property access, WCAG evidence limits and handoff packet provenance. The regression suite now contains 30 cases.
 
+## Account-dedupe connector gate
+
+The live Sales Intelligence runtime remains research-only. In this session, the exact Vinterro Digital Gmail connector link/account identifier was not resolved, so no Vinterro INBOX/SENT query was performed. The current tool registry did not expose Vinterro Keşif/AutoGTM actions, and the connected Neon project inventory showed no Vinterro CRM project. Therefore account-level Gmail/CRM/AutoGTM dedupe remains **NOT_VERIFIED / BLOCKED**; no prospect may be marked OUTREACH_READY until those exact source connections are verified. The source refresh does not grant send or CRM write authority.
+
 **The 30 cases are test definitions, not executed runtime passes.** Actual runtime behavioral tests and independent QA remain NOT RUN. The agent is not promoted to `TASK_VERIFIED` or `PRODUCTION_VERIFIED`.
 
 ## Primary sources
