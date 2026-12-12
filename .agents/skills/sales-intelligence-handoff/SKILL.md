@@ -44,3 +44,12 @@ Each `OUTREACH_READY` account includes:
 No production first-touch send is authorized merely because a lead is `OUTREACH_READY`. The downstream outreach/mail lane must still run the canonical Vinterro Digital account-claim, Gmail-history, template, locale, MailQA and user-approval rules that apply to the requested batch.
 
 For "web sitesi olmayan/bozuk işletmeler" campaigns, recheck the website state immediately before drafting or sending if the prior evidence is older than 24 hours.
+
+
+## Additional evidence and compliance flags
+
+Include the recipient's country and whether the public contact appears to be a corporate/general business address or a named natural person/sole trader when this is reasonably verifiable. Do not make the final legal-basis decision; pass the exact source and classification to the downstream Outreach/Compliance lane.
+
+If Gmail INBOX/SENT, CRM or AutoGTM dedupe was not actually completed, set the packet state to NOT_VERIFIED/ENRICH_MORE rather than OUTREACH_READY. Include the connector that failed and the exact missing evidence.
+
+Do not repeat Vinterro Digital website metrics (20+ projects, 10+ brands, 1M+ reach, 10K customers) as independently verified proof unless first-party evidence and permission are attached.
