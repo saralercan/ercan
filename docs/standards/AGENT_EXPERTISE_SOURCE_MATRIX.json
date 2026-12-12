@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-12T12:52:00.000Z",
+  "generated_at": "2026-12-12T12:55:00.000Z",
   "agent_count": 118,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
@@ -12847,7 +12847,11 @@
           "https://github.com/saralercan/ercan/blob/master/AGENTS.md",
           "https://www.edpb.europa.eu/system/files/2026-11/edpb_guidelines_202401_legitimateinterest_v2_en.pdf",
           "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02002L0058-20091219",
-          "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/"
+          "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/",
+          "https://www.edpb.europa.eu/documents/guideline/guidelines-12024-on-processing-of-personal-data-based-on-article-61f-gdpr_en",
+          "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025CJ0528",
+          "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62023CJ0654",
+          "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/evals/DRAGDROP_OUTREACH_REGRESSION.md"
         ],
         "canonical_github": [
           "saralercan/ercan"
@@ -12875,7 +12879,12 @@
         "CJEU C-528/25 natural persons acting in business capacity (telephone-call case scope)",
         "CJEU C-654/23 fact-specific email Article 13(2) service/customer exception",
         "EDPB Guidelines 1/2024 Version 2.0 adopted 10 November 2026, Article 6(1)(f) and Article 21(2)",
-        "Per-recipient single-use approval, preview-only test request and no Gmail drafts"
+        "Per-recipient single-use approval, preview-only test request and no Gmail drafts",
+        "Exact Turkish IYS address registration, trader classification and rejection",
+        "EDPB Guidelines 1/2024 Version 2.0 direct-marketing paragraphs 112-121",
+        "ePrivacy Article 13 national law and legal person versus natural person",
+        "CJEU C-528/25 telephone call scope versus email and C-654/23 narrow email soft-opt-in",
+        "Immutable canonical first-touch template and preview-only test policy"
       ],
       "continual_queries": [
         "designer brand current product collection official website",
@@ -12945,7 +12954,7 @@
       },
       "mastery_gate": {
         "structural": "selection + personalization + dedupe + locale + mail-standard contract",
-        "behavioral": "PENDING: execute 23 outreach regression cases against the actual runtime, including exact IYS/legal recipient classification, EDPB 2026 rules, Gmail full-pagination dedupe, preview-only examples and per-recipient approval; require independent MailQA. No production send during training.",
+        "behavioral": "PENDING: 25 DD-OUT regression cases are defined but not executed against runtime; exact candidate IYS/country eligibility, full Gmail INBOX/SENT pagination, suppression, template diff and per-message approval must be exercised with independent MailQA.",
         "comparative": "only after reproducible outreach-quality benchmark"
       },
       "source_packs": [
@@ -12959,8 +12968,8 @@
       "depth_contract": {
         "discovery": "Use official brand/product evidence, current source list, exact INBOX/SENT threads, official IYS/Turkish Ministry, consolidated ePrivacy Article 13, adopted EDPB v2.0, GDPR Article21 and exact CJEU case holdings.",
         "ingestion": "Preserve canonical HTML exactly and store legal/source distinctions with provenance; never infer consent or recipient legal type from public email visibility.",
-        "freshness": "Refresh compliance/source map every 48 hours; check volatile recipient-country law, IYS and suppression state immediately before any send.",
-        "verification": "Source refresh and 23 written test definitions are not runtime behavior passes. Require real runtime evaluation and independent QA before VERIFIED; production send also needs exact single-use approval and provider read-back."
+        "freshness": "Refresh official legal/provider/source map every 48 hours and check recipient-country rules, exact IYS status and suppression immediately before each send.",
+        "verification": "Current source refresh does not mean a campaign was screened or sent. Require exact candidate-level legal eligibility, full dedupe, exact approval and post-send evidence."
       },
       "required_evidence": [
         "verified brand identity",
@@ -14364,7 +14373,7 @@
     "table": "public.ercan_os_agent_expertise_profiles",
     "verified_live_count": 118,
     "verified_at": "2026-12-12",
-    "verification": "Browser QA source refresh persisted: Playwright, Chrome DevTools, WCAG 2.2, WebDriver draft status and read-only evidence. Behavioral tests remain NOT RUN."
+    "verification": "Outreach profile reconciled with live v1.3.0; 14 sources and four verified learning events refreshed. 25 written regression cases are not executed."
   },
   "academic_evidence": {
     "enabled": true,
