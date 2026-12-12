@@ -26,11 +26,11 @@
     "registry_source": "public.ercan_os_agents and ercan_os_agent_expertise_health",
     "manifest_blob": "c02f40d911f530666adf1e405de8b6fd6ad6e6b7",
     "expertise_matrix_blob": "2c9410d91b88a03ba0507bf3e1bd7a8d1aa42003",
-    "first_learning_pending": 0,
-    "stale_learning": 109,
+    "first_learning_pending": 4,
+    "stale_learning": 111,
     "updated_on": "2026-12-12",
-    "current": 9,
-    "completed_source_refreshes": 9,
+    "current": 3,
+    "completed_source_refreshes": 3,
     "behavioral_tests_run": 0,
     "independent_qa_passed": 0
   },
@@ -126,8 +126,8 @@
       "stable_id": null,
       "portable_profile_id": 113,
       "observed_learning_state": "CURRENT",
-      "verified_learning_records": 6,
-      "registered_sources": 23,
+      "verified_learning_records": 4,
+      "registered_sources": 19,
       "minimum_independent_sources": 3,
       "refresh_hours": 168,
       "focus": [
@@ -154,13 +154,11 @@
       "training_status": "SOURCE_REFRESHED",
       "behavioral_test_status": "NOT_RUN",
       "independent_qa_status": "NOT_RUN",
-      "last_learning_at": "2026-12-12T12:19:53Z",
+      "last_learning_at": "2026-12-12T12:53:53Z",
       "evidence_refs": [
-        "docs/research/agent-learning/DRAGDROP_OUTREACH_COMPLIANCE_REFRESH_2026-12-12.md",
-        ".agents/skills/dragdrop-outreach-intro/SKILL.md",
+        "docs/research/agent-learning/DRAGDROP_OUTREACH_REFRESH_2026-12-12.md",
         "docs/evals/DRAGDROP_OUTREACH_REGRESSION.md",
-        "docs/standards/DRAGDROP_OUTREACH_CANONICAL_TEMPLATE.html",
-        "docs/research/agent-learning/DRAGDROP_OUTREACH_REFRESH_2026-12-12.md"
+        ".agents/skills/dragdrop-outreach-intro/SKILL.md"
       ]
     },
     {
@@ -4189,12 +4187,9 @@
     }
   ],
   "progress": {
-    "source_refreshes_completed": 9,
+    "source_refreshes_completed": 3,
     "behavioral_tests_passed": 0,
     "independent_qa_passed": 0,
-    "provider_blocked": 1,
-    "dedupe_connector_blocked": 1,
-    "send_gate_blocked": 1,
-    "next_agent": "Project Mapper"
+    "next_agent": "Sales Intelligence Agent"
   }
 }
