@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-13T22:10:00Z",
+  "generated_at": "2026-12-13T22:18:00Z",
   "agent_count": 118,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
@@ -13887,7 +13887,8 @@
         "qa",
         "academic_research",
         "design",
-        "agent_runtime"
+        "agent_runtime",
+        "instagram"
       ],
       "depth_contract": {
         "discovery": "Use current official Meta Instagram Platform docs, Graph API v27 endpoint references, Instagram Messaging API changelog, Insights/rate limits, App Review and live Social OS connection state.",
@@ -14354,10 +14355,43 @@
         "https://aclanthology.org/2025.wmt-1.110/"
       ],
       "rule": "Treat language work as locale-aware localization with source-invariant preservation and independent linguistic QA; official authorities outrank academic/practitioner evidence for normative usage."
+    },
+    "instagram": {
+      "primary": [
+        "https://developers.facebook.com/documentation/graph-api/overview/rate-limiting/",
+        "https://developers.facebook.com/docs/graph-api/changelog/v27.0",
+        "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login",
+        "https://developers.facebook.com/docs/business-management-apis/business-asset-management/guides/instagram-accounts",
+        "https://developers.facebook.com/documentation/instagram-platform/content-publishing",
+        "https://creators.instagram.com/",
+        "https://business.instagram.com/blog",
+        "https://developers.facebook.com/documentation/business-messaging/instagram-messaging",
+        "https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog",
+        "https://developers.facebook.com/docs/instagram/platform/instagram-api/changelog/",
+        "https://developers.facebook.com/documentation/instagram-platform/insights",
+        "https://developers.facebook.com/documentation/instagram-platform/overview",
+        "https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/",
+        "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction/",
+        "https://developers.facebook.com/docs/insights/overview",
+        "https://developers.facebook.com/documentation/graph-api/webhooks/getting-started/webhooks-for-instagram",
+        "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/docs/standards/INSTAGRAM_SPECIALIST_AGENT.md",
+        "https://github.com/saralercan/ercan/blob/codex/context-efficiency-20261212/.agents/skills/instagram-specialist/SKILL.md",
+        "https://developers.facebook.com/docs/resp-plat-initiatives/individual-processes/data-handling-questions/faqs",
+        "https://developers.facebook.com/docs/graph-api/guides/versioning/",
+        "https://developers.facebook.com/docs/graph-api/reference/shadow-ig-user/insights/",
+        "https://developers.facebook.com/docs/graph-api/reference/shadow-ig-user/media/",
+        "https://developers.facebook.com/docs/graph-api/reference/shadow-ig-user/media_publish/",
+        "https://developers.facebook.com/docs/insights/references/",
+        "https://developers.facebook.com/docs/messenger-platform/send-messages/"
+      ],
+      "github": [
+        "saralercan/ercan"
+      ],
+      "secondary": []
     }
   },
   "coverage_contract": {
-    "profiles": 117,
+    "profiles": 118,
     "every_profile_requires": [
       "source_packs",
       "source_tiers.primary",
@@ -14378,8 +14412,8 @@
   "live_registry_sync": {
     "table": "public.ercan_os_agent_expertise_profiles",
     "verified_live_count": 118,
-    "verified_at": "2026-12-12",
-    "verification": "Outreach profile reconciled with live v1.3.0; 14 sources and four verified learning events refreshed. 25 written regression cases are not executed."
+    "verified_at": "2026-12-13",
+    "verification": "Live registry verified 2026-12-13: 118 agents and 118 expertise profiles. Instagram Specialist Agent v1.1.0 has 26 mapped source records (25 enabled; Unified Login disabled), structural audit READY, behavioral status NOT_RUN."
   },
   "academic_evidence": {
     "enabled": true,

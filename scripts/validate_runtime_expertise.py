@@ -261,7 +261,7 @@ def main() -> int:
         fail("Shopify Agent research curriculum is not deep enough", failures)
 
     packs = matrix.get("source_pack_catalog") or {}
-    for pack in ("shopify", "wordpress", "web_engineering", "javascript", "security", "qa", "seo", "ecommerce", "finance", "growth_ads", "content_editorial", "design", "agent_runtime", "local_discovery", "devops", "analytics", "research", "academic_research", "language_localization"):
+    for pack in ("shopify", "wordpress", "web_engineering", "javascript", "security", "qa", "seo", "ecommerce", "finance", "growth_ads", "content_editorial", "design", "agent_runtime", "local_discovery", "devops", "analytics", "research", "academic_research", "instagram", "language_localization"):
         if pack not in packs:
             fail(f"missing source pack catalog entry: {pack}", failures)
 

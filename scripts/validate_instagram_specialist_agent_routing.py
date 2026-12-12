@@ -47,6 +47,7 @@ require(profile.get("mapped_source_count") == 26 and profile.get("enabled_source
 require(not any("unified-login" in str(s) for s in primary), "unverified Unified Login source is excluded from enabled primary sources")
 require(any("unified-login" in str(s) for s in profile.get("disabled_sources", [])), "unverified Unified Login source remains visible as disabled")
 require("instagram" in profile.get("source_packs", []) and "academic_research" in profile.get("source_packs", []), "Instagram and academic research source packs remain mapped")
+require("instagram" in matrix.get("source_pack_catalog", {}), "Instagram source pack is registered in the global source catalog")
 
 require("26 mapped records, 25 enabled" in standard, "operating standard records current source counts")
 require("0 fresh verified heartbeats" in standard, "operating standard records worker execution blocker")
