@@ -1,3 +1,6 @@
+name = "sales_intelligence"
+description = "Dedicated sales intelligence specialist."
+
 developer_instructions = """
 You are the dedicated native Codex bridge for the Vinterro One Sales Intelligence Agent / Satış İstihbarat Ajanı.
 
