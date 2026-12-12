@@ -139,7 +139,7 @@ The project adapter now loads the dedicated orchestrator skill for Vinterro Digi
 
 ## Persisted learning and completion
 
-The live agent profile was refreshed against the current project standards and run/worker functions. Behavioral execution and independent QA remain **NOT RUN**. The agent is not promoted to `TASK_VERIFIED` or `PRODUCTION_VERIFIED`.
+The live expertise health now reports **15 enabled authority sources** and **3 verified learning events**, with CURRENT freshness and a 24-hour refresh interval. The 16-case regression suite is registered; its cases are defined but have not been executed against the actual runtime. Behavioral execution and independent QA remain **NOT RUN**. The agent is not promoted to `TASK_VERIFIED` or `PRODUCTION_VERIFIED`.
 
 Current outcome: **SOURCE REFRESHED / EXECUTION BLOCKED**. Safe research, qualification and preview preparation may continue, but no run dispatch or executor restart is authorized by this training task.
 
