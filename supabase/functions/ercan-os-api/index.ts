@@ -82,6 +82,15 @@ function resolveProject(task: string, projects: any[], explicitProjectId?: strin
     if (exact) return exact
   }
 
+  const dragDropCommand = /(?:^|\\s)\\/(?:draganddrop|shopify)(?=$|[\\s,;])/i.test(String(task || ''))
+  if (dragDropCommand) {
+    const dragDrop = activeProjects.find((p: any) =>
+      normalizeRouteText(p.name) === 'drag and drop' ||
+      normalizeRouteText(p.slug) === 'drag drop'
+    )
+    if (dragDrop) return dragDrop
+  }
+
   const text = normalizeRouteText(task)
   let best: any = null
   let bestScore = 0
