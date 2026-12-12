@@ -68,3 +68,8 @@ When current evidence shows the initial pod is insufficient, record:
 `STANDBY -> ACTIVE: <agent>, reason: <new need>`.
 
 Never activate unrelated agents merely to satisfy the phrase "all agents".
+
+
+## Permanent Instagram Specialist route
+
+For /instagram and materially relevant Instagram platform operations, resolve the permanent runtime identity instagram-specialist / Instagram Specialist Agent (runtime ID 118) and load docs/standards/INSTAGRAM_AGENT.md plus .agents/skills/instagram-specialist/SKILL.md. For Vinterro Social OS, the existing Vinterro Social OS Baş Uzman Ajanı remains project lead. Keep Social Media Director as cross-channel strategy owner and Reklam Ajansı as paid-media owner. No automatic publishing or DM sending; enforce selected workspace/connection isolation and explicit approval.

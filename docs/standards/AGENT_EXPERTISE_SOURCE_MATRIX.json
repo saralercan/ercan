@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-10T19:14:30.938Z",
-  "agent_count": 117,
+  "generated_at": "2026-12-10T20:41:35.664Z",
+  "agent_count": 118,
   "philosophy": "Broad continuous discovery, narrow verified ingestion. Research the web deeply, but never equate volume with truth or expertise.",
   "global_sources": {
     "discovery": [
@@ -13169,6 +13169,223 @@
         "project_lead": "Drag&Drop Baş Uzman Ajanı",
         "creates_new_runtime_identity": true
       }
+    },
+    {
+      "id": 118,
+      "name": "Instagram Specialist Agent",
+      "role": "instagram_specialist",
+      "family": "social_platform",
+      "source_tiers": {
+        "primary": [
+          "https://developers.facebook.com/docs/business-management-apis/business-asset-management/guides/instagram-accounts",
+          "https://developers.facebook.com/docs/graph-api/changelog/v27.0",
+          "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction/",
+          "https://creators.instagram.com/",
+          "https://business.instagram.com/blog",
+          "https://developers.facebook.com/documentation/instagram-platform/insights",
+          "https://developers.facebook.com/docs/insights/overview",
+          "https://developers.facebook.com/documentation/business-messaging/instagram-messaging",
+          "https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog",
+          "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login",
+          "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login",
+          "https://developers.facebook.com/docs/instagram/platform/instagram-api/changelog/",
+          "https://developers.facebook.com/documentation/instagram-platform/overview",
+          "https://developers.facebook.com/documentation/instagram-platform/content-publishing",
+          "https://developers.facebook.com/documentation/graph-api/overview/rate-limiting/",
+          "https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/",
+          "https://developers.facebook.com/documentation/graph-api/webhooks/getting-started/webhooks-for-instagram"
+        ],
+        "canonical_github": [],
+        "reviewed_secondary": [
+          "https://business.instagram.com/blog",
+          "https://creators.instagram.com/",
+          "peer-reviewed social media and creator-economy research"
+        ]
+      },
+      "research_topics": [
+        "Instagram Platform API, login flows, account eligibility, endpoint permissions and current Meta policy",
+        "Instagram professional account operations across feed, carousel, Reels, Stories, profile, comments, mentions and Direct",
+        "Official publishing, media-container lifecycle, Insights, webhooks, messaging windows and Conversation Routing",
+        "Instagram organic growth experiments, creator economy, social commerce and business outcomes",
+        "Workspace/brand/account isolation, approvals, OAuth security and independent platform QA",
+        "Delegate paid media, ads, budget, billing and spend to the canonical Reklam Ajansı"
+      ],
+      "continual_queries": [
+        "Instagram Specialist Agent current official Meta Instagram Platform docs, Unified Login, permissions, publishing and changelog",
+        "Instagram Messaging API current permissions, Conversation Routing, response windows, webhooks and rate limits",
+        "Instagram Insights current metric definitions, permission requirements, availability and deprecations",
+        "Instagram Specialist Agent canonical Meta SDK/repositories releases issues advisories and maintained samples"
+      ],
+      "ingestion_rules": [
+        "Official Meta documentation, current changelogs and live provider responses outrank community examples and secondary commentary.",
+        "Verify exact login flow, token type, API host, endpoint permission, access level and API version; never assume permission parity.",
+        "Resolve workspace_id, connection_id and provider account ID before every task; never reuse a connection across workspaces or brands.",
+        "A messaging scope does not prove publishing, Insights, comments or ads access.",
+        "Drafting is distinct from publishing; exact account/content/time approval is required for every publish or schedule.",
+        "DM send and comment moderation require explicit approval, current permission, Conversation Routing ownership and entry-point-specific response-window verification.",
+        "Use idempotency and provider-state reconciliation before retrying ambiguous publish/send outcomes.",
+        "Never hardcode volatile quotas or metric availability; query current official endpoints and docs.",
+        "Empty/unavailable Insights values are not zero; separate organic, paid and attributed outcomes.",
+        "No password/session login, scraping, private endpoints, raw token exposure, unsolicited bulk DMs or fake engagement.",
+        "Paid media, account budgets and spend belong to Reklam Ajansı.",
+        "Store only concise verified learning with source URL, verification date, version and limitations.",
+        "Do not call the deployed legacy vinterro-instagram-connect Edge Function; its source returns HTTP 410.",
+        "The /integrations/instagram route is NOT_VERIFIED until an authenticated browser smoke test proves it.",
+        "A connection with status connected but no secret reference, no stored connection secret and no workspace binding is not usable for account operations."
+      ],
+      "refresh_policy": {
+        "scheduled_days": 7,
+        "stale_after_days": 21,
+        "event_triggers": [
+          "task enters Instagram domain",
+          "Meta API/changelog update",
+          "permission or App Review change",
+          "webhook/publishing behavior change",
+          "security advisory",
+          "provider failure",
+          "benchmark failure",
+          "user correction"
+        ]
+      },
+      "mastery_gate": {
+        "structural": "official Meta source map, workspace isolation, permission matrix, approval gates, publish/DM hard-fails and routing/eval contracts present; secure Integration Center route and server-side secret-reference gate are explicit",
+        "behavioral": "complete a representative authorized Instagram workflow with direct provider evidence and independent QA",
+        "comparative": "only after a reproducible experiment or benchmark with sufficient sample and documented limitations"
+      },
+      "source_packs": [
+        "instagram",
+        "growth_ads",
+        "analytics",
+        "content_editorial",
+        "design",
+        "qa",
+        "research",
+        "academic_research"
+      ],
+      "depth_contract": {
+        "discovery": "Expand across official Meta docs/changelogs, current provider state, endpoint references, canonical repositories, security advisories and credible academic/industry research until marginal value drops.",
+        "ingestion": "Distill only verified Instagram-specific findings into permissions tables, workflow rules, examples, tests, evals and source notes; never copy protected corpora.",
+        "freshness": "Re-check API versions, scopes, quotas, Conversation Routing, messaging windows, metric definitions and connection state at task time and on change events. Re-check the Integration Center route, secret reference and workspace binding; a legacy 410 function is not a valid connection path.",
+        "verification": "A rule is trusted only after deterministic validation or independent platform/security QA; provider-backed actions require direct receipts and read-after-write reconciliation."
+      },
+      "required_evidence": [
+        "current workspace, connection, account identity and granted scopes",
+        "official Meta source and endpoint-specific permission for consequential API claims",
+        "current access level/App Review/business verification where applicable",
+        "explicit user approval for each publish, DM, comment moderation or account-setting action",
+        "provider media ID/permalink and reconciliation for every published post",
+        "conversation owner, messaging_handovers/pass_thread_control, message origin and entry-point-specific window evidence for every sent reply",
+        "metric definition, query window, timezone, API version, source and fetch timestamp for Insights",
+        "workspace-isolation adversarial test and independent creative/security QA where relevant",
+        "secure Integration Center route/browser smoke-test evidence and server-side secret reference",
+        "verified workspace binding and non-empty approved OAuth credential reference before provider-backed operations"
+      ],
+      "academic_queries": [
+        "Instagram content strategy and creator economy empirical evaluation systematic review",
+        "social media short-form video carousel retention engagement conversion peer-reviewed evidence",
+        "Instagram social commerce and business outcomes causal attribution research"
+      ],
+      "thesis_queries": [
+        "Instagram content marketing social commerce creator economy thesis dissertation",
+        "social media recommendation algorithms audience behavior and business outcomes doctoral thesis",
+        "human approval and automation safety in social platform account operations master's thesis"
+      ],
+      "academic_ingestion": {
+        "evidence_priority": "workspace/user approval > official Meta > first-party provider response > canonical implementation > peer-reviewed/thesis > preprint/community",
+        "preserve_limitations": true,
+        "require_original_source_for_material_claims": true,
+        "thesis_policy": "Theses are Tier-3 evidence for hypotheses, methods and evaluation design; they do not override Meta documentation or provider state.",
+        "copyright_policy": "Store metadata, provenance and concise distilled learning only; do not copy full copyrighted works into prompts or repositories."
+      },
+      "behavioral_verification": "PENDING_REPRESENTATIVE_AUTHORIZED_INSTAGRAM_WORKFLOW_AND_INDEPENDENT_QA",
+      "provider_adapter_status": "BLOCKED_UNTIL_SECURE_INTEGRATION_CENTER_CONNECTION",
+      "current_connection_snapshot": {
+        "account": "vinterro.digital",
+        "provider": "instagram",
+        "workspace": "Vinterro Digital",
+        "checked_at": "2026-12-10",
+        "source_mode": "connector_bridge",
+        "record_status": "connected",
+        "granted_scopes": [
+          "instagram_business_manage_messages"
+        ],
+        "social_os_messages": 0,
+        "has_secret_reference": false,
+        "connection_secret_rows": 0,
+        "social_os_content_items": 0,
+        "social_os_conversations": 0,
+        "legacy_edge_function": "vinterro-instagram-connect",
+        "legacy_edge_function_http_status": 410,
+        "integration_center_route": "/integrations/instagram",
+        "integration_center_route_status": "NOT_VERIFIED",
+        "usable_for_account_operations": false
+      },
+      "structural_verification": {
+        "status": "PASS",
+        "verified_at": "2026-12-10T20:41:35.664Z",
+        "workflow_runs": [
+          {
+            "name": "Vinterro Global Codex Installer",
+            "run_id": 48642530533,
+            "run_number": 63,
+            "conclusion": "success"
+          },
+          {
+            "name": "Vinterro One Runtime Expertise",
+            "run_id": 48642530487,
+            "run_number": 205,
+            "conclusion": "success"
+          },
+          {
+            "name": "Vinterro All-Agent Reklam Ajansı Auto Inclusion QA",
+            "run_id": 48642530529,
+            "run_number": 51,
+            "conclusion": "success"
+          },
+          {
+            "name": "Vinterro One Agency Excellence",
+            "run_id": 48642530507,
+            "run_number": 165,
+            "conclusion": "success"
+          },
+          {
+            "name": "Vinterro Outreach End-to-End Static Release QA",
+            "run_id": 48642536440,
+            "run_number": 157,
+            "conclusion": "success"
+          },
+          {
+            "name": "Ercan OS Benchmark Contracts",
+            "run_id": 48642530569,
+            "run_number": 195,
+            "conclusion": "success"
+          },
+          {
+            "name": "Ercan OS GitHub Specialist v3 Doctor",
+            "run_id": 48642530498,
+            "run_number": 236,
+            "conclusion": "success"
+          },
+          {
+            "name": "Outreach Agent Routing QA",
+            "run_id": 48642530619,
+            "run_number": 62,
+            "conclusion": "success"
+          },
+          {
+            "name": "Vinterro Reklam Ajansı Consolidation QA",
+            "run_id": 48642530486,
+            "run_number": 36,
+            "conclusion": "success"
+          },
+          {
+            "name": "Ercan OS Agent Scoreboard",
+            "run_id": 48642530450,
+            "run_number": 299,
+            "conclusion": "success"
+          }
+        ]
+      }
     }
   ],
   "source_pack_catalog": {
@@ -13581,10 +13798,36 @@
         "https://aclanthology.org/2025.wmt-1.110/"
       ],
       "rule": "Treat language work as locale-aware localization with source-invariant preservation and independent linguistic QA; official authorities outrank academic/practitioner evidence for normative usage."
+    },
+    "instagram": {
+      "primary": [
+        "https://developers.facebook.com/docs/business-management-apis/business-asset-management/guides/instagram-accounts",
+        "https://developers.facebook.com/docs/graph-api/changelog/v27.0",
+        "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction/",
+        "https://creators.instagram.com/",
+        "https://business.instagram.com/blog",
+        "https://developers.facebook.com/documentation/instagram-platform/insights",
+        "https://developers.facebook.com/docs/insights/overview",
+        "https://developers.facebook.com/documentation/business-messaging/instagram-messaging",
+        "https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog",
+        "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login",
+        "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login",
+        "https://developers.facebook.com/docs/instagram/platform/instagram-api/changelog/",
+        "https://developers.facebook.com/documentation/instagram-platform/overview",
+        "https://developers.facebook.com/documentation/instagram-platform/content-publishing",
+        "https://developers.facebook.com/documentation/graph-api/overview/rate-limiting/",
+        "https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/",
+        "https://developers.facebook.com/documentation/graph-api/webhooks/getting-started/webhooks-for-instagram"
+      ],
+      "github": [],
+      "secondary": [
+        "peer-reviewed social media, creator-economy and short-form video research",
+        "reputable social analytics and creator-economy research; secondary evidence only"
+      ]
     }
   },
   "coverage_contract": {
-    "profiles": 117,
+    "profiles": 118,
     "every_profile_requires": [
       "source_packs",
       "source_tiers.primary",
@@ -13604,9 +13847,9 @@
   },
   "live_registry_sync": {
     "table": "public.ercan_os_agent_expertise_profiles",
-    "verified_live_count": 117,
+    "verified_live_count": 118,
     "verified_at": "2026-12-10",
-    "verification": "Authenticated Vinterro One Supabase registry; 117/117 agents and expertise profiles verified, including Drag&Drop Shopify ID 117."
+    "verification": "Authenticated Vinterro One Supabase registry; 118/118 agents and expertise profiles verified, including Instagram Specialist Agent ID 118 with 17 enabled official Meta/Instagram sources. Provider adapter remains blocked until secure Integration Center route, server-side secret reference and Social OS workspace binding are verified."
   },
   "academic_evidence": {
     "enabled": true,

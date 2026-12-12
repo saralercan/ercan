@@ -43,6 +43,21 @@ test("installs the dedicated Drag&Drop Shopify adapter from the global agent bun
   }
 });
 
+test("installs the dedicated Instagram specialist adapter from the global agent bundle", async () => {
+  const f = await fixture();
+  const content = 'name = "instagram_specialist_operator"\\n';
+  try {
+    await writeFile(path.join(f.sourceRoot, "codex-global", "agents", "instagram-specialist.toml"), content);
+    const result = await installVinterroCodex({ home: f.home, sourceRoot: f.sourceRoot });
+    const installed = result.find((item) => item.path.endsWith("instagram-specialist.toml"));
+    assert.equal(installed?.status, "installed");
+    assert.equal(await readFile(path.join(f.home, ".codex", "agents", "instagram-specialist.toml"), "utf8"), content);
+  } finally {
+    await rm(f.sourceRoot, { recursive: true, force: true });
+    await rm(f.home, { recursive: true, force: true });
+  }
+});
+
 test("skips existing files and never overwrites them", async () => {
   const f = await fixture();
   try {

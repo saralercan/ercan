@@ -23,6 +23,18 @@ on:
       - ".codex/config.toml"
       - ".codex/agents/draganddrop-shopify.toml"
       - "scripts/validate_draganddrop_shopify_agent_routing.py"
+      - ".agents/skills/instagram-specialist/**"
+      - "docs/standards/INSTAGRAM_AGENT.md"
+      - "docs/evals/INSTAGRAM_AGENT_REGRESSION.md"
+      - "projects/vinterro-social-os/**"
+      - ".codex/agents/instagram-specialist.toml"
+      - "codex-global/agents/instagram-specialist.toml"
+      - ".claude/agents/instagram-specialist.md"
+      - "scripts/validate_instagram_agent_routing.py"
+      - "plugins/vinterro-one/skills/vinterro-one-router/references/INSTAGRAM_AGENT.md"
+      - "docs/standards/VINTERRO_PROJECT_REGISTRY.json"
+      - "CLAUDE.md"
+      - "package.json"
       - "scripts/install-vinterro-global-codex.mjs"
       - "scripts/install-vinterro-global-codex.test.mjs"
       - "scripts/validate_vinterro_seo_agent_routing.py"
@@ -80,3 +92,6 @@ jobs:
         run: python3 scripts/validate_vinterro_seo_agent_routing.py
       - name: Validate permanent Drag&Drop Shopify routing
         run: python3 scripts/validate_draganddrop_shopify_agent_routing.py
+
+      - name: Validate permanent Instagram specialist routing
+        run: python3 scripts/validate_instagram_agent_routing.py

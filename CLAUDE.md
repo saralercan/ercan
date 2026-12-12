@@ -35,3 +35,6 @@ Sales intelligence, prospect discovery/enrichment, Vinterro Keşif-to-sales scan
 Finance routes to `Finance Expert Agent`. Cross-platform commerce routes to `E-commerce Expert Agent` plus only the platform/CRO/analytics/SEO/finance specialists materially required.
 
 Preserve Ercan OS safety, scope, current-source, policy/Human Approval and verification gates. Provider-specific Claude behavior never overrides the shared agent contract.
+
+
+Instagram platform operations and /instagram route through .claude/agents/instagram-specialist.md and docs/standards/INSTAGRAM_AGENT.md. For Vinterro Social OS, the existing project lead remains owner.

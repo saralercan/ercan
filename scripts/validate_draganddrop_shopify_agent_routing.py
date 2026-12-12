@@ -48,8 +48,9 @@ def main():
         for n in needles: req(n in s,f"{path}: missing {n}",fail)
     m=json.loads(read("docs/standards/VINTERRO_RUNTIME_AGENT_MANIFEST.json",fail))
     agents=m.get("agents",[])
-    req(m.get("runtime_agent_count")==117,"runtime manifest count must be 117",fail)
-    req(len(agents)==117,"runtime manifest records must be 117",fail)
+    count=len(agents)
+    req(m.get("runtime_agent_count")==count,"runtime manifest count must match records",fail)
+    req(count>=117,"runtime manifest must retain Drag&Drop specialist ID 117",fail)
     hits=[a for a in agents if isinstance(a.get("permissions"),dict) and a.get("permissions",{}).get("agent_id")==AGENT_ID]
     req(len(hits)==1,"exactly one dedicated runtime identity required",fail)
     if hits:
@@ -71,7 +72,9 @@ def main():
         req(DISPLAY_NAME in lead.get("handoffs",[]),"lead handoff missing",fail)
         req("command_aliases" not in lead.get("permissions",{}),"aliases still attached to project lead",fail)
     mx=json.loads(read("docs/standards/AGENT_EXPERTISE_SOURCE_MATRIX.json",fail))
-    req(mx.get("agent_count")==117,"expertise matrix count must be 117",fail)
+    profiles=mx.get("profiles",[])
+    req(mx.get("agent_count")==len(profiles),"expertise matrix count must match profiles",fail)
+    req(len(profiles)>=117,"expertise matrix must retain Drag&Drop specialist profile 117",fail)
     p=next((p for p in mx.get("profiles",[]) if p.get("id")==117),None)
     req(p is not None,"expertise profile 117 missing",fail)
     if p:
@@ -82,7 +85,9 @@ def main():
     lp=next((p for p in mx.get("profiles",[]) if p.get("id")==94),None)
     req(lp is not None and lp.get("delegated_specialist_agent_id")==AGENT_ID,"lead delegation missing",fail)
     pm=json.loads(read("plugins/vinterro-one/skills/vinterro-one-router/references/VINTERRO_RUNTIME_AGENT_MANIFEST.json",fail))
-    req(pm.get("runtime_agent_count")==117,"plugin manifest count mismatch",fail)
+    req(pm.get("runtime_agent_count")==len(pm.get("agents",[])),"plugin manifest count must match records",fail)
+    req(pm.get("runtime_agent_count")==m.get("runtime_agent_count"),"plugin and canonical runtime counts must match",fail)
+    req(pm==m,"plugin runtime manifest must exactly mirror canonical manifest",fail)
     plugin_hits=[a for a in pm.get("agents",[]) if isinstance(a.get("permissions"),dict) and a.get("permissions",{}).get("agent_id")==AGENT_ID]
     req(len(plugin_hits)==1,"plugin manifest must contain exactly one specialist",fail)
     wf=read(".github/workflows/vinterro-global-codex-install.yml",fail)

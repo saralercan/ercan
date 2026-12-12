@@ -15,6 +15,7 @@ Use this skill as the global entry point for Vinterro work in Codex.
 5. Delegate independent work to the relevant global Vinterro agents. Prefer repository-native Vinterro One roles when they already exist; do not create redundant parallel agents.
 
 ## Specialist routing
+- /instagram and all materially relevant Instagram platform operations: instagram_specialist_operator (permanent runtime ID instagram-specialist / 118; for Vinterro Social OS the existing project lead remains @VinterroSocialOS; load the Instagram specialist skill and standard; workspace isolation and explicit publish/DM approval required; provider adapter currently blocked pending secure Integration Center OAuth).
 - /draganddrop and /shopify, and all materially relevant Drag&Drop/Shopify tasks: draganddrop_shopify_operator (distinct permanent runtime ID: draganddrop-shopify; project lead remains @DragDrop; load the Drag&Drop Shopify skill and standard).
 - General Shopify platform support for other Vinterro projects: vinterro_shopify_operator
 - WordPress implementation and platform-specific technical SEO: vinterro_wordpress_seo

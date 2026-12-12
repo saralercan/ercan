@@ -22,6 +22,7 @@ Configured in `.codex/config.toml`:
 - `vinterro_orchestrator`
 - `vinterro_project_lead`
 - `draganddrop_shopify` — native execution role for the distinct permanent Vinterro One runtime specialist `draganddrop-shopify`
+- `instagram_specialist` — native execution role for the distinct permanent Vinterro One runtime specialist `instagram-specialist`
 - `vinterro_specialist`
 - `vinterro_researcher`
 - `vinterro_implementer`
@@ -42,15 +43,16 @@ Role config layers live under `.codex/agents/*.toml`.
 
 Any active Vinterro One identity can execute in Codex:
 
-1. Drag&Drop project lead for `/draganddrop` or Drag&Drop-scoped `/shopify` -> `draganddrop_shopify`; the delegated logical identity remains the existing `Drag&Drop Baş Uzman Ajanı`.
-2. Other project leads -> `vinterro_project_lead`
-3. Security identities -> `vinterro_security`
-4. QA/reviewer/auditor identities -> `vinterro_reviewer` or `vinterro_qa`
-5. Research/intelligence identities -> `vinterro_researcher`
-6. Developer/platform/implementation identities -> `vinterro_implementer`
-7. Six dedicated human-language specialists -> matching `language_*` role
-8. Multilingual Localization QA Auditor -> `multilingual_qa`
-9. Every remaining exact runtime identity -> `vinterro_specialist`
+1. Drag&Drop `/draganddrop` or Drag&Drop-scoped `/shopify` -> `draganddrop_shopify`; the delegated logical identity is the distinct permanent runtime specialist `draganddrop-shopify`; the existing `Drag&Drop Baş Uzman Ajanı` remains project lead.
+2. Instagram `/instagram` and material Instagram platform operations -> `instagram_specialist_operator`; for Vinterro Social OS, the existing `Vinterro Social OS Baş Uzman Ajanı` remains project lead.
+3. Other project leads -> `vinterro_project_lead`
+4. Security identities -> `vinterro_security`
+5. QA/reviewer/auditor identities -> `vinterro_reviewer` or `vinterro_qa`
+6. Research/intelligence identities -> `vinterro_researcher`
+7. Developer/platform/implementation identities -> `vinterro_implementer`
+8. Six dedicated human-language specialists -> matching `language_*` role
+9. Multilingual Localization QA Auditor -> `multilingual_qa`
+10. Every remaining exact runtime identity -> `vinterro_specialist`
 
 For generic bridge roles, the delegated task MUST include the exact Vinterro One agent name. The subagent resolves
 that name against the runtime manifest and expertise matrix before acting.
@@ -149,3 +151,14 @@ The portable installer places these independent specialist roles in the user's g
 - Existing `Drag&Drop Baş Uzman Ajanı` remains project lead and Vinterro One remains central orchestrator.
 - This is a separate permanent runtime registry row with its own expertise profile, sources and persistent task history.
 - Verify live runtime status, profile, source set and route before work; report missing/disabled/broken state.
+
+
+## Permanent Instagram Specialist runtime mapping
+
+- Logical runtime identity: instagram-specialist / Instagram Specialist Agent (runtime mirror ID 118).
+- Native Codex role name: instagram_specialist_operator; project config key: instagram_specialist.
+- Command: /instagram.
+- Vinterro Social OS project lead remains Vinterro Social OS Baş Uzman Ajanı; the Instagram specialist is a shared global platform owner, not a second project lead.
+- Load docs/standards/INSTAGRAM_AGENT.md and .agents/skills/instagram-specialist/SKILL.md; use the selected project's adapter.
+- Account access is workspace-scoped. No automatic publishing or DM sending; require explicit approval, endpoint scopes, provider preflight and independent QA.
+- The global Codex installer discovers the new TOML role automatically; it skips existing files and never overwrites a user's existing global agent file.
