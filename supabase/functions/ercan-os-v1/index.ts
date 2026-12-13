@@ -133,17 +133,12 @@ Deno.serve(async(req)=>{if(req.method==='OPTIONS')return new Response('ok',{head
   if(!shortToken)return J({error:'Instagram access token missing'},502)
   let token=shortToken,expiresIn=Number(short.expires_in||3600)
   try{
-   const longUrl=new URL('https://graph.instagram.com/access_token')
-   longUrl.searchParams.set('grant_type','ig_exchange_token')
-   longUrl.searchParams.set('client_secret',appSecret)
-   longUrl.searchParams.set('access_token',shortToken)
-   const long=await fetchJson(longUrl.toString())
+   const longParams=new URLSearchParams({grant_type:'ig_exchange_token',client_secret:appSecret,access_token:shortToken})
+   const long=await fetchJson('https://graph.instagram.com/access_token?'+longParams.toString())
    if(long?.access_token){token=String(long.access_token);expiresIn=Number(long.expires_in||5184000)}
   }catch(e){console.warn('Instagram long-lived token exchange failed',e)}
-  const meUrl=new URL('https://graph.instagram.com/me')
-  meUrl.searchParams.set('fields','id,username,account_type')
-  meUrl.searchParams.set('access_token',token)
-  const me=await fetchJson(meUrl.toString()),accountId=String(me.id||short.user_id||''),username=String(me.username||'')
+  const meParams=new URLSearchParams({fields:'id,username,account_type',access_token:token})
+  const me=await fetchJson('https://graph.instagram.com/me?'+meParams.toString()),accountId=String(me.id||short.user_id||''),username=String(me.username||'')
   if(!accountId)return J({error:'Instagram account id missing'},502)
   const expectedUsername=String(cfg.username||'').replace(/^@/,'').trim().toLowerCase()
   if(expectedUsername&&username.toLowerCase()!==expectedUsername)return J({error:'Authorized Instagram account mismatch. Expected @'+expectedUsername+' but received @'+username+'. Sign in with the selected Drag&Drop account.'},409)
