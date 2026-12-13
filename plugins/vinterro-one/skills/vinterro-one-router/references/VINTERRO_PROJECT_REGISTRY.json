@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "system": "Vinterro One",
-  "snapshot_date": "2026-10-01",
+  "snapshot_date": "2026-12-10",
   "authority": {
     "live": "public.ercan_os_projects + public.ercan_os_agents",
     "portable_mirror": "this file",
@@ -99,8 +99,8 @@
       "canonical_slug": "vinterro-social-os",
       "name": "Vinterro Social OS",
       "lead_agent": "Vinterro Social OS Baş Uzman Ajanı",
-      "adapter": "projects/_runtime",
-      "adapter_type": "runtime_fallback"
+      "adapter": "projects/vinterro-social-os",
+      "adapter_type": "dedicated"
     },
     {
       "runtime_slug": "forme",

@@ -81,6 +81,10 @@ config_file = "agents/dragdrop-outreach.toml"
 description = "Distinct permanent Vinterro One core specialist, runtime ID draganddrop-shopify, for all Drag&Drop and Shopify tasks."
 config_file = "agents/draganddrop-shopify.toml"
 
+[agents.instagram_specialist]
+description = "Distinct permanent Vinterro One Instagram platform specialist, runtime ID 118 / instagram-specialist, for account/API permissions, organic publishing readiness, messaging/community, Insights and Instagram QA."
+config_file = "agents/instagram-specialist.toml"
+
 [agents.vinterro_project_lead]
 description = "Execute an exact Vinterro One project-lead contract for the active project."
 config_file = "agents/vinterro-project-lead.toml"

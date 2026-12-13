@@ -9,6 +9,9 @@ on:
       - 'docs/agents/REKLAM_AJANSI.md'
       - 'docs/standards/VINTERRO_RUNTIME_AGENT_MANIFEST.json'
       - 'tests/test_reklam_ajansi_unified.py'
+      - 'supabase/functions/ercan-os-v1/index.ts'
+      - 'supabase/draganddrop-instagram-connector-20261213.sql'
+      - 'tests/test_instagram_workspace_oauth.py'
       - '.github/workflows/reklam-ajansi-unified-qa.yml'
   push:
     branches: [master]
@@ -34,3 +37,6 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_reklam_ajansi_unified.py' -v
       - name: Verify full project agent and education contracts
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - uses: denoland/setup-deno@v2
+      - name: Type-check workspace-scoped Instagram OAuth Edge Function
+        run: deno check --config supabase/functions/ercan-os-v1/deno.json supabase/functions/ercan-os-v1/index.ts

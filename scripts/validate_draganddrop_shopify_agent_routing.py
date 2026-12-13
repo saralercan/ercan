@@ -48,8 +48,8 @@ def main():
         for n in needles: req(n in s,f"{path}: missing {n}",fail)
     m=json.loads(read("docs/standards/VINTERRO_RUNTIME_AGENT_MANIFEST.json",fail))
     agents=m.get("agents",[])
-    req(m.get("runtime_agent_count")==117,"runtime manifest count must be 117",fail)
-    req(len(agents)==117,"runtime manifest records must be 117",fail)
+    req(m.get("runtime_agent_count")==118,"runtime manifest count must be 118",fail)
+    req(len(agents)==118,"runtime manifest records must be 118",fail)
     hits=[a for a in agents if isinstance(a.get("permissions"),dict) and a.get("permissions",{}).get("agent_id")==AGENT_ID]
     req(len(hits)==1,"exactly one dedicated runtime identity required",fail)
     if hits:
@@ -71,7 +71,7 @@ def main():
         req(DISPLAY_NAME in lead.get("handoffs",[]),"lead handoff missing",fail)
         req("command_aliases" not in lead.get("permissions",{}),"aliases still attached to project lead",fail)
     mx=json.loads(read("docs/standards/AGENT_EXPERTISE_SOURCE_MATRIX.json",fail))
-    req(mx.get("agent_count")==117,"expertise matrix count must be 117",fail)
+    req(mx.get("agent_count")==118,"expertise matrix count must be 118",fail)
     p=next((p for p in mx.get("profiles",[]) if p.get("id")==117),None)
     req(p is not None,"expertise profile 117 missing",fail)
     if p:
@@ -82,9 +82,13 @@ def main():
     lp=next((p for p in mx.get("profiles",[]) if p.get("id")==94),None)
     req(lp is not None and lp.get("delegated_specialist_agent_id")==AGENT_ID,"lead delegation missing",fail)
     pm=json.loads(read("plugins/vinterro-one/skills/vinterro-one-router/references/VINTERRO_RUNTIME_AGENT_MANIFEST.json",fail))
-    req(pm.get("runtime_agent_count")==117,"plugin manifest count mismatch",fail)
+    req(pm.get("runtime_agent_count")==118,"plugin manifest count mismatch",fail)
     plugin_hits=[a for a in pm.get("agents",[]) if isinstance(a.get("permissions"),dict) and a.get("permissions",{}).get("agent_id")==AGENT_ID]
     req(len(plugin_hits)==1,"plugin manifest must contain exactly one specialist",fail)
+    runtime_router=read("supabase/functions/ercan-os-api/index.ts",fail)
+    req("agents: ['Drag&Drop Shopify Permanent Specialist','Shopify Agent','Shopify Theme Developer','E-commerce Expert Agent']" in runtime_router,"live API router dispatches Drag&Drop Shopify specialist",fail)
+    req("const dragDropCommand = /(?:^|\\s)\\/(?:draganddrop|shopify)(?=$|[\\s,;])/i.test(String(task || ''))" in runtime_router,"/shopify command resolves the Drag&Drop project before specialist scope filtering",fail)
+    req("if (candidate.project_id && candidate.project_id !== project?.id) return" in runtime_router,"live API router enforces selected-project scope for project-bound specialists",fail)
     wf=read(".github/workflows/vinterro-global-codex-install.yml",fail)
     req("scripts/validate_draganddrop_shopify_agent_routing.py" in wf,"workflow validator not referenced",fail)
     req("python3 scripts/validate_draganddrop_shopify_agent_routing.py" in wf,"workflow validator not executed",fail)

@@ -38,6 +38,17 @@ When canonical repo files are unavailable, use this skill bundle's self-containe
 
 Do not eagerly load every agent prompt.
 
+### Permanent Instagram platform specialist routing invariant
+
+For `/instagram` or materially relevant Instagram account/API/publishing/messaging/Insights tasks:
+- ALWAYS resolve `permissions.agent_id=instagram-specialist`, display name `Instagram Specialist Agent`, runtime ID 118 and Codex role `instagram_specialist_operator`;
+- keep Vinterro Social OS Baş Uzman Ajanı as Social OS project lead and Vinterro One as central orchestrator;
+- load `docs/standards/INSTAGRAM_SPECIALIST_AGENT.md` and `.agents/skills/instagram-specialist/SKILL.md`; for Social OS also load `projects/vinterro-social-os/AGENTS.md` and `PROJECT.md`;
+- verify selected workspace, membership, connection_id, provider account ID, scopes, secret_reference and current Meta endpoint capability;
+- never reuse the separate Vinterro Digital Instagram connection for Social OS;
+- drafts are allowed; publish/schedule, DM, comment reply/moderation and account/connection/permission changes require exact approval and provider evidence;
+- delegate paid-media spend to Reklam Ajansı; missing/broken runtime row, source set, route or Codex role is a lifecycle blocker.
+
 ### Permanent Drag&Drop / Shopify core specialist routing invariant
 
 For `/draganddrop`, `/shopify`, `/draganddrop /shopify`, or any materially relevant Drag&Drop/Shopify task:
