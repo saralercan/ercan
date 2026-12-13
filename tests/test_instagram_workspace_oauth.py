@@ -47,6 +47,21 @@ class DragDropInstagramOAuthContract(unittest.TestCase):
         self.assertNotIn("'content.publish'", MIGRATION)
         self.assertNotIn("'comments.moderate'", MIGRATION)
 
+    def test_app_id_accepts_digits(self):
+        import re
+        expression = re.search(r"if\(!/([^/]+)/\.test\(appId\)\)", FUNCTION)
+        self.assertIsNotNone(expression)
+        self.assertIsNotNone(re.fullmatch(expression.group(1), "123456789012345"))
+        self.assertIsNone(re.fullmatch(expression.group(1), "abc12345"))
+
+    def test_instagram_dm_approval_cannot_be_overridden_by_caller(self):
+        self.assertIn("if(instagramDm)action='external.instagram_dm'", FUNCTION)
+        self.assertIn("instagramDm&&configuredDecision!=='deny'?'approval_required'", FUNCTION)
+        self.assertIn("ap.action!=='external.instagram_dm'", FUNCTION)
+        self.assertIn("Approval already claimed", FUNCTION)
+        self.assertIn("Instagram sender account mismatch", FUNCTION)
+        self.assertIn("Use the account-specific Instagram OAuth form", FUNCTION)
+
     def test_legacy_vinterro_account_remains_separate(self):
         oauth_block = FUNCTION[FUNCTION.index("if(x==='instagram_oauth_status')"):FUNCTION.index("if(x==='request_connector_action')")]
         self.assertNotIn("eq('slug','vinterro-digital')", oauth_block)
