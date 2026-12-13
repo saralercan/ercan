@@ -39,4 +39,4 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
       - uses: denoland/setup-deno@v2
       - name: Type-check workspace-scoped Instagram OAuth Edge Function
-        run: deno check supabase/functions/ercan-os-v1/index.ts
+        run: deno check --config supabase/functions/ercan-os-v1/deno.json supabase/functions/ercan-os-v1/index.ts
