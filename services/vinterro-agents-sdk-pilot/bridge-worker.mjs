@@ -7,16 +7,19 @@ const WINDOW_MS=60_000;
 const DEFAULT_INTERVAL_MS=30_000;
 
 export function canonicalBody(value){return JSON.stringify(value);}
-export function requestSignature(key,ts,body){return createHmac("sha256",key).update("vinterro-bridge-v33\nPOST\n"+PATH+"\n"+ts+"\n"+body).digest("hex");}
-export function responseSignature(key,ts,body){return createHmac("sha256",key).update("vinterro-bridge-v33\nRESPONSE\n"+PATH+"\n"+ts+"\n"+body).digest("hex");}
+function validBridgeKey(key){return typeof key==="string"&&/^[a-f0-9]{64}$/.test(key);}
+function decodeBridgeKey(key){if(!validBridgeKey(key))throw new Error("bridge_key_invalid");return Buffer.from(key,"hex");}
+export function requestSignature(key,ts,body){return createHmac("sha256",decodeBridgeKey(key)).update("vinterro-bridge-v33\nPOST\n"+PATH+"\n"+ts+"\n"+body).digest("hex");}
+export function responseSignature(key,ts,body){return createHmac("sha256",decodeBridgeKey(key)).update("vinterro-bridge-v33\nRESPONSE\n"+PATH+"\n"+ts+"\n"+body).digest("hex");}
 export function verifyResponse({key,headers,body,now=Date.now()}){
+ if(!validBridgeKey(key))return false;
  const ts=headers.get("x-bridge-response-timestamp"),sig=headers.get("x-bridge-response-signature");
  if(!/^\d{13}$/.test(ts||"")||Math.abs(now-Number(ts))>WINDOW_MS||!/^[a-f0-9]{64}$/.test(sig||"")||typeof body!=="string"||Buffer.byteLength(body)>MAX_BODY)return false;
  const expected=Buffer.from(responseSignature(key,ts,body),"hex"),actual=Buffer.from(sig,"hex");
  return expected.length===actual.length&&timingSafeEqual(expected,actual);
 }
 export function makeHeartbeat({key,workerId,now=Date.now(),nonce=randomUUID()}){
- if(typeof key!=="string"||Buffer.byteLength(key)<32)throw new Error("bridge_key_invalid");
+ if(!validBridgeKey(key))throw new Error("bridge_key_invalid");
  if(typeof workerId!=="string"||!/^[a-z0-9][a-z0-9-]{2,62}$/.test(workerId))throw new Error("worker_id_invalid");
  const ts=String(now);
  const body=canonicalBody({worker_id:workerId,nonce,mode:"review-only",sent_at:ts,protocol:33});
@@ -37,7 +40,7 @@ export async function sendHeartbeat({origin,key,workerId,fetchImpl=fetch,now=Dat
 export async function runOnce({env=process.env,fetchImpl=fetch,onEvent=()=>{}}={}) {
  if(env.VINTERRO_LIFECYCLE_BRIDGE_ENABLED!=="true")return {state:"disabled",ticks:0};
  const origin=env.VINTERRO_RENDER_GATEWAY_URL,key=env.VINTERRO_BRIDGE_HMAC_KEY,workerId=env.VINTERRO_WORKER_ID||"vinterro-sdk-staging";
- if(!origin||!key||Buffer.byteLength(key)<32)throw new Error("bridge_configuration_missing");
+ if(!origin||!validBridgeKey(key))throw new Error("bridge_configuration_missing");
  const receipt=await sendHeartbeat({origin,key,workerId,fetchImpl});
  onEvent({state:"heartbeat_recorded",tick:1,receipt_id:receipt.receipt_id,execution:false});
  return {state:"completed",ticks:1,receipt};
@@ -49,7 +52,7 @@ export async function runBridge({env=process.env,fetchImpl=fetch,signal,interval
   return {state:"disabled",ticks:0};
  }
  const origin=env.VINTERRO_RENDER_GATEWAY_URL,key=env.VINTERRO_BRIDGE_HMAC_KEY,workerId=env.VINTERRO_WORKER_ID||"vinterro-sdk-staging";
- if(!origin||!key||Buffer.byteLength(key)<32)throw new Error("bridge_configuration_missing");
+ if(!origin||!validBridgeKey(key))throw new Error("bridge_configuration_missing");
  if(!Number.isSafeInteger(intervalMs)||intervalMs<15000)throw new Error("bridge_interval_invalid");
  let ticks=0,failures=0;
  while(!signal?.aborted){
