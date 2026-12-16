@@ -30,7 +30,7 @@ test("signed gateway response binds worker, receipt and review-only mode",async(
 });
 test("response signature binds the heartbeat route",()=>{
  const body="{\"ok\":true}",ts="1764930000000";
- const expected=createHmac("sha256",KEY).update(["vinterro-bridge-v33","RESPONSE","/bridge/v33/heartbeat",ts,body].join(String.fromCharCode(10))).digest("hex");
+ const expected=createHmac("sha256",Buffer.from(KEY,"hex")).update(["vinterro-bridge-v33","RESPONSE","/bridge/v33/heartbeat",ts,body].join(String.fromCharCode(10))).digest("hex");
  assert.equal(responseSignature(KEY,ts,body),expected);
 });
 test("tampered response signature is rejected",()=>{
@@ -58,4 +58,18 @@ test("one-shot mode sends exactly one signed heartbeat and returns",async()=>{
  };
  const result=await runOnce({env:{VINTERRO_LIFECYCLE_BRIDGE_ENABLED:"true",VINTERRO_RENDER_GATEWAY_URL:"https://draganddrop-support-pg-qa-q3pm.onrender.com",VINTERRO_BRIDGE_HMAC_KEY:KEY,VINTERRO_WORKER_ID:WORKER},fetchImpl});
  assert.equal(result.state,"completed");assert.equal(result.ticks,1);assert.equal(calls,1);
+});
+
+test("request HMAC matches Render Python bytes.fromhex contract",()=>{
+ const ts="1764930000000",body='{"mode":"review-only"}';
+ const msg=["vinterro-bridge-v33","POST","/bridge/v33/heartbeat",ts,body].join("\n");
+ const expected=createHmac("sha256",Buffer.from(KEY,"hex")).update(msg).digest("hex");
+ assert.equal(requestSignature(KEY,ts,body),expected);
+ assert.notEqual(requestSignature(KEY,ts,body),createHmac("sha256",KEY).update(msg).digest("hex"));
+});
+test("invalid hexadecimal keys fail closed",()=>{
+ for(const key of ["z".repeat(64),"a".repeat(63),"a".repeat(65),"A".repeat(64)]){
+  assert.throws(()=>makeHeartbeat({key,workerId:WORKER}),/bridge_key_invalid/);
+  assert.equal(verifyResponse({key,headers:new Headers(),body:"{}"}),false);
+ }
 });
